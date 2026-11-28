@@ -1,0 +1,95 @@
+name: Parkingdata opbouwen
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"   # elke maandag om 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  land:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - { name: belgium,        path: europe/belgium }
+          - { name: netherlands,    path: europe/netherlands }
+          - { name: luxembourg,     path: europe/luxembourg }
+          - { name: france,         path: europe/france }
+          - { name: germany,        path: europe/germany }
+          - { name: spain,          path: europe/spain }
+          - { name: portugal,       path: europe/portugal }
+          - { name: italy,          path: europe/italy }
+          - { name: switzerland,    path: europe/switzerland }
+          - { name: austria,        path: europe/austria }
+          - { name: united-kingdom, path: europe/united-kingdom }
+          - { name: denmark,        path: europe/denmark }
+          - { name: norway,         path: europe/norway }
+          - { name: sweden,         path: europe/sweden }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Gereedschap installeren
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q osmium-tool
+          pip install -q "osmium>=3.7,<5"
+      - name: Landbestand downloaden
+        run: curl -fsSL --retry 5 --retry-delay 30 -o in.osm.pbf "https://download.geofabrik.de/${{ matrix.path }}-latest.osm.pbf"
+      - name: Parkings, camperplaatsen en hoogtebalken filteren
+        run: |
+          osmium tags-filter in.osm.pbf \
+            nwr/amenity=parking,parking_entrance \
+            nwr/tourism=caravan_site \
+            n/barrier=height_restrictor \
+            -o filtered.osm.pbf
+          rm in.osm.pbf
+          ls -lh filtered.osm.pbf
+      - name: Rijen maken
+        run: |
+          mkdir -p part
+          python scripts/build_country.py filtered.osm.pbf "part/${{ matrix.name }}.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.name }}
+          path: part/
+          retention-days: 3
+
+  publiceren:
+    needs: land          # alleen als alle landen gelukt zijn; anders blijft de vorige versie online
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: parts
+          merge-multiple: true
+      - name: Tegels maken
+        run: python scripts/make_tiles.py parts site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
