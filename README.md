@@ -11,6 +11,7 @@ tegels rond de gezochte plek.
 
 - Opnieuw opbouwen: tabblad **Actions** → *Parkingdata opbouwen* → **Run workflow**.
 - Mislukt één land, dan blijft de vorige versie online.
+- De Parkingzoeker zelf staat in `web/index.html` en wordt mee gepubliceerd op https://comfortcamper.github.io/camperparking-data/
 - Land toevoegen: voeg een regel toe in `.github/workflows/build.yml` met het
   pad zoals op download.geofabrik.de.
 

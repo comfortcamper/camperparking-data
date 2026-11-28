@@ -97,6 +97,8 @@ jobs:
           merge-multiple: true
       - name: Tegels maken
         run: python scripts/make_tiles.py parts site
+      - name: Parkingzoeker toevoegen
+        run: cp -r web/. site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

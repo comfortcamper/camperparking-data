@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Parkingzoeker | comfortcamper.be</title>
+<link rel="preconnect" href="https://overpass-api.de" crossorigin>
+<link rel="preconnect" href="https://comfortcamper.github.io" crossorigin>
+<link rel="preconnect" href="https://overpass.private.coffee" crossorigin>
+<link rel="preconnect" href="https://nominatim.openstreetmap.org" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+  :root{
+    /* Pas deze kleuren aan de huisstijl aan */
+    --accent:#1f6f5c; --accent-ink:#ffffff; --ink:#1d2a2a; --muted:#5d6b6b;
+    --line:#dfe5e3; --bg:#ffffff; --soft:#f4f7f6;
+    --ok:#1f8a4c; --likely:#c77a00; --no:#8a9292;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.45}
+  .wrap{max-width:980px;margin:0 auto;padding:16px}
+  h1{font-size:1.6rem;margin:0 0 4px;font-weight:600}
+  .lead{margin:0 0 16px;color:var(--muted)}
+  .intro{max-width:68ch;margin:0 0 18px;color:var(--ink)}
+  .intro p{margin:0 0 10px}
+  form{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px}
+  label,legend{display:block;font-weight:600;font-size:.9rem;margin:0 0 6px;padding:0}
+  fieldset{border:0;margin:0 0 14px;padding:0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
+    padding:8px 14px;font:inherit;font-size:.9rem;cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .row{display:grid;grid-template-columns:150px 1fr 130px;gap:12px;align-items:end}
+  input,select{width:100%;height:46px;border:1px solid var(--line);border-radius:8px;padding:0 12px;
+    font:inherit;background:#fff;color:var(--ink)}
+  .unit{position:relative}
+  .unit span{position:absolute;right:12px;top:12px;color:var(--muted)}
+  .unit input{padding-right:34px}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .btn{height:46px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);
+    color:var(--accent-ink);font:inherit;font-weight:600;padding:0 20px;cursor:pointer}
+  .btn.ghost{background:#fff;color:var(--accent)}
+  .btn:disabled{opacity:.6;cursor:wait}
+  :focus-visible{outline:3px solid #7fb8a8;outline-offset:2px}
+  #status{margin:14px 0 0;min-height:1.4em;color:var(--muted)}
+  #status.err{color:#a3261c}
+  #map{height:320px;border-radius:12px;border:1px solid var(--line);margin-top:16px;display:none}
+  .summary{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+  .pill{font-size:.85rem;border-radius:999px;padding:4px 12px;background:var(--soft);border:1px solid var(--line)}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .ok .dot,.dot.ok{background:var(--ok)} .likely .dot,.dot.likely{background:var(--likely)} .no .dot,.dot.no{background:var(--no)}
+  ul{list-style:none;margin:0;padding:0}
+  .card{border:1px solid var(--line);border-left:5px solid var(--no);border-radius:10px;padding:14px;margin:0 0 10px}
+  .card.ok{border-left-color:var(--ok)} .card.likely{border-left-color:var(--likely)}
+  .card h3{margin:0;font-size:1.05rem}
+  .meta{color:var(--muted);font-size:.9rem;margin:2px 0 0}
+  .why{font-size:.9rem;margin:6px 0 0;font-weight:600}
+  .card.ok .why{color:var(--ok)} .card.likely .why{color:var(--likely)} .card.no .why{color:var(--muted)}
+  .nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .nav a{display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:8px;
+    text-decoration:none;font-weight:600;font-size:.9rem;border:1px solid var(--accent);color:var(--accent)}
+  .nav a.primary{background:var(--accent);color:var(--accent-ink)}
+  .nav button{height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:#fff;
+    font:inherit;font-size:.9rem;cursor:pointer;color:var(--ink)}
+  details{margin-top:8px} summary{cursor:pointer;color:var(--muted);padding:8px 0}
+  .note{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);margin-top:20px;padding-top:12px}
+  .note a{color:inherit}
+  @media (max-width:640px){ .row{grid-template-columns:1fr 1fr} .row .loc{grid-column:1/-1;grid-row:1} #map{height:260px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Camperparking zoeken</h1>
+  <div class="intro">
+    <p>Of je camper onder de slagboom past, zoek je liever thuis uit dan met een rij auto's achter je. Daarom maakten we deze gratis tool: kies je camper, zoek een plek, en wij checken bijna 2,5&nbsp;miljoen parkings, camperplaatsen en hoogtebalken in 14 landen. Eén tik en je gps rijdt je erheen.</p>
+  </div>
+
+  <form id="f" novalidate>
+    <fieldset>
+      <legend>De comfortcamper.be campers</legend>
+      <div class="chips" id="chips">
+        <button type="button" class="chip" data-h="3.1" aria-pressed="false">LMC mobilhome · 3,1 m</button>
+        <button type="button" class="chip" data-h="2.8" aria-pressed="false">Adria buscamper · 2,8 m</button>
+        <button type="button" class="chip" data-h="2.0" aria-pressed="false">Antilopevan mini-camper · 2,0 m</button>
+      </div>
+    </fieldset>
+    <div class="row">
+      <div>
+        <label for="h">Hoogte camper</label>
+        <div class="unit"><input id="h" inputmode="decimal" autocomplete="off" placeholder="bv. 2,95" required><span>m</span></div>
+      </div>
+      <div class="loc">
+        <label for="q">Waar wil je parkeren?</label>
+        <input id="q" type="search" autocomplete="off" placeholder="Stad, straat of bezienswaardigheid" required>
+      </div>
+      <div>
+        <label for="r">Straal</label>
+        <select id="r"><option value="1000">1 km</option><option value="2000" selected>2 km</option><option value="5000">5 km</option></select>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="go" type="submit">Zoek parkings</button>
+      <button class="btn ghost" id="geo" type="button">Rond mijn locatie</button>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+  </form>
+
+  <div id="map" aria-label="Kaart met gevonden parkings"></div>
+  <div class="summary" id="summary"></div>
+  <ul id="list"></ul>
+  <details id="exWrap" hidden><summary id="exSum"></summary><ul id="exList"></ul></details>
+
+  <p class="note">
+    We rekenen met 10 cm veiligheidsmarge bovenop je camperhoogte. De gegevens komen uit OpenStreetMap en zijn niet altijd volledig of actueel:
+    controleer ter plaatse altijd de borden en hoogtebalken. Je navigatie-app houdt geen rekening met lage bruggen of tunnels onderweg.
+    Kaartgegevens © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-bijdragers</a>.
+  </p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function(){
+  'use strict';
+  var MARGIN = 0.10;           // veiligheidsmarge in meter
+  var NEAR_RESTRICTOR = 60;    // hoogtebalk binnen x meter telt voor de parking
+  var MAX_SHOWN = 60;
+  var OVERPASS = ['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
+  var last = null;             // laatste zoekresultaat, om bij een andere hoogte meteen te herrekenen
+  // Vooraf opgebouwde parkingdata (GitHub Pages). Leeg = enkel live opzoeking.
+  var DATA_BASE = 'https://comfortcamper.github.io/camperparking-data/';
+  var $ = function(id){ return document.getElementById(id); };
+  var map = null, layer = null, markers = {};
+
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function fmt(n){ return n.toFixed(2).replace('.',',').replace(/0$/,''); }
+  function status(msg, err){ var s=$('status'); s.textContent=msg||''; s.className=err?'err':''; }
+
+  function readHeight(){
+    var v = parseFloat(String($('h').value).replace(',','.').replace(/[^0-9.]/g,''));
+    if (!isFinite(v)) return null;
+    if (v > 10) v = v/100;                  // 295 -> 2,95
+    return (v >= 1.5 && v <= 4.5) ? v : null;
+  }
+
+  // OSM-hoogte naar meter. Infinity = uitdrukkelijk geen beperking. null = onbekend.
+  function parseH(v){
+    if (v == null) return null;
+    v = String(v).trim().toLowerCase();
+    if (!v) return null;
+    if (/^(none|no|unsigned|default|no_sign|no_indications|unlimited|below_default)$/.test(v)) return Infinity;
+    var m = v.match(/^(\d+)\s*'\s*(\d+)?\s*"?$/);
+    if (m) return (parseInt(m[1],10)*12 + parseInt(m[2]||'0',10)) * 0.0254;
+    m = v.match(/^(\d+(?:[.,]\d+)?)\s*(cm|m|ft)?$/);
+    if (!m) return null;
+    var n = parseFloat(m[1].replace(',','.'));
+    if (m[2] === 'cm') n = n/100; else if (m[2] === 'ft') n = n*0.3048;
+    return (n > 0 && n < 20) ? n : null;
+  }
+  function minH(a,b){ if (a==null) return b; if (b==null) return a; return Math.min(a,b); }
+
+  function dist(a,b,c,d){
+    var R=6371000, p=Math.PI/180, x=(c-a)*p, y=(d-b)*p;
+    var s=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*p)*Math.cos(c*p)*Math.sin(y/2)*Math.sin(y/2);
+    return 2*R*Math.asin(Math.sqrt(s));
+  }
+  function fmtDist(m){ return m < 950 ? (Math.round(m/50)*50)+' m' : fmt(m/1000)+' km'; }
+
+  function classify(t, restr, need){
+    var camper = t.tourism === 'caravan_site' || /^(yes|designated)$/.test(t.motorhome||'') || t.caravans === 'designated';
+    if (t.motorhome === 'no') return {s:'no', why:'Campers niet toegelaten'};
+    var mh = minH(minH(parseH(t.maxheight), parseH(t['maxheight:physical'])), restr);
+    if (mh != null && isFinite(mh)){
+      return mh >= need ? {s:'ok', why:'Max. hoogte '+fmt(mh)+' m'+(camper?' · camperplaats':'')}
+                        : {s:'no', why:'Te laag: max. hoogte '+fmt(mh)+' m'};
+    }
+    var covered = /^(underground|multi-storey|rooftop|garage|garages|garage_boxes|carports|sheds)$/.test(t.parking||'')
+      || t.covered === 'yes' || t.location === 'underground' || parseFloat(t.layer) < 0;
+    if (covered && mh !== Infinity) return {s:'no', why:'Overdekt of ondergronds, hoogte onbekend'};
+    if (camper) return {s:'ok', why:'Camperplaats'};
+    if (mh === Infinity) return {s:'ok', why:'Geen hoogtebeperking'};
+    return {s:'likely', why:'Open parking, geen hoogtebeperking bekend'};
+  }
+
+  function describe(t){
+    var bits = [];
+    if (t.tourism === 'caravan_site') bits.push('Camperplaats');
+    else if (t.parking === 'street_side' || t.parking === 'lane') bits.push('Langs de straat');
+    else bits.push('Parking');
+    if (t.fee === 'no') bits.push('gratis'); else if (t.fee && t.fee !== 'no') bits.push('betalend');
+    if (/^\d+$/.test(t.capacity||'')) bits.push(t.capacity+' plaatsen');
+    if (t.access === 'customers') bits.push('enkel klanten');
+    if (t.park_ride === 'yes' || /^P\+R/i.test(t.name||'')) bits.push('P+R');
+    return bits.join(' · ');
+  }
+
+  // Kleine cache: dezelfde zone of plaats opnieuw zoeken gaat meteen.
+  var memCache = {};
+  function cacheGet(k){
+    if (memCache[k]) return memCache[k];
+    try { var v = sessionStorage.getItem(k); if (v){ v = JSON.parse(v); if (Date.now() - v.t < 6*3600e3) return (memCache[k] = v.d); } } catch(x){}
+    return null;
+  }
+  function cachePut(k, d){
+    memCache[k] = d;
+    try { sessionStorage.setItem(k, JSON.stringify({t:Date.now(), d:d})); } catch(x){}
+  }
+
+  // Zoekvak als rechthoek: veel sneller voor de server dan een "around"-cirkel. De cirkel filteren we daarna zelf.
+  function bbox(lat, lon, r){
+    var dLat = r/111320, dLon = r/(111320*Math.cos(lat*Math.PI/180));
+    return [(lat-dLat).toFixed(5), (lon-dLon).toFixed(5), (lat+dLat).toFixed(5), (lon+dLon).toFixed(5)].join(',');
+  }
+
+  function fetchOne(url, q, ctrl){
+    return fetch(url, {method:'POST', signal:ctrl.signal, headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:'data='+encodeURIComponent(q)})
+      .then(function(res){ if(!res.ok) throw new Error('HTTP '+res.status); return res.json(); })
+      .then(function(j){ if (!j || !j.elements) throw new Error('leeg antwoord'); return j; });
+  }
+
+  // Vraagt de eerste server; antwoordt die niet snel, dan loopt de volgende parallel mee. Het eerste goede antwoord wint.
+  function overpass(lat, lon, r){
+    var key = 'pz_op_'+lat.toFixed(3)+'_'+lon.toFixed(3)+'_'+r;
+    var hit = cacheGet(key); if (hit) return Promise.resolve(hit);
+    var b = '('+bbox(lat, lon, r)+');';
+    var q = '[out:json][timeout:15][maxsize:16000000];(nwr["amenity"="parking"]'+b+'nwr["tourism"="caravan_site"]'+b+
+            'node["barrier"="height_restrictor"]["maxheight"]'+b+'node["amenity"="parking_entrance"]["maxheight"]'+b+');out center tags qt 1500;';
+    return new Promise(function(resolve, reject){
+      var ctrls = [], timers = [], failed = 0, done = false;
+      function finish(){ done = true; timers.forEach(clearTimeout); ctrls.forEach(function(c){ try{ c.abort(); }catch(x){} }); }
+      function start(i){
+        if (done || i >= OVERPASS.length || ctrls[i]) return;
+        var c = new AbortController(); ctrls[i] = c;
+        fetchOne(OVERPASS[i], q, c).then(function(j){
+          if (done) return; finish(); cachePut(key, j); resolve(j);
+        }).catch(function(){
+          if (done) return; failed++;
+          start(i+1);                                   // fout: meteen de volgende
+          if (failed >= OVERPASS.length){ finish(); reject(new Error('alle servers faalden')); }
+        });
+      }
+      start(0);
+      timers.push(setTimeout(function(){ start(1); }, 2500));   // traag: volgende server erbij
+      timers.push(setTimeout(function(){ start(2); }, 6000));
+      timers.push(setTimeout(function(){ if (!done){ finish(); reject(new Error('timeout')); } }, 25000));
+    });
+  }
+
+  // --- Vooraf opgebouwde tegels -------------------------------------------------
+  var indexP = null;
+  function loadIndex(){
+    if (!DATA_BASE) return Promise.resolve(null);
+    if (!indexP){
+      indexP = fetch(DATA_BASE+'index.json', {cache:'no-cache'})
+        .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+        .then(function(m){
+          var set = {};
+          Object.keys(m.index||{}).forEach(function(la){ m.index[la].forEach(function(lo){ set[la+'/'+lo] = 1; }); });
+          return set;
+        })
+        .catch(function(){ indexP = null; return null; });
+    }
+    return indexP;
+  }
+
+  // Rij uit een tegel terug naar dezelfde vorm als een OSM-object, zodat de rest van de tool ongewijzigd blijft.
+  function rowToEl(r, id){
+    var k = r[2], h = r[3], f = r[6]||0, t = {};
+    if (k === 3){ t.barrier = 'height_restrictor'; }
+    else if (k === 2){ t.tourism = 'caravan_site'; }
+    else { t.amenity = 'parking'; if (k === 1) t.parking = 'multi-storey'; }
+    if (h === -1) t.maxheight = 'none'; else if (h != null) t.maxheight = String(h/100);
+    if (r[4]) t.name = r[4];
+    if (r[5]) t.capacity = String(r[5]);
+    if (f & 1) t.motorhome = 'yes';
+    if (f & 2) t.motorhome = 'no';
+    if (f & 4) t.access = 'customers';
+    if (f & 8) t.park_ride = 'yes';
+    if (f & 16) t.parking = 'street_side';
+    if (f & 32) t.fee = 'no'; else if (f & 64) t.fee = 'yes';
+    return {type:'node', id:id, lat:r[0]/1e5, lon:r[1]/1e5, tags:t};
+  }
+
+  // Geeft de objecten rond de plek uit de tegels, of null als de plek buiten de dekking valt.
+  function fromTiles(lat, lon, r){
+    return loadIndex().then(function(set){
+      if (!set) return null;
+      var dLat = (r+NEAR_RESTRICTOR)/111320, dLon = (r+NEAR_RESTRICTOR)/(111320*Math.cos(lat*Math.PI/180));
+      var keys = [], covered = false;
+      for (var la = Math.floor((lat-dLat)*10); la <= Math.floor((lat+dLat)*10); la++){
+        for (var lo = Math.floor((lon-dLon)*10); lo <= Math.floor((lon+dLon)*10); lo++){
+          var key = la+'/'+lo;
+          keys.push(key);
+          for (var a = -1; a <= 1 && !covered; a++) for (var b = -1; b <= 1; b++) if (set[(la+a)+'/'+(lo+b)]) { covered = true; break; }
+        }
+      }
+      if (!covered) return null;
+      return Promise.all(keys.map(function(key){
+        if (!set[key]) return [];
+        var hit = memCache['pz_t_'+key]; if (hit) return hit;
+        return fetch(DATA_BASE+'t/'+key+'.json')
+          .then(function(res){ if(!res.ok) throw new Error('HTTP '+res.status); return res.json(); })
+          .then(function(rows){ memCache['pz_t_'+key] = rows; return rows; });
+      })).then(function(lists){
+        var els = [];
+        lists.forEach(function(rows, i){ rows.forEach(function(row, j){ els.push(rowToEl(row, keys[i]+'/'+j)); }); });
+        return {elements:els, source:'tiles'};
+      });
+    });
+  }
+
+  function parkingData(lat, lon, r){
+    return fromTiles(lat, lon, r)
+      .catch(function(){ return null; })              // tegels onbereikbaar: live opzoeking
+      .then(function(d){ return d || overpass(lat, lon, r); });
+  }
+
+  function geocode(q){
+    var key = 'pz_geo_'+q.toLowerCase();
+    var hit = cacheGet(key); if (hit) return Promise.resolve(hit);
+    var c = new AbortController(), t = setTimeout(function(){ c.abort(); }, 8000);
+    return fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=nl&q='+encodeURIComponent(q), {signal:c.signal})
+      .then(function(res){ if(!res.ok) throw new Error('HTTP '+res.status); return res.json(); })
+      .then(function(a){
+        clearTimeout(t);
+        if(!a.length) return null;
+        var g = {lat:parseFloat(a[0].lat), lon:parseFloat(a[0].lon), label:a[0].display_name};
+        cachePut(key, g); return g;
+      });
+  }
+
+  function build(data, lat, lon, need, r){
+    var els = (data && data.elements) || [], restr = [], out = [];
+    els.forEach(function(e){
+      var t = e.tags || {};
+      if (e.type === 'node' && (t.barrier === 'height_restrictor' || t.amenity === 'parking_entrance')){
+        var h = parseH(t.maxheight); if (h != null && isFinite(h)) restr.push({lat:e.lat, lon:e.lon, h:h});
+      }
+    });
+    els.forEach(function(e){
+      var t = e.tags || {};
+      if (t.amenity !== 'parking' && t.tourism !== 'caravan_site') return;
+      if (/^(private|no|permit|residents|delivery|employees)$/.test(t.access||'')) return;
+      var la = e.lat != null ? e.lat : (e.center && e.center.lat), lo = e.lon != null ? e.lon : (e.center && e.center.lon);
+      if (la == null || lo == null) return;
+      var d = dist(lat,lon,la,lo);
+      if (r && d > r) return;                       // hoeken van de zoekrechthoek vallen weg
+      var rh = null;
+      restr.forEach(function(x){ if (dist(la,lo,x.lat,x.lon) <= NEAR_RESTRICTOR) rh = minH(rh, x.h); });
+      var c = classify(t, rh, need);
+      var label = t.tourism === 'caravan_site' ? 'Camperplaats'
+        : /^(multi-storey|underground|rooftop)$/.test(t.parking||'') ? 'Parkeergarage'
+        : t.parking === 'street_side' ? 'Parkeerstrook' : 'Parkeerterrein';
+      var pid = e.type+'/'+e.id, known = streetCache[streetKey(la, lo)];
+      out.push({id:pid, lat:la, lon:lo, label:label, unnamed:!t.name,
+                name:t.name || (known ? withStreet(label, known) : label),
+                desc:describe(t), s:c.s, why:c.why, d:d});
+    });
+    var rank = {ok:0, likely:1, no:2};
+    out.sort(function(a,b){ return (rank[a.s]-rank[b.s]) || (a.d-b.d); });
+    return out;
+  }
+
+  // Parkings zonder naam krijgen de straat erbij (alleen voor de getoonde kaarten, een paar tegelijk).
+  var streetCache = {};
+  function withStreet(label, street){ return (street.indexOf(label) === 0 || /parking|parkeer|camper/i.test(street)) ? street : label+' · '+street; }
+  function streetKey(la, lo){ return la.toFixed(4)+','+lo.toFixed(4); }
+  function lookupStreet(p){
+    var key = streetKey(p.lat, p.lon);
+    if (key in streetCache) return Promise.resolve(streetCache[key]);
+    return fetch('https://photon.komoot.io/reverse?lat='+p.lat.toFixed(6)+'&lon='+p.lon.toFixed(6)+'&limit=3')
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+      .then(function(j){
+        var fs = (j && j.features) || [], name = '';
+        fs.some(function(f){
+          var pr = f.properties || {};
+          if (pr.osm_key === 'amenity' && pr.osm_value === 'parking' && pr.name){ name = pr.name; return true; }
+          return false;
+        });
+        if (!name){
+          var pr0 = (fs[0] && fs[0].properties) || {};
+          name = pr0.street || (pr0.osm_key === 'highway' ? pr0.name : '') || '';
+        }
+        streetCache[key] = name;
+        return name;
+      })
+      .catch(function(){ return ''; });
+  }
+  function enrichNames(list){
+    var todo = list.filter(function(p){ return p.unnamed; }).slice(0, 12), i = 0;
+    function next(){
+      var p = todo[i++]; if (!p) return;
+      lookupStreet(p).then(function(street){
+        if (street){
+          p.name = withStreet(p.label, street);
+          var h = document.getElementById('c-'+p.id); if (h) h.querySelector('h3').textContent = p.name;
+          var m = markers[p.id]; if (m && m.getPopup && m.getPopup()) m.setPopupContent(m.getPopup().getContent().replace(/<strong>[^<]*<\/strong>/, '<strong>'+esc(p.name)+'</strong>'));
+        }
+        next();
+      });
+    }
+    next(); next(); next();                        // drie tegelijk, de rest volgt
+  }
+
+  function card(p){
+    var ll = p.lat.toFixed(6)+','+p.lon.toFixed(6);
+    var nav = p.s === 'no' ? '' :
+      '<div class="nav">'+
+      '<a class="primary" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+ll+'&travelmode=driving">Navigeer met Google Maps</a>'+
+      '<a target="_blank" rel="noopener" href="https://waze.com/ul?ll='+ll+'&navigate=yes">Waze</a>'+
+      '<a target="_blank" rel="noopener" href="https://maps.apple.com/?daddr='+ll+'&dirflg=d">Apple Kaarten</a>'+
+      '<button type="button" data-show="'+esc(p.id)+'">Toon op kaart</button></div>';
+    return '<li class="card '+p.s+'" id="c-'+esc(p.id)+'"><h3>'+esc(p.name)+'</h3>'+
+      '<p class="meta">'+esc(p.desc)+' · '+fmtDist(p.d)+'</p><p class="why">'+esc(p.why)+'</p>'+nav+'</li>';
+  }
+
+  function drawMap(lat, lon, r, list){
+    if (!window.L) return;
+    $('map').style.display = 'block';
+    if (!map){
+      map = L.map('map', {scrollWheelZoom:false});
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'}).addTo(map);
+      layer = L.layerGroup().addTo(map);
+    }
+    layer.clearLayers(); markers = {};
+    var col = {ok:'#1f8a4c', likely:'#c77a00', no:'#8a9292'};
+    L.circle([lat,lon], {radius:r, color:'#1f6f5c', weight:1, fillOpacity:0.04}).addTo(layer);
+    L.circleMarker([lat,lon], {radius:5, color:'#1d2a2a', fillColor:'#1d2a2a', fillOpacity:1}).addTo(layer).bindPopup('Je zoeklocatie');
+    list.forEach(function(p){
+      var m = L.circleMarker([p.lat,p.lon], {radius:p.s==='no'?5:8, color:'#fff', weight:2, fillColor:col[p.s], fillOpacity:p.s==='no'?0.7:1}).addTo(layer);
+      var link = p.s==='no' ? '' : '<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+p.lat.toFixed(6)+','+p.lon.toFixed(6)+'&travelmode=driving">Navigeer</a>';
+      m.bindPopup('<strong>'+esc(p.name)+'</strong><br>'+esc(p.why)+link);
+      markers[p.id] = m;
+    });
+    map.fitBounds(L.latLng(lat,lon).toBounds(r*2.1));
+    setTimeout(function(){ map.invalidateSize(); }, 50);
+  }
+
+  function render(list, lat, lon, r, h, label){
+    var good = list.filter(function(p){return p.s!=='no';}), bad = list.filter(function(p){return p.s==='no';});
+    var nOk = good.filter(function(p){return p.s==='ok';}).length, nL = good.length - nOk;
+    $('summary').innerHTML =
+      '<span class="pill ok"><span class="dot"></span>'+nOk+' geschikt</span>'+
+      '<span class="pill likely"><span class="dot"></span>'+nL+' waarschijnlijk geschikt</span>'+
+      '<span class="pill no"><span class="dot"></span>'+bad.length+' uitgesloten</span>';
+    $('list').innerHTML = good.slice(0,MAX_SHOWN).map(card).join('') ||
+      '<li class="card no"><h3>Geen geschikte parking gevonden</h3><p class="meta">Probeer een grotere straal of een andere plaats.</p></li>';
+    $('exWrap').hidden = !bad.length;
+    $('exSum').textContent = 'Toon de '+bad.length+' uitgesloten parkings';
+    $('exList').innerHTML = bad.slice(0,MAX_SHOWN).map(card).join('');
+    drawMap(lat, lon, r, good.slice(0,MAX_SHOWN).concat(bad.slice(0,MAX_SHOWN)));
+    enrichNames(good.slice(0,MAX_SHOWN));
+    status('Resultaten voor een camper van '+fmt(h)+' m'+(label?' rond '+label.split(',').slice(0,2).join(','):' rond je locatie')+'.');
+  }
+
+  function rerender(){
+    var h = readHeight(); if (!last || h == null) return;
+    render(build(last.data, last.lat, last.lon, h + MARGIN, last.r), last.lat, last.lon, last.r, h, last.label);
+  }
+
+  function search(lat, lon, label){
+    var h = readHeight(), r = parseInt($('r').value,10), t0 = Date.now();
+    status('Parkings zoeken…'); $('go').disabled = $('geo').disabled = true;
+    var slow = setTimeout(function(){ status('Parkings zoeken… deze streek zit niet in onze vooraf geladen kaart, we vragen het live op. Dat kan even duren.'); }, 3000);
+    return parkingData(lat, lon, r).then(function(data){
+      last = {data:data, lat:lat, lon:lon, r:r, label:label};
+      render(build(data, lat, lon, h + MARGIN, r), lat, lon, r, h, label);
+    }).catch(function(){
+      status('De parkinggegevens zijn nu even niet bereikbaar. Probeer het over een minuut opnieuw.', true);
+    }).then(function(){ clearTimeout(slow); $('go').disabled = $('geo').disabled = false; });
+  }
+
+  function needHeight(){
+    if (readHeight() != null) return true;
+    status('Vul de hoogte van je camper in, tussen 1,5 en 4,5 m.', true); $('h').focus(); return false;
+  }
+
+  $('chips').addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if (!b) return;
+    $('h').value = b.getAttribute('data-h').replace('.',','); syncChips();
+    try { localStorage.setItem('pz_h', $('h').value); } catch(x){}
+    rerender();                                  // andere camper: meteen herrekenen, zonder opnieuw te zoeken
+  });
+  $('h').addEventListener('change', rerender);
+  function syncChips(){
+    var h = readHeight();
+    [].forEach.call(document.querySelectorAll('.chip'), function(c){
+      c.setAttribute('aria-pressed', String(h != null && Math.abs(h - parseFloat(c.getAttribute('data-h'))) < 0.001));
+    });
+  }
+  $('h').addEventListener('input', syncChips);
+
+  $('f').addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!needHeight()) return;
+    var q = $('q').value.trim();
+    if (!q){ status('Vul een plaats of adres in.', true); $('q').focus(); return; }
+    try { localStorage.setItem('pz_h', $('h').value); } catch(x){}
+    status('Locatie zoeken…'); $('go').disabled = true;
+    geocode(q).then(function(g){
+      if (!g){ $('go').disabled = false; status('We vinden "'+q+'" niet. Probeer een stad of een volledig adres.', true); return; }
+      return search(g.lat, g.lon, g.label);
+    }).catch(function(){ $('go').disabled = false; status('De locatiezoeker is nu even niet bereikbaar. Probeer het opnieuw.', true); });
+  });
+
+  // In een ingesloten kader (de Wix-pagina) geeft de browser geen locatie door: open de tool dan in een eigen tabblad.
+  var inFrame = (function(){ try { return window.top !== window.self; } catch(x){ return true; } })();
+  var geoBlocked = inFrame && !(document.featurePolicy && document.featurePolicy.allowsFeature && document.featurePolicy.allowsFeature('geolocation'));
+  function openOwnTab(){
+    var u = location.href.split('#')[0].split('?')[0] + '?geo=1&h=' + encodeURIComponent($('h').value) + '&r=' + $('r').value;
+    var w = window.open(u, '_blank', 'noopener');
+    status(w === null ? 'Open de parkingzoeker in een eigen tabblad om je locatie te gebruiken, of typ een plaats in.'
+                      : 'De parkingzoeker is geopend in een nieuw tabblad, waar je je locatie kan delen.', w === null);
+  }
+  function locate(){
+    if (!navigator.geolocation){ status('Je toestel deelt hier geen locatie. Typ een plaats in.', true); return; }
+    status('Je locatie ophalen…');
+    navigator.geolocation.getCurrentPosition(
+      function(p){ search(p.coords.latitude, p.coords.longitude, ''); },
+      function(err){
+        if (inFrame){ openOwnTab(); return; }
+        status(err && err.code === 1 ? 'Je browser blokkeert locatie delen voor deze pagina. Sta het toe via het slotje in de adresbalk, of typ een plaats in.'
+                                     : 'Je locatie ophalen lukte niet. Typ een plaats in.', true);
+      },
+      {timeout:10000, maximumAge:60000});
+  }
+  $('geo').addEventListener('click', function(){
+    if (!needHeight()) return;
+    if (geoBlocked){ openOwnTab(); return; }
+    locate();
+  });
+  // Geopend vanuit de Wix-pagina met "Rond mijn locatie": meteen verder zoeken.
+  (function(){
+    var p = new URLSearchParams(location.search);
+    if (p.get('h')) { $('h').value = p.get('h'); syncChips(); }
+    if (p.get('r') && /^(1000|2000|5000)$/.test(p.get('r'))) $('r').value = p.get('r');
+    if (p.get('geo') === '1' && readHeight() != null) locate();
+  })();
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-show]'); if (!b || !map) return;
+    var m = markers[b.getAttribute('data-show')]; if (!m) return;
+    map.setView(m.getLatLng(), 17); m.openPopup();
+    $('map').scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  try { var saved = localStorage.getItem('pz_h'); if (saved && !$('h').value) { $('h').value = saved; syncChips(); } } catch(x){}
+  loadIndex();                                   // tegeloverzicht alvast ophalen terwijl de bezoeker typt
+})();
+</script>
+</body>
+</html>
