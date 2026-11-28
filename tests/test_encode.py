@@ -38,3 +38,9 @@ with tempfile.TemporaryDirectory() as d:
     t = json.load(open(os.path.join(d, "site", "t", "509", "53.json")))
     assert len(t) == 2, t
 print("alle tests geslaagd")
+
+# naam valt terug op andere tags
+assert encode({"amenity": "parking", "official_name": "Parking Kolonel Dusart"}, 50.9, 5.3)[4] == "Parking Kolonel Dusart"
+assert encode({"amenity": "parking", "addr:street": "Kempische Steenweg", "addr:housenumber": "12"}, 50.9, 5.3)[4] == "Kempische Steenweg 12"
+assert encode({"amenity": "parking", "ref": "P3"}, 50.9, 5.3)[4] == "Parking P3"
+print("naam-fallback geslaagd")

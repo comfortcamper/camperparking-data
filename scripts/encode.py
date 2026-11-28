@@ -84,7 +84,12 @@ def encode(tags, lat, lon):
     h = min_height(parse_height(g("maxheight")), parse_height(g("maxheight:physical")))
     if k == 3:
         return [round(lat * 1e5), round(lon * 1e5), 3, h]
-    name = (g("name") or "")[:80]
+    name = (g("name") or g("name:nl") or g("official_name") or g("alt_name") or g("short_name") or "")
+    if not name and g("addr:street"):
+        name = (g("addr:street") + " " + (g("addr:housenumber") or "")).strip()
+    if not name and g("ref") and len(g("ref")) <= 12:
+        name = "Parking " + g("ref")
+    name = name[:80]
     cap = g("capacity") or ""
     cap = int(cap) if cap.isdigit() and int(cap) < 100000 else 0
     f = 0
