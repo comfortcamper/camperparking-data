@@ -44,3 +44,13 @@ assert encode({"amenity": "parking", "official_name": "Parking Kolonel Dusart"},
 assert encode({"amenity": "parking", "addr:street": "Kempische Steenweg", "addr:housenumber": "12"}, 50.9, 5.3)[4] == "Kempische Steenweg 12"
 assert encode({"amenity": "parking", "ref": "P3"}, 50.9, 5.3)[4] == "Parking P3"
 print("naam-fallback geslaagd")
+
+# extra soorten
+assert encode({"tourism": "camp_site", "name": "Camping De Kempen"}, 51.0, 5.0)[2:5] == [4, None, "Camping De Kempen"]
+assert encode({"amenity": "sanitary_dump_station"}, 51.0, 5.0)[2] == 5
+assert encode({"amenity": "water_point"}, 51.0, 5.0)[2] == 6
+assert encode({"highway": "rest_area", "name": "Aire de Wanlin"}, 51.0, 5.0)[2] == 7
+assert encode({"amenity": "charging_station", "operator": "Allego"}, 51.0, 5.0)[4] == "Allego"
+assert encode({"amenity": "charging_station", "access": "private"}, 51.0, 5.0) is None
+assert encode({"tourism": "caravan_site", "sanitary_dump_station": "yes", "drinking_water": "yes"}, 51.0, 5.0)[6] == 128 | 256
+print("extra soorten geslaagd")

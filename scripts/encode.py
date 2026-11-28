@@ -2,10 +2,12 @@
 
 Rij: [lat*1e5, lon*1e5, soort, hoogte_cm, naam, plaatsen, vlaggen]
   soort: 0 open parking, 1 overdekte/ondergrondse/verdiepingsparking,
-         2 camperplaats, 3 hoogtebalk
+         2 camperplaats, 3 hoogtebalk, 4 camping, 5 lozingspunt,
+         6 waterpunt, 7 rustplaats (snelweg), 8 laadpaal
   hoogte_cm: maximale hoogte in cm, -1 = uitdrukkelijk geen beperking, None = onbekend
   vlaggen (bits): 1 campers welkom, 2 campers verboden, 4 enkel klanten,
-                  8 P+R, 16 langs de straat, 32 gratis, 64 betalend
+                  8 P+R, 16 langs de straat, 32 gratis, 64 betalend,
+                  128 lozing aanwezig, 256 water aanwezig, 512 stroom aanwezig
 Achteraan staande standaardwaarden worden weggelaten om bestanden klein te houden.
 """
 import math
@@ -63,6 +65,16 @@ def kind_of(tags):
         return None
     if g("tourism") == "caravan_site":
         return 2
+    if g("tourism") == "camp_site":
+        return 4
+    if g("amenity") == "sanitary_dump_station":
+        return 5
+    if g("amenity") == "water_point":
+        return 6
+    if g("highway") in ("rest_area", "services"):
+        return 7
+    if g("amenity") == "charging_station":
+        return 8
     if g("amenity") != "parking":
         return None
     layer = g("layer")
@@ -87,8 +99,10 @@ def encode(tags, lat, lon):
     name = (g("name") or g("name:nl") or g("official_name") or g("alt_name") or g("short_name") or "")
     if not name and g("addr:street"):
         name = (g("addr:street") + " " + (g("addr:housenumber") or "")).strip()
-    if not name and g("ref") and len(g("ref")) <= 12:
+    if not name and g("ref") and len(g("ref")) <= 12 and k in (0, 1):
         name = "Parking " + g("ref")
+    if not name and k == 8 and g("operator"):
+        name = g("operator")
     name = name[:80]
     cap = g("capacity") or ""
     cap = int(cap) if cap.isdigit() and int(cap) < 100000 else 0
@@ -107,6 +121,12 @@ def encode(tags, lat, lon):
         f |= 32
     elif g("fee") not in (None, "no"):
         f |= 64
+    if g("sanitary_dump_station") in ("yes", "customers", "public"):
+        f |= 128
+    if g("drinking_water") == "yes" or g("water_point") == "yes":
+        f |= 256
+    if g("power_supply") in ("yes", "customers") or g("power_supply:camping") == "yes":
+        f |= 512
     row = [round(lat * 1e5), round(lon * 1e5), k, h, name, cap, f]
     while len(row) > 4 and row[-1] in (0, ""):
         row.pop()

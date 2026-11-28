@@ -60,11 +60,12 @@ jobs:
             echo "Poging $i mislukt, wacht $(( i * 60 )) s"; sleep $(( i * 60 ))
           done
           exit 1
-      - name: Parkings, camperplaatsen en hoogtebalken filteren
+      - name: Parkings, camperplekken, voorzieningen en hoogtebalken filteren
         run: |
           osmium tags-filter in.osm.pbf \
-            nwr/amenity=parking,parking_entrance \
-            nwr/tourism=caravan_site \
+            nwr/amenity=parking,parking_entrance,sanitary_dump_station,water_point,charging_station \
+            nwr/tourism=caravan_site,camp_site \
+            nwr/highway=rest_area,services \
             n/barrier=height_restrictor \
             -o filtered.osm.pbf
           rm in.osm.pbf
