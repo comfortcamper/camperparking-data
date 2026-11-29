@@ -9,6 +9,7 @@ enkel parkings, camperplaatsen en hoogtebalken, knipt ze in tegels van 0,1 bij
 0,1 graad en publiceert die op GitHub Pages. De Parkingzoeker laadt alleen de
 tegels rond de gezochte plek.
 
+- Alleen `web/index.html` aangepast? Dan publiceert de workflow binnen een minuut met de data van de laatste volledige opbouw.
 - Opnieuw opbouwen: tabblad **Actions** → *Parkingdata opbouwen* → **Run workflow**.
 - Mislukt één land, dan blijft de vorige versie online.
 - De Parkingzoeker zelf staat in `web/index.html` en wordt mee gepubliceerd op https://comfortcamper.github.io/camperparking-data/

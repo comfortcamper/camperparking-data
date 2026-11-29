@@ -4,9 +4,13 @@ on:
   schedule:
     - cron: "17 3 * * 1"   # elke maandag om 03:17 UTC
   workflow_dispatch:
+  push:                    # alleen de pagina aangepast: snel publiceren met de data van de laatste opbouw
+    branches: [main]
+    paths: ["web/**"]
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -17,6 +21,7 @@ concurrency:
 jobs:
   land:
     name: ${{ matrix.name }}
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 150
     strategy:
@@ -78,10 +83,11 @@ jobs:
         with:
           name: part-${{ matrix.name }}
           path: part/
-          retention-days: 3
+          retention-days: 10
 
   publiceren:
     needs: land          # alleen als alle landen gelukt zijn; anders blijft de vorige versie online
+    if: always() && (needs.land.result == 'success' || (github.event_name == 'push' && needs.land.result == 'skipped'))
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -92,10 +98,28 @@ jobs:
         with:
           python-version: "3.12"
       - uses: actions/download-artifact@v4
+        if: github.event_name != 'push'
         with:
           pattern: part-*
           path: parts
           merge-multiple: true
+      - name: Laatste volledige opbouw zoeken
+        if: github.event_name == 'push'
+        id: vorige
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id=$(gh run list -R "$GITHUB_REPOSITORY" --workflow build.yml --status success --limit 30 --json databaseId,event \
+               -q '[.[] | select(.event != "push")][0].databaseId')
+          echo "Data van opbouw $id"; echo "id=$id" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          pattern: part-*
+          path: parts
+          merge-multiple: true
+          run-id: ${{ steps.vorige.outputs.id }}
+          github-token: ${{ github.token }}
       - name: Tegels maken
         run: python scripts/make_tiles.py parts site
       - name: Parkingzoeker toevoegen

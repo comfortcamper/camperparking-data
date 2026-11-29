@@ -89,6 +89,34 @@
   .note{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);margin-top:20px;padding-top:12px}
   .note a{color:inherit}
   @media (max-width:640px){ .row{grid-template-columns:1fr 1fr} .row .loc{grid-column:1/-1;grid-row:1} #map{height:260px} }
+  /* Smalle schermen (gsm, en het ingesloten kader op de Wix-pagina): alles een maat kleiner.
+     Invoervelden blijven 16px, anders zoomt iOS in bij het typen. */
+  @media (max-width:480px){
+    html,body{font-size:14px;line-height:1.4}
+    .wrap{padding:12px}
+    h1{font-size:1.3rem}
+    .intro{font-size:.95rem;margin-bottom:14px}
+    form{padding:12px;border-radius:10px}
+    label,legend{font-size:.82rem;margin-bottom:4px}
+    fieldset{margin-bottom:10px}
+    .chip{padding:6px 10px;font-size:.82rem}
+    .row{gap:8px}
+    input,select{height:42px;font-size:16px}
+    .unit span{top:10px}
+    .btn{height:42px;padding:0 14px;font-size:.95rem}
+    .filters{gap:5px;margin-top:10px}
+    .filters label{font-size:.78rem;padding:3px 9px 3px 5px}
+    .ico{width:20px;height:20px} .ico svg{width:12px;height:12px}
+    #map{height:230px;margin-top:12px}
+    .summary{gap:6px;margin:12px 0 6px} .pill{font-size:.78rem;padding:3px 9px}
+    .card{padding:11px 12px;margin-bottom:8px}
+    .card h3{font-size:.98rem;gap:6px}
+    .meta,.why{font-size:.82rem}
+    .nav{gap:6px;margin-top:8px}
+    .nav a,.nav button{height:34px;padding:0 10px;font-size:.8rem}
+    h2.sub{font-size:1rem;margin:18px 0 8px}
+    .note{font-size:.78rem}
+  }
 </style>
 </head>
 <body>
