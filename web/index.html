@@ -65,14 +65,24 @@
   .nav button{height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:#fff;
     font:inherit;font-size:.9rem;cursor:pointer;color:var(--ink)}
   details{margin-top:8px} summary{cursor:pointer;color:var(--muted);padding:8px 0}
-  .filters{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;border:0;padding:0}
-  .filters legend{margin-bottom:6px}
-  .filters label{display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:.85rem;margin:0;
-    border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px 5px 7px;cursor:pointer;user-select:none}
-  .filters input{position:absolute;opacity:0;width:1px;height:1px}
-  .filters label:has(input:checked){border-color:var(--accent);background:#e7f1ee}
-  .filters label:has(input:focus-visible){outline:3px solid #7fb8a8;outline-offset:2px}
-  .filters label:not(:has(input:checked)) .ico{opacity:.45}
+  .fbar{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+  .fico{position:relative;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;color:#9aa5a3;
+    display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+  .fico svg{width:16px;height:16px}
+  .fico.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .fico .tip{position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);white-space:nowrap;
+    background:var(--ink);color:#fff;font-size:.78rem;font-weight:600;padding:4px 8px;border-radius:6px;pointer-events:none;z-index:5}
+  .fico .tip::after{content:"";position:absolute;top:100%;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:var(--ink)}
+  .fbtn{height:32px;border-radius:999px;border:1px solid var(--accent);background:#fff;color:var(--accent);font:inherit;
+    font-size:.85rem;font-weight:600;padding:0 12px 0 10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-left:2px}
+  .fbtn svg{width:14px;height:14px}
+  .fbtn[aria-expanded="true"]{background:var(--accent);color:#fff}
+  .fmenu{position:absolute;top:calc(100% + 6px);left:0;z-index:10;min-width:230px;background:#fff;border:1px solid var(--line);
+    border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding:6px;margin:0;list-style:none}
+  .fmenu li label{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:7px;cursor:pointer;font-weight:500;font-size:.92rem;margin:0}
+  .fmenu li label:hover{background:var(--soft)}
+  .fmenu input{width:18px;height:18px;margin:0;accent-color:var(--accent);flex:none}
+  .fmenu .ico{width:24px;height:24px}
   .ico{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;
     background:var(--accent);color:#fff;flex:none}
   .ico svg{width:14px;height:14px}
@@ -104,8 +114,10 @@
     input,select{height:42px;font-size:16px}
     .unit span{top:10px}
     .btn{height:42px;padding:0 14px;font-size:.95rem}
-    .filters{gap:5px;margin-top:10px}
-    .filters label{font-size:.78rem;padding:3px 9px 3px 5px}
+    .fbar{gap:5px;margin-top:10px}
+    .fico{width:30px;height:30px} .fico svg{width:14px;height:14px}
+    .fbtn{height:30px;font-size:.8rem}
+    .fmenu li label{font-size:.88rem;padding:7px 8px}
     .ico{width:20px;height:20px} .ico svg{width:12px;height:12px}
     #map{height:230px;margin-top:12px}
     .summary{gap:6px;margin:12px 0 6px} .pill{font-size:.78rem;padding:3px 9px}
@@ -153,7 +165,12 @@
       <button class="btn" id="go" type="submit">Zoek parkings</button>
       <button class="btn ghost" id="geo" type="button">Rond mijn locatie</button>
     </div>
-    <fieldset class="filters" id="filters"><legend>Toon</legend></fieldset>
+    <div class="fbar" id="fbar" role="group" aria-label="Getoonde soorten">
+      <span id="ficons" style="display:contents"></span>
+      <button type="button" class="fbtn" id="fbtn" aria-expanded="false" aria-controls="fmenu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z" fill="currentColor"/></svg>Filter</button>
+      <ul class="fmenu" id="fmenu" hidden></ul>
+    </div>
     <p id="status" role="status" aria-live="polite"></p>
   </form>
 
@@ -269,8 +286,8 @@
     you:     SVG('<circle cx="12" cy="12" r="5" fill="currentColor"/>')
   };
   // filter-sleutel, label, standaard aan
-  var FILTERS = [['parking','Parkings',true],['camper','Camperplaatsen',true],['camping','Campings',true],['rest','Rustplaatsen',true],
-                 ['dump','Lozingspunten',true],['water','Waterpunten',true],['charge','Laadpalen',false]];
+  var FILTERS = [['parking','Parkings',true],['camper','Camperplaatsen',false],['camping','Campings',false],['rest','Rustplaatsen',false],
+                 ['dump','Lozingspunten',false],['water','Waterpunten',false],['charge','Laadpalen',false]];
   var POI_TYPES = {dump:1, water:1, charge:1};
   function typeOf(t){
     if (t.tourism === 'caravan_site') return 'camper';
@@ -287,20 +304,56 @@
                dump:'Lozingspunt', water:'Waterpunt', charge:'Laadpaal'};
   var enabled = {};
   (function(){
-    var saved = null;
-    try { saved = JSON.parse(localStorage.getItem('pz_filters') || 'null'); } catch(x){}
-    var box = $('filters');
+    var saved = null, KEY = 'pz_types';
+    try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(x){}
+    var icons = $('ficons'), menu = $('fmenu'), btn = $('fbtn'), openTip = null;
     FILTERS.forEach(function(f){
       enabled[f[0]] = saved && f[0] in saved ? !!saved[f[0]] : f[2];
-      var lab = document.createElement('label');
-      lab.innerHTML = '<input type="checkbox" id="f-'+f[0]+'"'+(enabled[f[0]]?' checked':'')+'><span class="ico">'+ICON[f[0]]+'</span>'+f[1];
-      box.appendChild(lab);
+      // icoon in de balk: toont aan/uit met kleur, een tik toont de naam
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'fico'; b.id = 'fi-'+f[0]; b.setAttribute('aria-label', f[1]);
+      b.innerHTML = ICON[f[0]];
+      icons.appendChild(b);
+      // regel in het filtermenu
+      var li = document.createElement('li');
+      li.innerHTML = '<label><input type="checkbox" id="f-'+f[0]+'"><span class="ico">'+ICON[f[0]]+'</span>'+f[1]+'</label>';
+      menu.appendChild(li);
     });
-    box.addEventListener('change', function(e){
+    function paint(){
+      FILTERS.forEach(function(f){
+        var on = enabled[f[0]];
+        $('fi-'+f[0]).classList.toggle('on', on);
+        $('fi-'+f[0]).setAttribute('aria-label', f[1]+(on ? ' (aan)' : ' (uit)'));
+        $('f-'+f[0]).checked = on;
+        if (openTip === f[0]) $('fi-'+f[0]).querySelector('.tip').textContent = f[1]+(on ? '' : ' · uit');
+      });
+    }
+    function closeTip(){
+      if (!openTip) return;
+      var t = $('fi-'+openTip).querySelector('.tip'); if (t) t.remove(); openTip = null;
+    }
+    icons.addEventListener('click', function(e){
+      var b = e.target.closest('.fico'); if (!b) return;
+      var k = b.id.slice(3), same = openTip === k;
+      closeTip();
+      if (same) return;
+      var tip = document.createElement('span'); tip.className = 'tip'; tip.setAttribute('role','status');
+      b.appendChild(tip); openTip = k; paint();
+    });
+    btn.addEventListener('click', function(){
+      var open = menu.hidden;
+      menu.hidden = !open; btn.setAttribute('aria-expanded', String(open));
+      closeTip();
+    });
+    menu.addEventListener('change', function(e){
       var k = e.target.id.replace(/^f-/, ''); enabled[k] = e.target.checked;
-      try { localStorage.setItem('pz_filters', JSON.stringify(enabled)); } catch(x){}
-      rerender();
+      try { localStorage.setItem(KEY, JSON.stringify(enabled)); } catch(x){}
+      paint(); rerender();
     });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape'){ closeTip(); if (!menu.hidden){ menu.hidden = true; btn.setAttribute('aria-expanded','false'); btn.focus(); } }
+    });
+    paint();
   })();
 
   // Kleine cache: dezelfde zone of plaats opnieuw zoeken gaat meteen.
@@ -573,7 +626,7 @@
       '<span class="pill no"><span class="dot"></span>'+bad.length+' uitgesloten</span>'+
       (pois.length ? '<span class="pill"><span class="dot" style="background:#2f6fa3"></span>'+pois.length+' voorzieningen</span>' : '');
     $('list').innerHTML = good.slice(0,MAX_SHOWN).map(card).join('') ||
-      '<li class="card no"><h3>Geen geschikte plek gevonden</h3><p class="meta">Probeer een grotere straal, een andere plaats of zet meer soorten aan.</p></li>';
+      '<li class="card no"><h3>Geen geschikte plek gevonden</h3><p class="meta">Probeer een grotere straal, een andere plaats, of zet via Filter meer soorten aan.</p></li>';
     $('exWrap').hidden = !bad.length;
     $('exSum').textContent = 'Toon de '+bad.length+' uitgesloten plekken';
     $('exList').innerHTML = bad.slice(0,MAX_SHOWN).map(card).join('');
