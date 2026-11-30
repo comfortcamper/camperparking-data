@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Parkingzoeker | comfortcamper.be</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://overpass-api.de" crossorigin>
 <link rel="preconnect" href="https://comfortcamper.github.io" crossorigin>
 <link rel="preconnect" href="https://overpass.private.coffee" crossorigin>
@@ -13,73 +16,76 @@
 <style>
   :root{
     /* Pas deze kleuren aan de huisstijl aan */
-    --accent:#1f6f5c; --accent-ink:#ffffff; --ink:#1d2a2a; --muted:#5d6b6b;
-    --line:#dfe5e3; --bg:#ffffff; --soft:#f4f7f6;
-    --ok:#1f8a4c; --likely:#c77a00; --no:#8a9292;
+    /* huisstijl comfortcamper.be: okergeel, grijs, zwart en wit */
+    --accent:#DAA520; --accent-ink:#000000; --ink:#1a1a1a; --muted:#595959;
+    --line:#d9d9d9; --bg:#ffffff; --soft:#f4f4f4; --grey:#595959;
+    --ok:#DAA520; --likely:#595959; --no:#b3b3b3; --poi:#1a1a1a;
+    --r:8px;  /* één afronding voor alle knoppen, velden en vakken */
   }
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.45}
+    font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.45}
   .wrap{max-width:980px;margin:0 auto;padding:16px}
-  h1{font-size:1.6rem;margin:0 0 4px;font-weight:600}
+  h1,h2.sub{font-family:Comfortaa,Arial,sans-serif;font-weight:400}
+  h1{font-size:1.6rem;margin:0 0 4px}
   .lead{margin:0 0 16px;color:var(--muted)}
   .intro{max-width:68ch;margin:0 0 18px;color:var(--ink)}
   .intro p{margin:0 0 10px}
-  form{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px}
+  form{background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:16px}
   label,legend{display:block;font-weight:600;font-size:.9rem;margin:0 0 6px;padding:0}
   fieldset{border:0;margin:0 0 14px;padding:0}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
+  .chip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:var(--r);
     padding:8px 14px;font:inherit;font-size:.9rem;cursor:pointer}
   .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
   .row{display:grid;grid-template-columns:150px 1fr 130px;gap:12px;align-items:end}
-  input,select{width:100%;height:46px;border:1px solid var(--line);border-radius:8px;padding:0 12px;
+  input,select{width:100%;height:46px;border:1px solid var(--line);border-radius:var(--r);padding:0 12px;
     font:inherit;background:#fff;color:var(--ink)}
   .unit{position:relative}
   .unit span{position:absolute;right:12px;top:12px;color:var(--muted)}
   .unit input{padding-right:34px}
   .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-  .btn{height:46px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);
-    color:var(--accent-ink);font:inherit;font-weight:600;padding:0 20px;cursor:pointer}
-  .btn.ghost{background:#fff;color:var(--accent)}
+  .btn{height:46px;border-radius:var(--r);border:1px solid var(--accent);background:var(--accent);
+    color:var(--accent-ink);font:inherit;font-size:1.1rem;font-weight:700;padding:0 20px;cursor:pointer}
+  .btn.ghost{background:var(--grey);border-color:var(--grey);color:#fff}
   .btn:disabled{opacity:.6;cursor:wait}
-  :focus-visible{outline:3px solid #7fb8a8;outline-offset:2px}
+  :focus-visible{outline:3px solid #DAA520;outline-offset:2px}
   #status{margin:14px 0 0;min-height:1.4em;color:var(--muted)}
   #status.err{color:#a3261c}
-  #map{height:320px;border-radius:12px;border:1px solid var(--line);margin-top:16px;display:none}
+  #map{height:320px;border-radius:var(--r);border:1px solid var(--line);margin-top:16px;display:none}
   .summary{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
-  .pill{font-size:.85rem;border-radius:999px;padding:4px 12px;background:var(--soft);border:1px solid var(--line)}
+  .pill{font-size:.85rem;border-radius:var(--r);padding:4px 12px;background:var(--soft);border:1px solid var(--line)}
   .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
   .ok .dot,.dot.ok{background:var(--ok)} .likely .dot,.dot.likely{background:var(--likely)} .no .dot,.dot.no{background:var(--no)}
   ul{list-style:none;margin:0;padding:0}
-  .card{border:1px solid var(--line);border-left:5px solid var(--no);border-radius:10px;padding:14px;margin:0 0 10px}
+  .card{border:1px solid var(--line);border-left:5px solid var(--no);border-radius:var(--r);padding:14px;margin:0 0 10px}
   .card.ok{border-left-color:var(--ok)} .card.likely{border-left-color:var(--likely)}
   .card h3{margin:0;font-size:1.05rem}
   .meta{color:var(--muted);font-size:.9rem;margin:2px 0 0}
   .why{font-size:.9rem;margin:6px 0 0;font-weight:600}
-  .card.ok .why{color:var(--ok)} .card.likely .why{color:var(--likely)} .card.no .why{color:var(--muted)}
+  .card.ok .why{color:#9C7616} .card.likely .why{color:var(--likely)} .card.no .why{color:var(--muted)}
   .nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-  .nav a{display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:8px;
-    text-decoration:none;font-weight:600;font-size:.9rem;border:1px solid var(--accent);color:var(--accent)}
-  .nav a.primary{background:var(--accent);color:var(--accent-ink)}
-  .nav button{height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:#fff;
+  .nav a{display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:var(--r);
+    text-decoration:none;font-weight:600;font-size:.9rem;border:1px solid var(--grey);color:var(--ink)}
+  .nav a.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+  .nav button{height:40px;padding:0 12px;border-radius:var(--r);border:1px solid var(--line);background:#fff;
     font:inherit;font-size:.9rem;cursor:pointer;color:var(--ink)}
   details{margin-top:8px} summary{cursor:pointer;color:var(--muted);padding:8px 0}
   .fbar{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:14px 0 0}
-  .fico{position:relative;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;color:#9aa5a3;
+  .fico{position:relative;width:32px;height:32px;border-radius:var(--r);border:1px solid var(--line);background:#fff;color:var(--muted);
     display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
   .fico svg{width:16px;height:16px}
-  .fico.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .fico.on{background:var(--accent);border-color:var(--accent);color:#000}
   .fico .tip{position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);white-space:nowrap;
-    background:var(--ink);color:#fff;font-size:.78rem;font-weight:600;padding:4px 8px;border-radius:6px;pointer-events:none;z-index:5}
+    background:var(--ink);color:#fff;font-size:.78rem;font-weight:600;padding:4px 8px;border-radius:var(--r);pointer-events:none;z-index:5}
   .fico .tip::after{content:"";position:absolute;top:100%;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:var(--ink)}
-  .fbtn{height:32px;border-radius:999px;border:1px solid var(--accent);background:#fff;color:var(--accent);font:inherit;
+  .fbtn{height:32px;border-radius:var(--r);border:1px solid var(--grey);background:#fff;color:var(--grey);font:inherit;
     font-size:.85rem;font-weight:600;padding:0 12px 0 10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-left:2px}
   .fbtn svg{width:14px;height:14px}
-  .fbtn[aria-expanded="true"]{background:var(--accent);color:#fff}
+  .fbtn[aria-expanded="true"]{background:var(--grey);color:#fff}
   .fmenu{position:absolute;top:calc(100% + 6px);left:0;z-index:10;min-width:230px;background:#fff;border:1px solid var(--line);
-    border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding:6px;margin:0;list-style:none}
-  .fmenu li label{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:7px;cursor:pointer;font-weight:500;font-size:.92rem;margin:0}
+    border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.14);padding:6px;margin:0;list-style:none}
+  .fmenu li label{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--r);cursor:pointer;font-weight:500;font-size:.92rem;margin:0}
   .fmenu li label:hover{background:var(--soft)}
   .fmenu input{width:18px;height:18px;margin:0;accent-color:var(--accent);flex:none}
   .fmenu .ico{width:24px;height:24px}
@@ -87,15 +93,15 @@
     background:var(--accent);color:#fff;flex:none}
   .ico svg{width:14px;height:14px}
   .card h3{display:flex;align-items:center;gap:8px}
-  .card.ok .ico{background:var(--ok)} .card.likely .ico{background:var(--likely)} .card.no .ico{background:var(--no)}
-  .card.poi{border-left-color:#2f6fa3} .card.poi .ico{background:#2f6fa3}
-  .card.poi .why{color:#2f6fa3}
+  .card.ok .ico{background:var(--ok);color:#000} .card.likely .ico{background:var(--likely)} .card.no .ico{background:var(--no)}
+  .card.poi{border-left-color:var(--poi)} .card.poi .ico{background:var(--poi)}
+  .card.poi .why{color:var(--poi)}
   h2.sub{font-size:1.1rem;margin:22px 0 10px}
   .pin{background:none;border:0}
   .pin span{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;
     color:#fff;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
   .pin span svg{width:14px;height:14px}
-  .pin .s-ok{background:#1f8a4c} .pin .s-likely{background:#c77a00} .pin .s-no{background:#8a9292;opacity:.75} .pin .s-poi{background:#2f6fa3}
+  .pin .s-ok{background:#DAA520;color:#000} .pin .s-likely{background:#595959} .pin .s-no{background:#b3b3b3;opacity:.8} .pin .s-poi{background:#1a1a1a}
   .note{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);margin-top:20px;padding-top:12px}
   .note a{color:inherit}
   @media (max-width:640px){ .row{grid-template-columns:1fr 1fr} .row .loc{grid-column:1/-1;grid-row:1} #map{height:260px} }
@@ -106,14 +112,14 @@
     .wrap{padding:12px}
     h1{font-size:1.3rem}
     .intro{font-size:.95rem;margin-bottom:14px}
-    form{padding:12px;border-radius:10px}
+    form{padding:12px;border-radius:var(--r)}
     label,legend{font-size:.82rem;margin-bottom:4px}
     fieldset{margin-bottom:10px}
     .chip{padding:6px 10px;font-size:.82rem}
     .row{gap:8px}
     input,select{height:42px;font-size:16px}
     .unit span{top:10px}
-    .btn{height:42px;padding:0 14px;font-size:.95rem}
+    .btn{height:44px;padding:0 14px;font-size:1.1rem}
     .fbar{gap:5px;margin-top:10px}
     .fico{width:30px;height:30px} .fico svg{width:14px;height:14px}
     .fbtn{height:30px;font-size:.8rem}
@@ -133,14 +139,14 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>Camperparking zoeken</h1>
+  <h1>camperparking zoeken</h1>
   <div class="intro">
     <p>Of je camper onder de slagboom past, zoek je liever thuis uit dan met een rij auto's achter je. Daarom maakten we deze gratis tool: kies je camper, zoek een plek, en wij checken bijna 2,5&nbsp;miljoen parkings, camperplaatsen en hoogtebalken in 14 landen. Eén tik en je gps rijdt je erheen.</p>
   </div>
 
   <form id="f" novalidate>
     <fieldset>
-      <legend>De comfortcamper.be campers</legend>
+      <legend>de comfortcamper.be campers</legend>
       <div class="chips" id="chips">
         <button type="button" class="chip" data-h="3.1" aria-pressed="false">LMC mobilhome · 3,1 m</button>
         <button type="button" class="chip" data-h="2.8" aria-pressed="false">Adria buscamper · 2,8 m</button>
@@ -149,7 +155,7 @@
     </fieldset>
     <div class="row">
       <div>
-        <label for="h">Hoogte camper</label>
+        <label for="h">hoogte camper</label>
         <div class="unit"><input id="h" inputmode="decimal" autocomplete="off" placeholder="bv. 2,95" required><span>m</span></div>
       </div>
       <div class="loc">
@@ -157,18 +163,18 @@
         <input id="q" type="search" autocomplete="off" placeholder="Stad, straat of bezienswaardigheid" required>
       </div>
       <div>
-        <label for="r">Straal</label>
+        <label for="r">straal</label>
         <select id="r"><option value="1000">1 km</option><option value="2000" selected>2 km</option><option value="5000">5 km</option></select>
       </div>
     </div>
     <div class="actions">
-      <button class="btn" id="go" type="submit">Zoek parkings</button>
-      <button class="btn ghost" id="geo" type="button">Rond mijn locatie</button>
+      <button class="btn" id="go" type="submit">zoek parkings</button>
+      <button class="btn ghost" id="geo" type="button">rond mijn locatie</button>
     </div>
     <div class="fbar" id="fbar" role="group" aria-label="Getoonde soorten">
       <span id="ficons" style="display:contents"></span>
       <button type="button" class="fbtn" id="fbtn" aria-expanded="false" aria-controls="fmenu">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z" fill="currentColor"/></svg>Filter</button>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z" fill="currentColor"/></svg>filter</button>
       <ul class="fmenu" id="fmenu" hidden></ul>
     </div>
     <p id="status" role="status" aria-live="polite"></p>
@@ -178,7 +184,7 @@
   <div class="summary" id="summary"></div>
   <ul id="list"></ul>
   <details id="exWrap" hidden><summary id="exSum"></summary><ul id="exList"></ul></details>
-  <div id="poiWrap" hidden><h2 class="sub">Voorzieningen in de buurt</h2><ul id="poiList"></ul></div>
+  <div id="poiWrap" hidden><h2 class="sub">voorzieningen in de buurt</h2><ul id="poiList"></ul></div>
 
   <p class="note">
     We rekenen met 10 cm veiligheidsmarge bovenop je camperhoogte. De gegevens komen uit OpenStreetMap en zijn niet altijd volledig of actueel:
@@ -286,8 +292,8 @@
     you:     SVG('<circle cx="12" cy="12" r="5" fill="currentColor"/>')
   };
   // filter-sleutel, label, standaard aan
-  var FILTERS = [['parking','Parkings',true],['camper','Camperplaatsen',false],['camping','Campings',false],['rest','Rustplaatsen',false],
-                 ['dump','Lozingspunten',false],['water','Waterpunten',false],['charge','Laadpalen',false]];
+  var FILTERS = [['parking','parkings',true],['camper','camperplaatsen',false],['camping','campings',false],['rest','rustplaatsen',false],
+                 ['dump','lozingspunten',false],['water','waterpunten',false],['charge','laadpalen',false]];
   var POI_TYPES = {dump:1, water:1, charge:1};
   function typeOf(t){
     if (t.tourism === 'caravan_site') return 'camper';
@@ -300,8 +306,8 @@
     return null;
   }
   function filterKey(type){ return type === 'garage' ? 'parking' : type; }
-  var LABEL = {parking:'Parkeerterrein', garage:'Parkeergarage', camper:'Camperplaats', camping:'Camping', rest:'Rustplaats',
-               dump:'Lozingspunt', water:'Waterpunt', charge:'Laadpaal'};
+  var LABEL = {parking:'parkeerterrein', garage:'parkeergarage', camper:'camperplaats', camping:'camping', rest:'rustplaats',
+               dump:'lozingspunt', water:'waterpunt', charge:'laadpaal'};
   var enabled = {};
   (function(){
     var saved = null, KEY = 'pz_types';
@@ -580,10 +586,10 @@
     var ll = p.lat.toFixed(6)+','+p.lon.toFixed(6);
     var nav = p.s === 'no' ? '' :
       '<div class="nav">'+
-      '<a class="primary" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+ll+'&travelmode=driving">Navigeer met Google Maps</a>'+
+      '<a class="primary" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+ll+'&travelmode=driving">navigeer met Google Maps</a>'+
       '<a target="_blank" rel="noopener" href="https://waze.com/ul?ll='+ll+'&navigate=yes">Waze</a>'+
       '<a target="_blank" rel="noopener" href="https://maps.apple.com/?daddr='+ll+'&dirflg=d">Apple Kaarten</a>'+
-      '<button type="button" data-show="'+esc(p.id)+'">Toon op kaart</button></div>';
+      '<button type="button" data-show="'+esc(p.id)+'">toon op kaart</button></div>';
     var meta = p.s === 'poi' ? p.desc.split(' · ').slice(1).concat([fmtDist(p.d)]).join(' · ') : p.desc+' · '+fmtDist(p.d);
     return '<li class="card '+p.s+'" id="c-'+esc(p.id)+'"><h3><span class="ico">'+ICON[p.type]+'</span><span class="nm">'+esc(p.name)+'</span></h3>'+
       '<p class="meta">'+esc(meta)+'</p><p class="why">'+esc(p.why)+'</p>'+nav+'</li>';
@@ -602,8 +608,8 @@
       layer = L.layerGroup().addTo(map);
     }
     layer.clearLayers(); markers = {};
-    L.circle([lat,lon], {radius:r, color:'#1f6f5c', weight:1, fillOpacity:0.04}).addTo(layer);
-    L.circleMarker([lat,lon], {radius:5, color:'#1d2a2a', fillColor:'#1d2a2a', fillOpacity:1}).addTo(layer).bindPopup('Je zoeklocatie');
+    L.circle([lat,lon], {radius:r, color:'#DAA520', weight:1, fillOpacity:0.04}).addTo(layer);
+    L.circleMarker([lat,lon], {radius:5, color:'#1a1a1a', fillColor:'#1a1a1a', fillOpacity:1}).addTo(layer).bindPopup('Je zoeklocatie');
     list.slice().reverse().forEach(function(p){          // beste plekken bovenaan tekenen
       var m = L.marker([p.lat,p.lon], {icon:pin(p.type, p.s), title:p.name, keyboard:false}).addTo(layer);
       var link = p.s==='no' ? '' : '<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+p.lat.toFixed(6)+','+p.lon.toFixed(6)+'&travelmode=driving">Navigeer</a>';
@@ -624,11 +630,11 @@
       '<span class="pill ok"><span class="dot"></span>'+nOk+' geschikt</span>'+
       '<span class="pill likely"><span class="dot"></span>'+nL+' waarschijnlijk geschikt</span>'+
       '<span class="pill no"><span class="dot"></span>'+bad.length+' uitgesloten</span>'+
-      (pois.length ? '<span class="pill"><span class="dot" style="background:#2f6fa3"></span>'+pois.length+' voorzieningen</span>' : '');
+      (pois.length ? '<span class="pill"><span class="dot" style="background:var(--poi)"></span>'+pois.length+' voorzieningen</span>' : '');
     $('list').innerHTML = good.slice(0,MAX_SHOWN).map(card).join('') ||
-      '<li class="card no"><h3>Geen geschikte plek gevonden</h3><p class="meta">Probeer een grotere straal, een andere plaats, of zet via Filter meer soorten aan.</p></li>';
+      '<li class="card no"><h3>geen geschikte plek gevonden</h3><p class="meta">Probeer een grotere straal, een andere plaats, of zet via filter meer soorten aan.</p></li>';
     $('exWrap').hidden = !bad.length;
-    $('exSum').textContent = 'Toon de '+bad.length+' uitgesloten plekken';
+    $('exSum').textContent = 'toon de '+bad.length+' uitgesloten plekken';
     $('exList').innerHTML = bad.slice(0,MAX_SHOWN).map(card).join('');
     $('poiWrap').hidden = !pois.length;
     $('poiList').innerHTML = pois.slice(0,30).map(card).join('');
