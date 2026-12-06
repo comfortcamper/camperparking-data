@@ -95,3 +95,30 @@ assert n == [4475000, 181000, 0, 210], n
 n = encode({"tourism": "camp_site"}, 44.75, 1.81, (200, True))   # campings: niet gekoppeld
 assert n == [4475000, 181000, 4], n
 print("koppeling balken geslaagd")
+
+# --- ontbrekend land aanvullen met de online versie ---
+import gzip, http.server, threading, functools  # noqa: E402,E401
+with tempfile.TemporaryDirectory() as d:
+    web = os.path.join(d, "web"); os.makedirs(os.path.join(web, "parts"))
+    json.dump({"countries": ["belgium", "netherlands"]}, open(os.path.join(web, "index.json"), "w"))
+    open(os.path.join(web, "parts", "netherlands.json.gz"), "wb").write(gzip.compress(b'[[5200000,500000,0]]'))
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(http.server.SimpleHTTPRequestHandler, directory=web))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{srv.server_port}/"
+    parts = os.path.join(d, "parts"); os.makedirs(parts)
+    json.dump([[5093000, 533800, 0]], open(os.path.join(parts, "belgium.json"), "w"))
+    fm = os.path.join(os.path.dirname(__file__), "..", "scripts", "fill_missing.py")
+    r = subprocess.run([sys.executable, fm, parts, base], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert json.load(open(os.path.join(parts, "netherlands.json"))) == [[5200000, 500000, 0]]
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), "..", "scripts", "make_tiles.py"), parts, os.path.join(d, "site")], check=True, capture_output=True)
+    meta = json.load(open(os.path.join(d, "site", "index.json")))
+    assert meta["old"] == ["netherlands"] and meta["countries"] == ["belgium", "netherlands"], meta
+    assert os.path.exists(os.path.join(d, "site", "parts", "belgium.json.gz"))
+    # land dat nergens te vinden is: fout, niets publiceren
+    json.dump({"countries": ["belgium", "netherlands", "norway"]}, open(os.path.join(web, "index.json"), "w"))
+    os.remove(os.path.join(parts, "netherlands.json"))
+    r = subprocess.run([sys.executable, fm, parts, base], capture_output=True, text=True)
+    assert r.returncode != 0 and "norway" in r.stderr, r.stdout + r.stderr
+    srv.shutdown()
+print("aanvullen met vorige versie geslaagd")

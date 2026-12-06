@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:                    # alleen de pagina aangepast: snel publiceren met de data van de laatste opbouw
     branches: [main]
-    paths: ["web/**"]
+    paths: ["web/**", "scripts/make_tiles.py", "scripts/fill_missing.py"]
 
 permissions:
   contents: read
@@ -87,8 +87,8 @@ jobs:
           retention-days: 10
 
   publiceren:
-    needs: land          # alleen als alle landen gelukt zijn; anders blijft de vorige versie online
-    if: always() && (needs.land.result == 'success' || (github.event_name == 'push' && needs.land.result == 'skipped'))
+    needs: land          # ook als een land mislukt: dat land krijgt zijn vorige versie (fill_missing.py)
+    if: always() && !cancelled()
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -110,17 +110,20 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          id=$(gh run list -R "$GITHUB_REPOSITORY" --workflow build.yml --status success --limit 30 --json databaseId,event \
+          id=$(gh run list -R "$GITHUB_REPOSITORY" --workflow build.yml --status completed --limit 30 --json databaseId,event \
                -q '[.[] | select(.event != "push")][0].databaseId')
           echo "Data van opbouw $id"; echo "id=$id" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && steps.vorige.outputs.id != ''
+        continue-on-error: true   # bestanden van de vorige opbouw kunnen verlopen zijn: dan haalt de volgende stap ze online
         with:
           pattern: part-*
           path: parts
           merge-multiple: true
           run-id: ${{ steps.vorige.outputs.id }}
           github-token: ${{ github.token }}
+      - name: Ontbrekende landen aanvullen met de vorige versie
+        run: python scripts/fill_missing.py parts "https://comfortcamper.github.io/camperparking-data/"
       - name: Tegels maken
         run: python scripts/make_tiles.py parts site
       - name: Parkingzoeker toevoegen

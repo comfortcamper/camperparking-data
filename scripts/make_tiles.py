@@ -5,6 +5,7 @@ Schrijft uitvoermap/t/<latkey>/<lonkey>.json en uitvoermap/index.json.
 """
 import datetime
 import glob
+import gzip
 import json
 import math
 import os
@@ -17,15 +18,21 @@ def tile_key(lat5, lon5):
 
 def main(src, dst):
     tiles, seen, countries = {}, set(), []
+    os.makedirs(os.path.join(dst, "parts"), exist_ok=True)
     for path in sorted(glob.glob(os.path.join(src, "**", "*.json"), recursive=True)):
-        countries.append(os.path.splitext(os.path.basename(path))[0])
-        with open(path, encoding="utf-8") as fh:
-            for row in json.load(fh):
-                ident = (row[0], row[1], row[2])
-                if ident in seen:          # grensstreken overlappen tussen landbestanden
-                    continue
-                seen.add(ident)
-                tiles.setdefault(tile_key(row[0], row[1]), []).append(row)
+        name = os.path.splitext(os.path.basename(path))[0]
+        countries.append(name)
+        with open(path, "rb") as fh:
+            raw = fh.read()
+        # landbestand mee publiceren: reservekopie als dit land de volgende keer mislukt
+        with open(os.path.join(dst, "parts", name + ".json.gz"), "wb") as fh:
+            fh.write(gzip.compress(raw, 9))
+        for row in json.loads(raw):
+            ident = (row[0], row[1], row[2])
+            if ident in seen:              # grensstreken overlappen tussen landbestanden
+                continue
+            seen.add(ident)
+            tiles.setdefault(tile_key(row[0], row[1]), []).append(row)
     index = {}
     for (la, lo), rows in tiles.items():
         d = os.path.join(dst, "t", str(la))
@@ -35,9 +42,12 @@ def main(src, dst):
         index.setdefault(str(la), []).append(lo)
     for v in index.values():
         v.sort()
+    old_file = os.path.join(src, "_oud.txt")
+    old = [c for c in open(old_file).read().split() if c] if os.path.exists(old_file) else []
     meta = {
         "built": datetime.date.today().isoformat(),
         "countries": countries,
+        "old": old,                      # landen met de data van een vorige opbouw
         "tile": 0.1,
         "rows": len(seen),
         "index": index,
