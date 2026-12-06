@@ -2,12 +2,14 @@
 
 Rij: [lat*1e5, lon*1e5, soort, hoogte_cm, naam, plaatsen, vlaggen]
   soort: 0 open parking, 1 overdekte/ondergrondse/verdiepingsparking,
-         2 camperplaats, 3 hoogtebalk, 4 camping, 5 lozingspunt,
+         2 camperplaats, 3 hoogtebalk (vervallen: balken zitten nu in de hoogte
+         van hun parking, zie geo.py), 4 camping, 5 lozingspunt,
          6 waterpunt, 7 rustplaats (snelweg), 8 laadpaal
   hoogte_cm: maximale hoogte in cm, -1 = uitdrukkelijk geen beperking, None = onbekend
   vlaggen (bits): 1 campers welkom, 2 campers verboden, 4 enkel klanten,
                   8 P+R, 16 langs de straat, 32 gratis, 64 betalend,
-                  128 lozing aanwezig, 256 water aanwezig, 512 stroom aanwezig
+                  128 lozing aanwezig, 256 water aanwezig, 512 stroom aanwezig,
+                  1024 hoogtebalk aanwezig waarvan de hoogte onbekend is
 Achteraan staande standaardwaarden worden weggelaten om bestanden klein te houden.
 """
 import math
@@ -55,12 +57,43 @@ def min_height(a, b):
     return min(a, b)
 
 
+# Soorten waarbij hoogtebalken en hoogtes op toegangswegen meetellen.
+HEIGHT_KINDS = (0, 1, 2, 7)
+
+
+def tag_height(tags):
+    g = tags.get
+    return min_height(parse_height(g("maxheight")), parse_height(g("maxheight:physical")))
+
+
+def restriction_point(tags):
+    """Voor een knoop: (True, hoogte_cm of None) als het een hoogtebalk/inrit met hoogte is, anders (False, None)."""
+    g = tags.get
+    h = tag_height(tags)
+    if g("barrier") == "height_restrictor":
+        if h == -1:
+            return False, None
+        return True, h                      # None = balk zonder ingevulde hoogte
+    if g("amenity") == "parking_entrance" and h is not None and h > 0:
+        return True, h
+    return False, None
+
+
+def way_height(tags):
+    """Hoogte in cm van een weg met een hoogtebeperking (bv. de toegangsweg), anders None."""
+    if not tags.get("highway") or tags.get("highway") in ("rest_area", "services"):
+        return None
+    if tags.get("amenity") == "parking":
+        return None
+    h = tag_height(tags)
+    return h if h is not None and h > 0 else None
+
+
 def kind_of(tags):
     """Geeft de soort terug, of None als het object niet in de tegels hoort."""
     g = tags.get
     if g("barrier") == "height_restrictor" or g("amenity") == "parking_entrance":
-        h = min_height(parse_height(g("maxheight")), parse_height(g("maxheight:physical")))
-        return 3 if (h is not None and h > 0) else None
+        return None
     if g("access") in SKIP_ACCESS:
         return None
     if g("tourism") == "caravan_site":
@@ -87,15 +120,21 @@ def kind_of(tags):
     return 0
 
 
-def encode(tags, lat, lon):
-    """Eén rij, of None als het object niet bewaard moet worden."""
+def encode(tags, lat, lon, near=None):
+    """Eén rij, of None als het object niet bewaard moet worden.
+
+    near: (laagste hoogte in cm van balken/toegangswegen die bij deze plek horen of None,
+           True als er een balk zonder ingevulde hoogte bij hoort) — zie geo.match.
+    """
     k = kind_of(tags)
     if k is None or lat is None or lon is None or not (math.isfinite(lat) and math.isfinite(lon)):
         return None
     g = tags.get
-    h = min_height(parse_height(g("maxheight")), parse_height(g("maxheight:physical")))
-    if k == 3:
-        return [round(lat * 1e5), round(lon * 1e5), 3, h]
+    h = tag_height(tags)
+    unknown_barrier = False
+    if near and k in HEIGHT_KINDS:
+        h = min_height(h, near[0])
+        unknown_barrier = bool(near[1])
     name = (g("name") or g("name:nl") or g("official_name") or g("alt_name") or g("short_name") or "")
     if not name and g("addr:street"):
         name = (g("addr:street") + " " + (g("addr:housenumber") or "")).strip()
@@ -127,6 +166,8 @@ def encode(tags, lat, lon):
         f |= 256
     if g("power_supply") in ("yes", "customers") or g("power_supply:camping") == "yes":
         f |= 512
+    if unknown_barrier:
+        f |= 1024
     row = [round(lat * 1e5), round(lon * 1e5), k, h, name, cap, f]
     while len(row) > 4 and row[-1] in (0, ""):
         row.pop()

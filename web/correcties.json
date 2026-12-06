@@ -1,0 +1,4 @@
+{
+  "uitleg": "Eigen hoogtes van comfortcamper.be. Deze gaan in de Parkingzoeker altijd voor op OpenStreetMap. Eén regel per plek: lat/lon van de plek (zoals in de meldingsmail), maxheight in meter of \"geen\" voor geen beperking, optioneel straal in meter (standaard 40). Na een wijziging staat ze binnen een minuut online.",
+  "correcties": []
+}

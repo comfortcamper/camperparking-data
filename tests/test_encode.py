@@ -18,7 +18,8 @@ assert encode({"amenity": "parking"}, 50.93, 5.338) == [5093000, 533800, 0]
 assert encode({"amenity": "parking", "access": "private"}, 50.9, 5.3) is None
 assert encode({"amenity": "parking", "parking": "underground", "maxheight": "1.9"}, 50.9, 5.3) == [5090000, 530000, 1, 190]
 assert encode({"tourism": "caravan_site", "name": "Camperplaats Kanaal", "fee": "no"}, 51.2, 3.2) == [5120000, 320000, 2, None, "Camperplaats Kanaal", 0, 32]
-assert encode({"barrier": "height_restrictor", "maxheight": "2.1"}, 51.2, 3.2) == [5120000, 320000, 3, 210]
+# balken zijn geen losse rijen meer: ze zitten in de hoogte van hun parking
+assert encode({"barrier": "height_restrictor", "maxheight": "2.1"}, 51.2, 3.2) is None
 assert encode({"barrier": "height_restrictor"}, 51.2, 3.2) is None
 assert encode({"amenity": "parking", "motorhome": "no", "capacity": "40"}, 51.0, 4.0) == [5100000, 400000, 0, None, "", 40, 2]
 assert encode({"amenity": "parking", "maxheight": "none"}, 51.0, 4.0) == [5100000, 400000, 0, -1]
@@ -54,3 +55,43 @@ assert encode({"amenity": "charging_station", "operator": "Allego"}, 51.0, 5.0)[
 assert encode({"amenity": "charging_station", "access": "private"}, 51.0, 5.0) is None
 assert encode({"tourism": "caravan_site", "sanitary_dump_station": "yes", "drinking_water": "yes"}, 51.0, 5.0)[6] == 128 | 256
 print("extra soorten geslaagd")
+
+# --- koppeling balken/toegangswegen aan parkings ---
+from encode import restriction_point, way_height  # noqa: E402
+from geo import PointIndex, match  # noqa: E402
+
+assert restriction_point({"barrier": "height_restrictor"}) == (True, None)
+assert restriction_point({"barrier": "height_restrictor", "maxheight": "2"}) == (True, 200)
+assert restriction_point({"barrier": "height_restrictor", "maxheight": "none"}) == (False, None)
+assert restriction_point({"amenity": "parking_entrance"}) == (False, None)
+assert way_height({"highway": "service", "maxheight": "2.2"}) == 220
+assert way_height({"highway": "service", "maxheight": "default"}) is None
+assert way_height({"amenity": "parking", "maxheight": "2"}) is None
+
+# grote parking van ± 200 x 150 m; middelpunt (44.7500, 1.8100)
+sq = [(44.7493, 1.8088), (44.7493, 1.8112), (44.7507, 1.8112), (44.7507, 1.8088), (44.7493, 1.8088)]
+idx = PointIndex()
+idx.add(44.7500, 1.8088, None, "b")        # balk zonder hoogte op de rand, ± 95 m van het midden
+assert match(idx, 44.75, 1.81, [sq]) == (None, True)
+assert match(idx, 44.75, 1.81) == (None, False)   # zonder omtrek: te ver van het punt (vroegere fout)
+
+idx = PointIndex()
+idx.add(44.74985, 1.8115, 200, "b")       # balk ± 30 m buiten de rand: telt niet
+assert match(idx, 44.75, 1.81, [sq]) == (None, False)
+idx.add(44.7493, 1.81135, 200, "b")       # balk ± 12 m buiten de rand: telt wel
+assert match(idx, 44.75, 1.81, [sq]) == (200, False)
+
+idx = PointIndex()
+for p in [(44.7480, 1.8100), (44.7487, 1.8100), (44.7494, 1.8100)]:   # toegangsweg met maxheight 2,0 die in de parking eindigt
+    idx.add(p[0], p[1], 200, "w")
+assert match(idx, 44.75, 1.81, [sq]) == (200, False)
+
+n = encode({"amenity": "parking", "fee": "no"}, 44.75, 1.81, (200, False))
+assert n == [4475000, 181000, 0, 200, "", 0, 32], n
+n = encode({"amenity": "parking"}, 44.75, 1.81, (None, True))
+assert n == [4475000, 181000, 0, None, "", 0, 1024], n
+n = encode({"amenity": "parking", "maxheight": "none"}, 44.75, 1.81, (210, False))
+assert n == [4475000, 181000, 0, 210], n
+n = encode({"tourism": "camp_site"}, 44.75, 1.81, (200, True))   # campings: niet gekoppeld
+assert n == [4475000, 181000, 4], n
+print("koppeling balken geslaagd")

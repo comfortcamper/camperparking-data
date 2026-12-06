@@ -102,6 +102,15 @@
     color:#fff;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
   .pin span svg{width:14px;height:14px}
   .pin .s-ok{background:#DAA520;color:#000} .pin .s-likely{background:#595959} .pin .s-no{background:#b3b3b3;opacity:.8} .pin .s-poi{background:#1a1a1a}
+  .rep{border:0;background:none;padding:0 4px;height:auto;color:var(--muted);text-decoration:underline;font:inherit;font-size:.85rem;cursor:pointer}
+  .nav .rep{height:40px;border:0;background:none;text-decoration:underline;color:var(--muted)}
+  .repf{margin-top:10px;padding:12px;background:var(--soft);border:1px solid var(--line);border-radius:var(--r)}
+  .repf label{margin-top:8px}
+  .repf label:first-child{margin-top:0}
+  .repf .chk{display:flex;align-items:center;gap:8px;font-weight:500}
+  .repf .chk input{width:18px;height:18px;accent-color:var(--accent)}
+  .repf .btn{display:inline-flex;align-items:center;text-decoration:none;margin-top:12px;font-size:1rem;height:42px}
+  .repf .meta{margin-top:8px}
   .note{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);margin-top:20px;padding-top:12px}
   .note a{color:inherit}
   @media (max-width:640px){ .row{grid-template-columns:1fr 1fr} .row .loc{grid-column:1/-1;grid-row:1} #map{height:260px} }
@@ -135,6 +144,7 @@
     .nav a,.nav button{height:34px;padding:0 10px;font-size:.8rem}
     h2.sub{font-size:1rem;margin:18px 0 8px}
     .note{font-size:.78rem}
+    .nav .rep,.rep{font-size:.8rem;height:34px}
   }
 </style>
 </head>
@@ -190,6 +200,7 @@
   <p class="note">
     We rekenen met 10 cm veiligheidsmarge bovenop je camperhoogte. De gegevens komen uit OpenStreetMap en zijn niet altijd volledig of actueel:
     controleer ter plaatse altijd de borden en hoogtebalken. Je navigatie-app houdt geen rekening met lage bruggen of tunnels onderweg.
+    Klopt een hoogte niet? Tik bij de plek op <em>meld foute hoogte</em>, dan passen wij ze aan.
     Kaartgegevens © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-bijdragers</a>.
   </p>
 </div>
@@ -199,7 +210,12 @@
 (function(){
   'use strict';
   var MARGIN = 0.10;           // veiligheidsmarge in meter
-  var NEAR_RESTRICTOR = 60;    // hoogtebalk binnen x meter telt voor de parking
+  // Een hoogtebalk of een toegangsweg met hoogtebeperking telt voor een parking als hij binnen de omtrek ligt,
+  // of tot zoveel meter erbuiten. Parkings zonder omtrek (enkel een punt): afstand tot dat punt.
+  var BARRIER_EDGE = 20, WAY_EDGE = 15, BARRIER_POINT = 50, WAY_POINT = 25;
+  var TILE_MARGIN = 60;        // extra rand bij het laden van tegels
+  var CORR_RADIUS = 40;        // standaardstraal van een eigen correctie, in meter
+  var REPORT_TO = 'comfortcamper.be@gmail.com';   // meldingen "foute hoogte" komen hier toe
   var MAX_SHOWN = 60;
   var OVERPASS = ['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
   var last = null;             // laatste zoekresultaat, om bij een andere hoogte meteen te herrekenen
@@ -242,10 +258,19 @@
   }
   function fmtDist(m){ return m < 950 ? (Math.round(m/50)*50)+' m' : fmt(m/1000)+' km'; }
 
-  function classify(t, restr, need){
+  // rr: {h: laagste hoogte van balken/toegangswegen bij deze plek, unknown: balk zonder ingevulde hoogte}
+  // corr: eigen correctie van comfortcamper.be ({h: meter, of null = geen beperking}), gaat altijd voor
+  function classify(t, rr, need, corr){
     var camper = t.tourism === 'caravan_site' || t.tourism === 'camp_site' || /^(yes|designated)$/.test(t.motorhome||'') || t.caravans === 'designated';
     if (t.motorhome === 'no') return {s:'no', why:'Campers niet toegelaten'};
-    var mh = minH(minH(parseH(t.maxheight), parseH(t['maxheight:physical'])), restr);
+    if (corr){
+      var by = ' (nagekeken door comfortcamper.be)';
+      if (corr.h == null) return {s:'ok', why:'Geen hoogtebeperking'+by};
+      return corr.h >= need ? {s:'ok', why:'Max. hoogte '+fmt(corr.h)+' m'+by}
+                            : {s:'no', why:'Te laag: max. hoogte '+fmt(corr.h)+' m'+by};
+    }
+    rr = rr || {};
+    var mh = minH(minH(parseH(t.maxheight), parseH(t['maxheight:physical'])), rr.h);
     if (mh != null && isFinite(mh)){
       return mh >= need ? {s:'ok', why:'Max. hoogte '+fmt(mh)+' m'+(camper?' · camperplaats':'')}
                         : {s:'no', why:'Te laag: max. hoogte '+fmt(mh)+' m'};
@@ -254,9 +279,10 @@
       || t.covered === 'yes' || t.location === 'underground' || parseFloat(t.layer) < 0;
     if (covered && mh !== Infinity) return {s:'no', why:'Overdekt of ondergronds, hoogte onbekend'};
     if (camper) return {s:'ok', why: t.tourism === 'camp_site' ? 'Camping' : 'Camperplaats'};
-    if (t.highway) return {s:'likely', why:'Rustplaats, geen hoogtebeperking bekend'};
+    if (rr.unknown || t._barrier) return {s:'no', why:'Hoogtebalk aanwezig, hoogte onbekend (meestal ± 2 m)'};
+    if (t.highway) return {s:'likely', why:'Rustplaats · geen hoogte-info, controleer ter plaatse'};
     if (mh === Infinity) return {s:'ok', why:'Geen hoogtebeperking'};
-    return {s:'likely', why:'Open parking, geen hoogtebeperking bekend'};
+    return {s:'likely', why:'Geen hoogte-info – controleer ter plaatse'};
   }
 
   function describe(t){
@@ -389,12 +415,15 @@
 
   // Vraagt de eerste server; antwoordt die niet snel, dan loopt de volgende parallel mee. Het eerste goede antwoord wint.
   function overpass(lat, lon, r){
-    var key = 'pz_op_'+lat.toFixed(3)+'_'+lon.toFixed(3)+'_'+r;
+    var key = 'pz_op2_'+lat.toFixed(3)+'_'+lon.toFixed(3)+'_'+r;
     var hit = cacheGet(key); if (hit) return Promise.resolve(hit);
     var b = '('+bbox(lat, lon, r)+');';
-    var q = '[out:json][timeout:15][maxsize:16000000];(nwr["amenity"~"^(parking|sanitary_dump_station|water_point|charging_station)$"]'+b+
-            'nwr["tourism"~"^(caravan_site|camp_site)$"]'+b+'nwr["highway"~"^(rest_area|services)$"]'+b+
-            'node["barrier"="height_restrictor"]["maxheight"]'+b+'node["amenity"="parking_entrance"]["maxheight"]'+b+');out center tags qt 1500;';
+    // Parkings als omtrek (geom), plus alle hoogtebalken (ook zonder hoogte) en wegen met een hoogtebeperking.
+    var q = '[out:json][timeout:20][maxsize:32000000];(nwr["amenity"~"^(parking|sanitary_dump_station|water_point|charging_station)$"]'+b+
+            'nwr["tourism"~"^(caravan_site|camp_site)$"]'+b+'nwr["highway"~"^(rest_area|services)$"]'+b+')->.a;'+
+            'node.a;out qt 1500;way.a;out geom qt 1500;relation.a;out center tags qt 300;'+
+            '(node["barrier"="height_restrictor"]'+b+'node["amenity"="parking_entrance"]["maxheight"]'+b+');out qt;'+
+            'way["highway"]["maxheight"]'+b+'out geom qt;';
     return new Promise(function(resolve, reject){
       var ctrls = [], timers = [], failed = 0, done = false;
       function finish(){ done = true; timers.forEach(clearTimeout); ctrls.forEach(function(c){ try{ c.abort(); }catch(x){} }); }
@@ -456,6 +485,7 @@
     if (f & 128) t.sanitary_dump_station = 'yes';
     if (f & 256) t.drinking_water = 'yes';
     if (f & 512) t.power_supply = 'yes';
+    if (f & 1024) t._barrier = 'unknown';
     return {type:'node', id:id, lat:r[0]/1e5, lon:r[1]/1e5, tags:t};
   }
 
@@ -463,7 +493,7 @@
   function fromTiles(lat, lon, r){
     return loadIndex().then(function(set){
       if (!set) return null;
-      var dLat = (r+NEAR_RESTRICTOR)/111320, dLon = (r+NEAR_RESTRICTOR)/(111320*Math.cos(lat*Math.PI/180));
+      var dLat = (r+TILE_MARGIN)/111320, dLon = (r+TILE_MARGIN)/(111320*Math.cos(lat*Math.PI/180));
       var keys = [], covered = false;
       for (var la = Math.floor((lat-dLat)*10); la <= Math.floor((lat+dLat)*10); la++){
         for (var lo = Math.floor((lon-dLon)*10); lo <= Math.floor((lon+dLon)*10); lo++){
@@ -487,10 +517,29 @@
     });
   }
 
+  // Eigen correcties (web/correcties.json): gaan voor op OpenStreetMap.
+  var corrP = null;
+  function loadCorrections(){
+    if (!corrP){
+      corrP = fetch((DATA_BASE || '')+'correcties.json', {cache:'no-cache'})
+        .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+        .then(function(j){
+          return ((j && j.correcties) || []).map(function(c){
+            var none = c.maxheight === 'geen' || c.maxheight === 'none', h = none ? null : parseH(c.maxheight);
+            if (!none && (h == null || !isFinite(h))) return null;       // onleesbare hoogte: overslaan
+            return {lat:+c.lat, lon:+c.lon, h:h, r:+c.straal || CORR_RADIUS};
+          }).filter(function(c){ return c && isFinite(c.lat) && isFinite(c.lon); });
+        })
+        .catch(function(){ corrP = null; return []; });
+    }
+    return corrP;
+  }
+  var corrections = [];
+
   function parkingData(lat, lon, r){
-    return fromTiles(lat, lon, r)
-      .catch(function(){ return null; })              // tegels onbereikbaar: live opzoeking
-      .then(function(d){ return d || overpass(lat, lon, r); });
+    return Promise.all([fromTiles(lat, lon, r).catch(function(){ return null; }), loadCorrections()])
+      .then(function(a){ corrections = a[1]; return a[0]; })
+      .then(function(d){ return d || overpass(lat, lon, r); });   // tegels onbereikbaar of buiten dekking: live opzoeking
   }
 
   function geocode(q){
@@ -507,33 +556,86 @@
       });
   }
 
-  function build(data, lat, lon, need, r){
-    var els = (data && data.elements) || [], restr = [], out = [];
+  // --- Hoogtebalken en toegangswegen koppelen aan een parking ----------------------
+  function tagH(t){ return minH(parseH(t.maxheight), parseH(t['maxheight:physical'])); }
+  function restrictionPoints(els){
+    var pts = [];
     els.forEach(function(e){
-      var t = e.tags || {};
-      if (e.type === 'node' && (t.barrier === 'height_restrictor' || t.amenity === 'parking_entrance')){
-        var h = parseH(t.maxheight); if (h != null && isFinite(h)) restr.push({lat:e.lat, lon:e.lon, h:h});
+      var t = e.tags || {}, h;
+      if (e.type === 'node' && t.barrier === 'height_restrictor'){
+        h = tagH(t); if (h === Infinity) return;
+        pts.push({lat:e.lat, lon:e.lon, h:h, src:'b'});              // h null = balk zonder ingevulde hoogte
+      } else if (e.type === 'node' && t.amenity === 'parking_entrance'){
+        h = tagH(t); if (h != null && isFinite(h)) pts.push({lat:e.lat, lon:e.lon, h:h, src:'b'});
+      } else if (e.type === 'way' && e.geometry && t.highway && !/^(rest_area|services)$/.test(t.highway) && t.amenity !== 'parking'){
+        h = tagH(t); if (h == null || !isFinite(h)) return;
+        e.geometry.forEach(function(g){ if (g) pts.push({lat:g.lat, lon:g.lon, h:h, src:'w'}); });
       }
     });
+    return pts;
+  }
+  function segDist(px,py,ax,ay,bx,by){
+    var dx=bx-ax, dy=by-ay, L=dx*dx+dy*dy, t = L ? Math.max(0, Math.min(1, ((px-ax)*dx+(py-ay)*dy)/L)) : 0;
+    return Math.hypot(px-(ax+t*dx), py-(ay+t*dy));
+  }
+  function inside(px,py,xy){
+    var c = false;
+    for (var i = 0, j = xy.length-1; i < xy.length; j = i++){
+      if ((xy[i][1] > py) !== (xy[j][1] > py) && px < (xy[j][0]-xy[i][0])*(py-xy[i][1])/(xy[j][1]-xy[i][1])+xy[i][0]) c = !c;
+    }
+    return c;
+  }
+  function matchRestr(pts, la, lo, geom){
+    var kx = 111320*Math.cos(la*Math.PI/180), ky = 110540, res = {h:null, unknown:false};
+    if (!pts.length) return res;
+    var xy = geom ? geom.filter(Boolean).map(function(g){ return [g.lon*kx, g.lat*ky]; }) : null;
+    if (xy && xy.length < 2) xy = null;
+    var closed = xy && xy.length >= 4 && xy[0][0] === xy[xy.length-1][0] && xy[0][1] === xy[xy.length-1][1];
+    var cx = lo*kx, cy = la*ky, far = 400;            // snelle voorselectie
+    pts.forEach(function(p){
+      var px = p.lon*kx, py = p.lat*ky, hit = false;
+      if (Math.abs(px-cx) > far || Math.abs(py-cy) > far) return;
+      if (xy){
+        var lim = p.src === 'b' ? BARRIER_EDGE : WAY_EDGE;
+        if (closed && inside(px,py,xy)) hit = true;
+        for (var i = 1; i < xy.length && !hit; i++) if (segDist(px,py,xy[i-1][0],xy[i-1][1],xy[i][0],xy[i][1]) <= lim) hit = true;
+      } else {
+        hit = Math.hypot(px-cx, py-cy) <= (p.src === 'b' ? BARRIER_POINT : WAY_POINT);
+      }
+      if (!hit) return;
+      if (p.h == null) res.unknown = true; else res.h = minH(res.h, p.h);
+    });
+    return res;
+  }
+  function correctionFor(la, lo){
+    var best = null, bd = Infinity;
+    corrections.forEach(function(c){ var d = dist(la,lo,c.lat,c.lon); if (d <= c.r && d < bd){ bd = d; best = c; } });
+    return best;
+  }
+
+  function build(data, lat, lon, need, r){
+    var els = (data && data.elements) || [], out = [], seen = {};
+    var pts = restrictionPoints(els);
     els.forEach(function(e){
       var t = e.tags || {}, type = typeOf(t);
       if (!type) return;
+      if (seen[e.type+'/'+e.id]) return; seen[e.type+'/'+e.id] = 1;
       if (/^(private|no|permit|residents|delivery|employees)$/.test(t.access||'')) return;
       var la = e.lat != null ? e.lat : (e.center && e.center.lat), lo = e.lon != null ? e.lon : (e.center && e.center.lon);
+      if ((la == null || lo == null) && e.geometry){                     // live: middelpunt uit de omtrek
+        var g = e.geometry.filter(Boolean); if (g.length > 1 && g[0].lat === g[g.length-1].lat && g[0].lon === g[g.length-1].lon) g = g.slice(1);
+        if (g.length){ la = 0; lo = 0; g.forEach(function(x){ la += x.lat; lo += x.lon; }); la /= g.length; lo /= g.length; }
+      }
       if (la == null || lo == null) return;
       var d = dist(lat,lon,la,lo);
       if (r && d > r) return;                       // hoeken van de zoekrechthoek vallen weg
       var c;
       if (POI_TYPES[type]) c = {s:'poi', why:LABEL[type]};
-      else {
-        var rh = null;
-        restr.forEach(function(x){ if (dist(la,lo,x.lat,x.lon) <= NEAR_RESTRICTOR) rh = minH(rh, x.h); });
-        c = classify(t, rh, need);
-      }
+      else c = classify(t, matchRestr(pts, la, lo, e.geometry), need, correctionFor(la, lo));
       var label = LABEL[type] + (type === 'parking' && t.parking === 'street_side' ? '' : '');
       if (type === 'parking' && t.parking === 'street_side') label = 'Parkeerstrook';
       var pid = e.type+'/'+e.id, known = streetCache[streetKey(la, lo)];
-      out.push({id:pid, lat:la, lon:lo, type:type, label:label, unnamed:!t.name,
+      out.push({id:pid, lat:la, lon:lo, type:type, label:label, unnamed:!t.name, osm:e.type !== 'node' || /^\d+$/.test(String(e.id)) ? e.type+'/'+e.id : '',
                 name:t.name || (known ? withStreet(label, known) : label),
                 desc:describe(t), s:c.s, why:c.why, d:d});
     });
@@ -585,12 +687,13 @@
 
   function card(p){
     var ll = p.lat.toFixed(6)+','+p.lon.toFixed(6);
-    var nav = p.s === 'no' ? '' :
+    var repBtn = p.s === 'poi' ? '' : '<button type="button" class="rep" data-rep="'+esc(p.id)+'" aria-expanded="false">meld foute hoogte</button>';
+    var nav = p.s === 'no' ? (repBtn ? '<div class="nav">'+repBtn+'</div>' : '') :
       '<div class="nav">'+
       '<a class="primary" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+ll+'&travelmode=driving">navigeer met Google Maps</a>'+
       '<a target="_blank" rel="noopener" href="https://waze.com/ul?ll='+ll+'&navigate=yes">Waze</a>'+
       '<a target="_blank" rel="noopener" href="https://maps.apple.com/?daddr='+ll+'&dirflg=d">Apple Kaarten</a>'+
-      '<button type="button" data-show="'+esc(p.id)+'">toon op kaart</button></div>';
+      '<button type="button" data-show="'+esc(p.id)+'">toon op kaart</button>'+repBtn+'</div>';
     var meta = p.s === 'poi' ? p.desc.split(' · ').slice(1).concat([fmtDist(p.d)]).join(' · ') : p.desc+' · '+fmtDist(p.d);
     return '<li class="card '+p.s+'" id="c-'+esc(p.id)+'"><h3><span class="ico">'+ICON[p.type]+'</span><span class="nm">'+esc(p.name)+'</span></h3>'+
       '<p class="meta">'+esc(meta)+'</p><p class="why">'+esc(p.why)+'</p>'+nav+'</li>';
@@ -621,7 +724,9 @@
     setTimeout(function(){ map.invalidateSize(); }, 50);
   }
 
+  var byId = {};
   function render(list, lat, lon, r, h, label){
+    byId = {}; list.forEach(function(p){ byId[p.id] = p; });
     var shown = list.filter(function(p){ return enabled[filterKey(p.type)]; });
     var good = shown.filter(function(p){return p.s==='ok' || p.s==='likely';}),
         bad = shown.filter(function(p){return p.s==='no';}),
@@ -629,7 +734,7 @@
     var nOk = good.filter(function(p){return p.s==='ok';}).length, nL = good.length - nOk;
     $('summary').innerHTML =
       '<span class="pill ok"><span class="dot"></span>'+nOk+' geschikt</span>'+
-      '<span class="pill likely"><span class="dot"></span>'+nL+' waarschijnlijk geschikt</span>'+
+      '<span class="pill likely"><span class="dot"></span>'+nL+' geen hoogte-info</span>'+
       '<span class="pill no"><span class="dot"></span>'+bad.length+' uitgesloten</span>'+
       (pois.length ? '<span class="pill"><span class="dot" style="background:var(--poi)"></span>'+pois.length+' voorzieningen</span>' : '');
     $('list').innerHTML = good.slice(0,MAX_SHOWN).map(card).join('') ||
@@ -728,6 +833,50 @@
     if (p.get('geo') === '1' && readHeight() != null) locate();
   })();
 
+  // --- Meld foute hoogte: opent een ingevulde mail naar comfortcamper.be ----------------
+  function reportHref(p, f){
+    var hv = f.querySelector('.rh').value.trim(), none = f.querySelector('.rn').checked, note = f.querySelector('.ro').value.trim();
+    var real = parseH(hv);
+    var lat = p.lat.toFixed(5), lon = p.lon.toFixed(5);
+    var said = none ? 'geen hoogtebeperking' : (real != null && isFinite(real) ? fmt(real)+' m' : (hv || 'niet ingevuld'));
+    var line = '{"lat":'+lat+',"lon":'+lon+',"maxheight":'+(none ? '"geen"' : (real != null && isFinite(real) ? String(Math.round(real*100)/100) : '?'))+
+               ',"plaats":'+JSON.stringify(p.name)+',"bron":"melding","datum":"'+new Date().toISOString().slice(0,10)+'"}';
+    var body = [
+      'Melding foute hoogte – Parkingzoeker comfortcamper.be', '',
+      'Plek: '+p.name+' ('+p.desc+')',
+      'Ligging: '+lat+','+lon,
+      'Kaart: https://www.openstreetmap.org/?mlat='+lat+'&mlon='+lon+'#map=19/'+lat+'/'+lon,
+      p.osm ? 'OSM-object: https://www.openstreetmap.org/'+p.osm : null,
+      'De tool toonde: '+p.why,
+      'Echte maximale hoogte: '+said,
+      note ? 'Opmerking: '+note : null, '',
+      'Regel voor correcties.json:', line
+    ].filter(function(x){ return x !== null; }).join('\n');
+    return 'mailto:'+REPORT_TO+'?subject='+encodeURIComponent('Foute hoogte: '+p.name)+'&body='+encodeURIComponent(body);
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-rep]'); if (!b) return;
+    var li = b.closest('.card'), p = byId[b.getAttribute('data-rep')]; if (!li || !p) return;
+    var f = li.querySelector('.repf');
+    if (f){ f.remove(); b.setAttribute('aria-expanded','false'); return; }
+    var uid = 'r'+Math.random().toString(36).slice(2,8);
+    f = document.createElement('div'); f.className = 'repf';
+    f.innerHTML =
+      '<label for="'+uid+'h">echte maximale hoogte</label>'+
+      '<div class="unit"><input id="'+uid+'h" class="rh" inputmode="decimal" autocomplete="off" placeholder="bv. 2,0"><span>m</span></div>'+
+      '<label class="chk"><input type="checkbox" class="rn"> geen hoogtebeperking</label>'+
+      '<label for="'+uid+'o">opmerking (optioneel)</label>'+
+      '<input id="'+uid+'o" class="ro" maxlength="300" autocomplete="off" placeholder="bv. balk aan de inrit, bord zegt 2 m">'+
+      '<a class="btn" target="_blank" rel="noopener">verstuur melding</a>'+
+      '<p class="meta">Je mailprogramma opent met een ingevulde mail. Wij kijken het na en passen de hoogte aan. Lukt het niet? Mail naar '+esc(REPORT_TO)+'.</p>';
+    li.appendChild(f);
+    var a = f.querySelector('a.btn');
+    function upd(){ a.href = reportHref(p, f); }
+    f.addEventListener('input', upd); f.addEventListener('change', upd); upd();
+    b.setAttribute('aria-expanded','true');
+    f.querySelector('.rh').focus();
+  });
+
   document.addEventListener('click', function(e){
     var b = e.target.closest('[data-show]'); if (!b || !map) return;
     var m = markers[b.getAttribute('data-show')]; if (!m) return;
@@ -737,6 +886,7 @@
 
   try { var saved = localStorage.getItem('pz_h'); if (saved && !$('h').value) { $('h').value = saved; syncChips(); } } catch(x){}
   loadIndex();                                   // tegeloverzicht alvast ophalen terwijl de bezoeker typt
+  loadCorrections();
 })();
 </script>
 </body>

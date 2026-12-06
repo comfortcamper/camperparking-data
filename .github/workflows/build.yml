@@ -72,6 +72,7 @@ jobs:
             nwr/tourism=caravan_site,camp_site \
             nwr/highway=rest_area,services \
             n/barrier=height_restrictor \
+            w/maxheight w/maxheight:physical \
             -o filtered.osm.pbf
           rm in.osm.pbf
           ls -lh filtered.osm.pbf
