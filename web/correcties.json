@@ -1,4 +1,13 @@
 {
   "uitleg": "Eigen hoogtes van comfortcamper.be. Deze gaan in de Parkingzoeker altijd voor op OpenStreetMap. Eén regel per plek: lat/lon van de plek (zoals in de meldingsmail), maxheight in meter of \"geen\" voor geen beperking, optioneel straal in meter (standaard 40). Na een wijziging staat ze binnen een minuut online.",
-  "correcties": []
+  "correcties": [
+    {
+      "lat": 44.87112,
+      "lon": 1.80305,
+      "maxheight": 2,
+      "plaats": "parkeerterrein · Route de la Grèze, Loubressac",
+      "bron": "melding Tim (ter plaatse 2 m)",
+      "datum": "2026-12-07"
+    }
+  ]
 }
