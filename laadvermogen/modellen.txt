@@ -1,0 +1,55 @@
+# Camperseries die de maandelijkse taak opzoekt (één per regel: merk en serie).
+# Een aanvraag via de knop "vraag deze camper aan" bevat onderaan een regel om hier te plakken.
+# Na 180 dagen zoekt de taak een serie opnieuw op (zie gezocht.json).
+Adria Twin Supreme
+Adria Twin Plus
+Adria Compact
+Adria Matrix
+Adria Coral
+Antilope Van Flex
+Benimar Tessoro
+Benimar Mileo
+Bürstner Lyseo TD
+Bürstner Campeo
+Carado T
+Carado CV
+Carthago c-tourer
+Chausson Titanium
+Clever Tour
+Dethleffs Just Go
+Dethleffs Trend
+Dethleffs Globebus
+Dethleffs Globetrail
+Etrusco T
+Ford Nugget
+Globecar Campscout
+Hymer B-MC T
+Hymer B-MC I
+Hymer Exsis-t
+Hymer Tramp S
+Hymer Free
+Hymer Grand Canyon S
+Knaus Van TI Plus
+Knaus Sky TI
+Knaus Live TI
+Knaus Boxstar
+Laika Kosmo
+LMC Tracer
+LMC Innovan
+LMC Cruiser
+Malibu Van
+Malibu Charming
+McLouis Fusion
+Mercedes-Benz Marco Polo
+Pilote Pacific
+Pössl Summit
+Pössl Roadcamp
+Rapido M
+Roller Team Kronos
+Sunlight T
+Sunlight Cliff
+Sunlight A
+Volkswagen Grand California
+Weinsberg CaraCompact
+Weinsberg CaraBus
+Westfalia Columbus

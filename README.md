@@ -35,3 +35,23 @@ OpenStreetMap. Een melding via de knop *meld foute hoogte* bevat onderaan een ka
 regel om in de lijst te plakken. Na een wijziging staat ze binnen een minuut online.
 
 Gegevens © OpenStreetMap-bijdragers, beschikbaar onder de Open Database License (ODbL).
+
+## Laadvermogen-check
+
+De laadvermogen-check staat in `web/laadvermogen/` en wordt mee gepubliceerd op
+https://comfortcamper.github.io/camperparking-data/laadvermogen/
+
+- `index.html` is de pagina, `reken.js` de rekenregels, `campers.json` de camperlijst.
+- Elke waarde in `campers.json` verwijst naar een bron (`b`), of staat als `geschat` of `eigen`
+  (door comfortcamper opgegeven) gemarkeerd. Campers met `"vast": true` (onze huurcampers) past
+  de automatische taak nooit aan.
+- **Camperlijst bijwerken:** de workflow *Camperlijst bijwerken* zoekt de 1e van elke maand de
+  volgende series uit `laadvermogen/modellen.txt` op bij de fabrikanten en zet het resultaat klaar
+  als pull request. Pas na **Merge** staat het online. Eén camper meteen opzoeken: tabblad
+  **Actions** → *Camperlijst bijwerken* → **Run workflow** en vul het veld "Eén serie opzoeken" in.
+- Nodig: het geheim `ANTHROPIC_API_KEY` (Settings → Secrets and variables → Actions) en in
+  Settings → Actions → General de optie *Allow GitHub Actions to create and approve pull requests*.
+- Een aanvraag via de knop *vraag deze camper aan* komt toe op info@comfortcamper.be en bevat
+  onderaan een regel om in `laadvermogen/modellen.txt` te plakken.
+- Tests: `node --test tests/test_laadvermogen.js` en `python tests/test_campers_zoek.py`; ze lopen
+  ook automatisch bij elke wijziging (workflow *Tests*).

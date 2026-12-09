@@ -1,0 +1,62 @@
+name: Camperlijst bijwerken
+
+# Zoekt campergegevens op bij de fabrikanten (met bronnen) en zet ze klaar als pull request.
+# Niets komt online voor iemand de pull request nakijkt en op Merge klikt.
+on:
+  schedule:
+    - cron: "23 4 1 * *"   # de 1e van elke maand om 04:23 UTC
+  workflow_dispatch:
+    inputs:
+      alleen:
+        description: "Eén serie opzoeken, bv. 'Knaus Van TI Plus' (leeg = volgende uit modellen.txt)"
+        required: false
+      max:
+        description: "Hoogstens zoveel series uit modellen.txt"
+        required: false
+        default: "15"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: camperlijst
+  cancel-in-progress: false
+
+jobs:
+  zoeken:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Campers opzoeken
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ALLEEN: ${{ github.event.inputs.alleen }}
+          MAX: ${{ github.event.inputs.max || '15' }}
+        run: |
+          if [ -n "$ALLEEN" ]; then
+            python scripts/campers_zoek.py --alleen "$ALLEEN" --rapport /tmp/rapport.md
+          else
+            python scripts/campers_zoek.py --max "$MAX" --rapport /tmp/rapport.md
+          fi
+          cat /tmp/rapport.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Lijst nakijken
+        run: node --test tests/test_laadvermogen.js
+      - name: Voorstel klaarzetten als pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then echo "Niets veranderd."; exit 0; fi
+          tak="camperlijst/$(date +%Y-%m-%d)-${{ github.run_id }}"
+          git config user.name "comfortcamper-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$tak"
+          git add web/laadvermogen/campers.json laadvermogen/gezocht.json
+          git commit -m "Camperlijst bijgewerkt $(date +%Y-%m-%d)"
+          git push origin "$tak"
+          gh pr create --title "Camperlijst bijgewerkt $(date +%Y-%m-%d)" --body-file /tmp/rapport.md --base main --head "$tak" \
+            || echo "::warning::Pull request maken lukte niet. Zet in Settings → Actions → General 'Allow GitHub Actions to create and approve pull requests' aan, of open de tak $tak zelf."

@@ -1,0 +1,755 @@
+{
+ "bijgewerkt": "2026-10-07",
+ "campers": [
+  {
+   "id": "lmc-tracer-690-el",
+   "merk": "LMC",
+   "model": "Tracer 690 EL",
+   "type": "halfintegraal",
+   "chassis": "Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2837,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.99,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 90,
+     "b": 1
+    },
+    "water": {
+     "w": 100,
+     "b": 1
+    },
+    "waterRijklaar": {
+     "w": 20,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 90,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 3.1,
+     "eigen": true
+    }
+   },
+   "opties": 314,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.lmc-caravan.com/nl/nl/campers/campers-modeloverzicht/tracer",
+     "titel": "LMC, modelpagina Tracer",
+     "datum": "2026-10-07"
+    }
+   ],
+   "opmerking": "",
+   "huur": "mobilhome",
+   "vast": true
+  },
+  {
+   "id": "adria-twin-supreme-640-slb",
+   "merk": "Adria",
+   "model": "Twin Supreme 640 SLB",
+   "type": "buscamper",
+   "chassis": "Fiat Ducato 35L",
+   "jaar": 2025,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2890,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.363,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 90,
+     "b": 1
+    },
+    "water": {
+     "w": 100,
+     "b": 1
+    },
+    "waterRijklaar": {
+     "w": 20,
+     "geschat": true
+    },
+    "vuilwater": {
+     "w": 70,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.8,
+     "eigen": true
+    }
+   },
+   "opties": 281,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.adria-campers.com/assets/documents/technical_data_nl_640-slb-v4.pdf",
+     "titel": "Adria, technische gegevens Twin Supreme 640 SLB (pdf)",
+     "datum": "2026-10-07"
+    }
+   ],
+   "opmerking": "",
+   "huur": "buscamper",
+   "vast": true
+  },
+  {
+   "id": "antilope-van-flex-5",
+   "merk": "Antilope Van",
+   "model": "Flex 5",
+   "type": "campervan",
+   "chassis": "Renault Trafic",
+   "jaar": 2024,
+   "waarden": {
+    "mtm": {
+     "w": 3010,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2520,
+     "geschat": true
+    },
+    "lengte": {
+     "w": 5.08,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 5,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 80,
+     "geschat": true
+    },
+    "water": {
+     "w": 65,
+     "b": 1
+    },
+    "waterRijklaar": {
+     "w": 20,
+     "geschat": true
+    },
+    "vuilwater": {
+     "w": 35,
+     "b": 1
+    },
+    "gasRijklaar": {
+     "w": 6.5,
+     "geschat": true
+    },
+    "hoogte": {
+     "w": 2.0,
+     "eigen": true
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.camping-car.com/fiches-techniques/31534-antilope-van-flex-5-renault-trafic-20-dci-150-ch-2024/",
+     "titel": "Camping-car.com, fiche technique Antilope Van Flex 5",
+     "datum": "2026-10-07"
+    }
+   ],
+   "opmerking": "Rijklaar gewicht afgeleid: toegelaten massa 3.010 kg min opgegeven laadvermogen 490 kg.",
+   "huur": "minicamper",
+   "vast": true
+  },
+  {
+   "id": "lmc-tracer-680-dl",
+   "merk": "LMC",
+   "model": "Tracer 680 DL",
+   "type": "halfintegraal",
+   "chassis": "Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2810,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.8,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 90,
+     "b": 1
+    },
+    "water": {
+     "w": 100,
+     "b": 1
+    },
+    "waterRijklaar": {
+     "w": 20,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 90,
+     "b": 1
+    }
+   },
+   "opties": 341,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.lmc-caravan.com/nl/nl/campers/campers-modeloverzicht/tracer",
+     "titel": "LMC, modelpagina Tracer",
+     "datum": "2026-10-07"
+    }
+   ],
+   "opmerking": ""
+  },
+  {
+   "id": "lmc-tracer-730-el",
+   "merk": "LMC",
+   "model": "Tracer 730 EL",
+   "type": "halfintegraal",
+   "chassis": "Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2869,
+     "b": 1
+    },
+    "lengte": {
+     "w": 7.31,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 90,
+     "b": 1
+    },
+    "water": {
+     "w": 100,
+     "b": 1
+    },
+    "waterRijklaar": {
+     "w": 20,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 90,
+     "b": 1
+    }
+   },
+   "opties": 274,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.lmc-caravan.com/nl/nl/campers/campers-modeloverzicht/tracer",
+     "titel": "LMC, modelpagina Tracer",
+     "datum": "2026-10-07"
+    }
+   ],
+   "opmerking": ""
+  },
+  {
+   "id": "lmc-tracer-v-670",
+   "merk": "LMC",
+   "model": "Tracer V 670",
+   "type": "halfintegraal",
+   "chassis": "Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2746,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.74,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 90,
+     "b": 1
+    },
+    "water": {
+     "w": 100,
+     "b": 1
+    },
+    "waterRijklaar": {
+     "w": 20,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 90,
+     "b": 1
+    }
+   },
+   "opties": 401,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.lmc-caravan.com/nl/nl/campers/campers-modeloverzicht/tracer",
+     "titel": "LMC, modelpagina Tracer",
+     "datum": "2026-10-07"
+    }
+   ],
+   "opmerking": ""
+  },
+  {
+   "id": "carado-t447",
+   "merk": "Carado",
+   "model": "T447",
+   "type": "halfintegraal",
+   "chassis": "Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2911,
+     "b": 1
+    },
+    "lengte": {
+     "w": 7.41,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 60,
+     "b": 1
+    },
+    "water": {
+     "w": 122,
+     "b": 1
+    },
+    "waterRijklaar": {
+     "w": 20,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 92,
+     "b": 1
+    }
+   },
+   "opties": 225,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://carado.com/nl/nl/campers/halfintegralen/t447",
+     "titel": "Carado, modelpagina T447",
+     "datum": "2026-10-07"
+    }
+   ],
+   "opmerking": ""
+  },
+  {
+   "id": "sunlight-t-68-adventure",
+   "merk": "Sunlight",
+   "model": "T 68 Adventure",
+   "type": "halfintegraal",
+   "chassis": "Fiat Ducato / Citroën Jumper",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 3007,
+     "b": 1
+    },
+    "lengte": {
+     "w": 7.41,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 60,
+     "b": 1
+    },
+    "water": {
+     "w": 122,
+     "b": 1
+    },
+    "waterRijklaar": {
+     "w": 20,
+     "geschat": true
+    },
+    "vuilwater": {
+     "w": 92,
+     "b": 1
+    }
+   },
+   "opties": 129,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.sunlight.de/en-int/models/motorhomes/low-profile-motorhomes-adventure/t-68-adventure/",
+     "titel": "Sunlight, modelpagina T 68 Adventure",
+     "datum": "2026-10-07"
+    }
+   ],
+   "opmerking": ""
+  },
+  {
+   "id": "burstner-lyseo-td-594",
+   "merk": "Bürstner",
+   "model": "Lyseo TD 594",
+   "type": "halfintegraal",
+   "chassis": "Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2910,
+     "b": 1
+    },
+    "lengte": {
+     "w": 5.99,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 75,
+     "geschat": true
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "waterRijklaar": {
+     "w": 20,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 90,
+     "b": 1
+    }
+   },
+   "opties": 250,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.buerstner.com/nl/nl/campers/halfintegrale/lyseo-td",
+     "titel": "Bürstner, modelpagina Lyseo TD",
+     "datum": "2026-10-07"
+    }
+   ],
+   "opmerking": ""
+  },
+  {
+   "id": "burstner-lyseo-td-684-g",
+   "merk": "Bürstner",
+   "model": "Lyseo TD 684 G",
+   "type": "halfintegraal",
+   "chassis": "Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 3060,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.89,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 75,
+     "geschat": true
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "waterRijklaar": {
+     "w": 20,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 90,
+     "b": 1
+    }
+   },
+   "opties": 91,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.buerstner.com/nl/nl/campers/halfintegrale/lyseo-td",
+     "titel": "Bürstner, modelpagina Lyseo TD",
+     "datum": "2026-10-07"
+    }
+   ],
+   "opmerking": ""
+  },
+  {
+   "id": "burstner-lyseo-td-690-g",
+   "merk": "Bürstner",
+   "model": "Lyseo TD 690 G",
+   "type": "halfintegraal",
+   "chassis": "Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2990,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.99,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 75,
+     "geschat": true
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "waterRijklaar": {
+     "w": 20,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 90,
+     "b": 1
+    }
+   },
+   "opties": 160,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.buerstner.com/nl/nl/campers/halfintegrale/lyseo-td",
+     "titel": "Bürstner, modelpagina Lyseo TD",
+     "datum": "2026-10-07"
+    }
+   ],
+   "opmerking": ""
+  },
+  {
+   "id": "hymer-b-mc-t-580",
+   "merk": "Hymer",
+   "model": "B-MC T 580",
+   "type": "halfintegraal",
+   "chassis": "Mercedes-Benz Sprinter",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2979,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.99,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 92,
+     "b": 1
+    },
+    "water": {
+     "w": 180,
+     "b": 1
+    },
+    "waterRijklaar": {
+     "w": 20,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 150,
+     "b": 1
+    }
+   },
+   "opties": 146,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.hymer.com/nl/nl/campers/hymer-b-klasse-moderncomfort-t",
+     "titel": "Hymer, modelpagina B-Klasse ModernComfort T",
+     "datum": "2026-10-07"
+    }
+   ],
+   "opmerking": ""
+  },
+  {
+   "id": "hymer-b-mc-t-600",
+   "merk": "Hymer",
+   "model": "B-MC T 600",
+   "type": "halfintegraal",
+   "chassis": "Mercedes-Benz Sprinter",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 3039,
+     "b": 1
+    },
+    "lengte": {
+     "w": 7.19,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 92,
+     "b": 1
+    },
+    "water": {
+     "w": 180,
+     "b": 1
+    },
+    "waterRijklaar": {
+     "w": 20,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 150,
+     "b": 1
+    }
+   },
+   "opties": 84,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.hymer.com/nl/nl/campers/hymer-b-klasse-moderncomfort-t",
+     "titel": "Hymer, modelpagina B-Klasse ModernComfort T",
+     "datum": "2026-10-07"
+    }
+   ],
+   "opmerking": ""
+  },
+  {
+   "id": "hymer-exsis-t-580",
+   "merk": "Hymer",
+   "model": "Exsis-t 580",
+   "type": "halfintegraal",
+   "chassis": "Fiat Ducato",
+   "jaar": 2026,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2984,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.94,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 90,
+     "b": 1
+    },
+    "water": {
+     "w": 120,
+     "b": 1
+    },
+    "waterRijklaar": {
+     "w": 20,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 90,
+     "b": 1
+    }
+   },
+   "opties": 166,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.hymer.com/hymer/drucksachen/preislisten/motorhomes/be_nl_hymer_motorhomes_preisliste.pdf",
+     "titel": "Hymer, prijslijst campers 2026 België (pdf)",
+     "datum": "2026-10-07"
+    }
+   ],
+   "opmerking": ""
+  }
+ ]
+}
