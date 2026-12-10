@@ -37,6 +37,9 @@ GRENZEN = {
     "vuilwater": (0, 400), "gasRijklaar": (0, 40),
 }
 TYPES = {"halfintegraal", "integraal", "buscamper", "campervan", "alkoof"}
+# Advertentiesites: een gewicht daar is dat van één tweedehands camper met opties, geen fabriekswaarde
+ADVERTENTIES = ("truckscout24", "campersite.nl", "marktnet.nl", "mobile-wohnmobile", "ypocamp", "wohnmobil-finder",
+                "mobile.de", "autoscout24", "2dehands", "2ememain", "marktplaats", "leboncoin", "kleinanzeigen", "caravana.de")
 
 INSTRUCTIE = """Je bent een technisch assistent van een Belgische camperverhuurder. Zoek op het internet de officiële technische gegevens van de gevraagde kampeerauto-serie, voor alle indelingen van het huidige of meest recente modeljaar.
 Werkwijze:
@@ -80,7 +83,7 @@ def controleer(antwoord, gevonden_urls, vandaag):
         except (TypeError, ValueError):
             continue
         url = str(b.get("url") or "")
-        if url.startswith("https://") and norm_url(url) in gevonden_urls:
+        if url.startswith("https://") and norm_url(url) in gevonden_urls and not any(a in norm_url(url) for a in ADVERTENTIES):
             bronnen[nr] = {"url": url[:500], "titel": str(b.get("titel") or "")[:140], "datum": vandaag}
     uit = []
     for k in (antwoord.get("campers") or [])[:20]:
@@ -185,6 +188,14 @@ def vraag_claude(serie, sleutel):
     return lees_json(tekst), gevonden
 
 
+def vraag_claude_met_herkansing(serie, sleutel):
+    """Een onleesbaar antwoord (kapotte JSON) gebeurt soms: dan één keer opnieuw vragen."""
+    try:
+        return vraag_claude(serie, sleutel)
+    except ValueError:
+        return vraag_claude(serie, sleutel)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=15, help="hoogstens zoveel series per keer")
@@ -206,7 +217,7 @@ def main():
     regels, alle_toe, alle_bij = [], [], []
     for s in series:
         try:
-            antwoord, urls = vraag_claude(s, sleutel)
+            antwoord, urls = vraag_claude_met_herkansing(s, sleutel)
             nieuwe = controleer(antwoord, urls, vandaag)
             toe, bij = voeg_samen(lijst, nieuwe)
             alle_toe += toe

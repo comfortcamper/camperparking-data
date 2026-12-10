@@ -42,4 +42,7 @@ assert len(bij) == 1 and l2["campers"][0]["waarden"]["lengte"]["w"] == 6.36
 l3 = {"campers": []}
 toe, bij = voeg_samen(l3, uit)
 assert len(toe) == 1 and len(l3["campers"]) == 1
+# advertentiesites tellen niet als bron
+adv = lees_json('<json>{"campers":[{"merk":"Chausson","model":"Titanium Line 627","waarden":{"mtm":{"w":3500,"b":1},"rijklaar":{"w":2960,"b":1}}}],"bronnen":[{"nr":1,"url":"https://www.truckscout24.nl/x"}]}</json>')
+assert controleer(adv, {norm_url("https://truckscout24.nl/x")}, "2026-12-10") == []
 print("ok")
