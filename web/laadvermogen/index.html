@@ -243,7 +243,7 @@
 (function(){
   'use strict';
   var AANVRAAG_AAN = 'info@comfortcamper.be';     // aanvragen voor ontbrekende campers komen hier toe
-  var PARKING = 'https://comfortcamper.github.io/camperparking-data/';
+  var PARKING = 'https://www.comfortcamper.be/camperparking';   // de parkingzoeker op de site
   var SITE = {mobilhome:['LMC mobilhome','https://www.comfortcamper.be/mobilhome'],buscamper:['Adria buscamper','https://www.comfortcamper.be/buscamper'],minicamper:['Antilopevan mini-camper','https://www.comfortcamper.be/minicamper']};
   var VELDEN = [['mtm','toegelaten massa','kg',10],['rijklaar','massa rijklaar','kg',1],['lengte','lengte','m',.01],['zitplaatsen','zitplaatsen','',1],['brandstof','brandstoftank','liter',1],['water','verswatertank','liter',1],['waterRijklaar','water in rijklaar','liter',1],['vuilwater','vuilwatertank','liter',1],['gasRijklaar','gas in rijklaar','kg',.5]];
   var PROFIELEN = {
@@ -345,7 +345,7 @@
       : '<div class="bron"><b>bron</b><span>Zelf ingevuld. Neem de waarden over van het gelijkvormigheidsattest (COC) van je camper.</span></div>';
     var links = [];
     if (item && item.huur) links.push('<a class="primary" href="'+SITE[item.huur][1]+'" target="_top">bekijk onze '+esc(SITE[item.huur][0])+'</a>');
-    if (c.hoogte) links.push('<a href="'+PARKING+'?h='+encodeURIComponent(dec(c.hoogte))+'" target="_top">parkeerlocaties waar hij past ('+dec(c.hoogte)+' m)</a>');
+    if (c.hoogte) links.push('<a href="'+PARKING+'?h='+encodeURIComponent(dec(c.hoogte))+'" target="_top">zoek parking in de parkingzoeker ('+dec(c.hoogte)+' m)</a>');
     var est = function(k){ return c.geschat.indexOf(k) >= 0 ? ' <span class="est" title="geschat">≈</span>' : ''; };
     return '<article class="card '+o.s+'">'+
       '<div><h3>'+esc(naam(c))+'</h3><p class="meta">'+[item && item.huur ? 'te huur bij comfortcamper.be' : '', item && item.type, item && item.chassis, item && item.jaar ? 'modeljaar '+item.jaar : ''].filter(Boolean).map(esc).join(' · ')+'</p><p class="oordeel" style="margin-top:4px">'+o.t+'</p></div>'+
