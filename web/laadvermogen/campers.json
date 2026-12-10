@@ -6522,6 +6522,414 @@
    "opmerking": "Rijklaarmassa geldt voor het Fiat-chassis, de Citroën-waarde niet gevonden."
   },
   {
+   "id": "malibu-van-comfort-600-db",
+   "merk": "Malibu",
+   "model": "Van Comfort 600 DB",
+   "type": "buscamper",
+   "chassis": "Fiat Ducato 35 light, diesel 2,2 l 140 pk / 103 kW",
+   "jaar": 2026,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2864,
+     "b": 1
+    },
+    "lengte": {
+     "w": 5.99,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.59,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 4
+    },
+    "brandstof": {
+     "w": 75,
+     "b": 2
+    },
+    "vuilwater": {
+     "w": 92,
+     "b": 3
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.malibu-carthago.com/wp-content/uploads/2025/08/ES_PL_Malibu_VAN_2026_1.pdf",
+     "titel": "Malibu Van prijslijst 26.1 (ES)",
+     "datum": "2026-12-10"
+    },
+    {
+     "nr": 2,
+     "url": "https://www.malibu-carthago.com/wp-content/uploads/2026/01/IT_PL_Malibu_VAN_2026_1_0126.pdf",
+     "titel": "Malibu Van prijslijst 26.1 (IT)",
+     "datum": "2026-12-10"
+    },
+    {
+     "nr": 3,
+     "url": "https://www.malibu-carthago.com/wp-content/uploads/2025/08/NO_PL_Malibu_VAN_2026_1.pdf",
+     "titel": "Malibu Van prijslijst 26.1 (NO)",
+     "datum": "2026-12-10"
+    },
+    {
+     "nr": 4,
+     "url": "https://www.malibu-carthago.com/en/camper-van/comfort-camper-van/comfort-600-db/",
+     "titel": "Malibu Van comfort 600 DB",
+     "datum": "2026-12-10"
+    }
+   ],
+   "opmerking": "Optioneel mtm 4.000 kg; watergegevens niet gevonden."
+  },
+  {
+   "id": "malibu-van-comfort-640-le",
+   "merk": "Malibu",
+   "model": "Van Comfort 640 LE",
+   "type": "buscamper",
+   "chassis": "Fiat Ducato 35 light, diesel 2,2 l 140 pk / 103 kW",
+   "jaar": 2026,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2944,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.355,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.59,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 75,
+     "b": 2
+    },
+    "water": {
+     "w": 100,
+     "b": 3
+    },
+    "waterRijklaar": {
+     "w": 20,
+     "b": 3
+    },
+    "vuilwater": {
+     "w": 92,
+     "b": 3
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.malibu-carthago.com/wp-content/uploads/2025/08/ES_PL_Malibu_VAN_2026_1.pdf",
+     "titel": "Malibu Van prijslijst 26.1 (ES)",
+     "datum": "2026-12-10"
+    },
+    {
+     "nr": 2,
+     "url": "https://www.malibu-carthago.com/wp-content/uploads/2026/01/IT_PL_Malibu_VAN_2026_1_0126.pdf",
+     "titel": "Malibu Van prijslijst 26.1 (IT)",
+     "datum": "2026-12-10"
+    },
+    {
+     "nr": 3,
+     "url": "https://www.malibu-carthago.com/nl/camper-van/comfort-camper-van/comfort-640-le/",
+     "titel": "Malibu Van comfort 640 LE",
+     "datum": "2026-12-10"
+    }
+   ],
+   "opmerking": "Website vermeldt 2.915 kg rijklaar; prijslijst 26.1 vermeldt 2.944 kg."
+  },
+  {
+   "id": "malibu-van-compact-540-db",
+   "merk": "Malibu",
+   "model": "Van Compact 540 DB",
+   "type": "buscamper",
+   "chassis": "Fiat Ducato 35 light, diesel 2,2 l 140 pk / 103 kW",
+   "jaar": 2026,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2754,
+     "b": 1
+    },
+    "lengte": {
+     "w": 5.41,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.59,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 4
+    },
+    "brandstof": {
+     "w": 75,
+     "b": 2
+    },
+    "water": {
+     "w": 80,
+     "b": 4
+    },
+    "waterRijklaar": {
+     "w": 20,
+     "b": 4
+    },
+    "vuilwater": {
+     "w": 92,
+     "b": 3
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.malibu-carthago.com/wp-content/uploads/2025/08/ES_PL_Malibu_VAN_2026_1.pdf",
+     "titel": "Malibu Van prijslijst 26.1 (ES)",
+     "datum": "2026-12-10"
+    },
+    {
+     "nr": 2,
+     "url": "https://www.malibu-carthago.com/wp-content/uploads/2026/01/IT_PL_Malibu_VAN_2026_1_0126.pdf",
+     "titel": "Malibu Van prijslijst 26.1 (IT)",
+     "datum": "2026-12-10"
+    },
+    {
+     "nr": 3,
+     "url": "https://www.malibu-carthago.com/wp-content/uploads/2025/08/NO_PL_Malibu_VAN_2026_1.pdf",
+     "titel": "Malibu Van prijslijst 26.1 (NO)",
+     "datum": "2026-12-10"
+    },
+    {
+     "nr": 4,
+     "url": "https://www.malibu-carthago.com/nl/camper-van/compact-camper-van/compact-540-db/",
+     "titel": "Malibu Van compact 540 DB",
+     "datum": "2026-12-10"
+    }
+   ],
+   "opmerking": "Website vermeldt 2.735 kg rijklaar en 415 kg optiemassa; prijslijst 26.1 vermeldt 2.754 kg."
+  },
+  {
+   "id": "malibu-van-compact-600-le",
+   "merk": "Malibu",
+   "model": "Van Compact 600 LE",
+   "type": "buscamper",
+   "chassis": "Fiat Ducato 35 light, diesel 2,2 l 140 pk / 103 kW",
+   "jaar": 2026,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2874,
+     "b": 1
+    },
+    "lengte": {
+     "w": 5.99,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.59,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 4
+    },
+    "brandstof": {
+     "w": 75,
+     "b": 2
+    },
+    "water": {
+     "w": 100,
+     "b": 4
+    },
+    "waterRijklaar": {
+     "w": 20,
+     "b": 4
+    },
+    "vuilwater": {
+     "w": 92,
+     "b": 3
+    }
+   },
+   "opties": 269,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.malibu-carthago.com/wp-content/uploads/2025/08/ES_PL_Malibu_VAN_2026_1.pdf",
+     "titel": "Malibu Van prijslijst 26.1 (ES)",
+     "datum": "2026-12-10"
+    },
+    {
+     "nr": 2,
+     "url": "https://www.malibu-carthago.com/wp-content/uploads/2026/01/IT_PL_Malibu_VAN_2026_1_0126.pdf",
+     "titel": "Malibu Van prijslijst 26.1 (IT)",
+     "datum": "2026-12-10"
+    },
+    {
+     "nr": 3,
+     "url": "https://www.malibu-carthago.com/wp-content/uploads/2025/08/NO_PL_Malibu_VAN_2026_1.pdf",
+     "titel": "Malibu Van prijslijst 26.1 (NO)",
+     "datum": "2026-12-10"
+    },
+    {
+     "nr": 4,
+     "url": "https://www.malibu-carthago.com/nl/camper-van/compact-camper-van/compact-600-le/",
+     "titel": "Malibu Van compact 600 LE",
+     "datum": "2026-12-10"
+    }
+   ],
+   "opmerking": "Optioneel mtm 4.000 kg."
+  },
+  {
+   "id": "malibu-van-diversity-600-db-k",
+   "merk": "Malibu",
+   "model": "Van Diversity 600 DB K",
+   "type": "buscamper",
+   "chassis": "Fiat Ducato 35 light, diesel 2,2 l 140 pk / 103 kW",
+   "jaar": 2026,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2864,
+     "b": 1
+    },
+    "lengte": {
+     "w": 5.99,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.59,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 3
+    },
+    "brandstof": {
+     "w": 75,
+     "b": 1
+    },
+    "water": {
+     "w": 100,
+     "b": 3
+    },
+    "waterRijklaar": {
+     "w": 20,
+     "b": 3
+    },
+    "vuilwater": {
+     "w": 92,
+     "b": 2
+    }
+   },
+   "opties": 323,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.malibu-carthago.com/wp-content/uploads/2026/01/IT_PL_Malibu_VAN_2026_1_0126.pdf",
+     "titel": "Malibu Van prijslijst 26.1 (IT)",
+     "datum": "2026-12-10"
+    },
+    {
+     "nr": 2,
+     "url": "https://www.malibu-carthago.com/wp-content/uploads/2026/01/SE_PL_Malibu_VAN_2026_1_0126.pdf",
+     "titel": "Malibu Van prijslijst 26.1 (SE)",
+     "datum": "2026-12-10"
+    },
+    {
+     "nr": 3,
+     "url": "https://www.malibu-carthago.com/en/camper-van/diversity-camper-van/diversity-600-db-k/",
+     "titel": "Malibu Van diversity 600 DB K",
+     "datum": "2026-12-10"
+    }
+   ],
+   "opmerking": "Optioneel mtm 4.000 kg."
+  },
+  {
+   "id": "malibu-van-diversity-640-le-k",
+   "merk": "Malibu",
+   "model": "Van Diversity 640 LE K",
+   "type": "buscamper",
+   "chassis": "Fiat Ducato 35 light, diesel 2,2 l 140 pk / 103 kW",
+   "jaar": 2026,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2944,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.355,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.59,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 2
+    },
+    "brandstof": {
+     "w": 75,
+     "b": 1
+    },
+    "water": {
+     "w": 100,
+     "b": 2
+    },
+    "waterRijklaar": {
+     "w": 20,
+     "b": 2
+    },
+    "vuilwater": {
+     "w": 92,
+     "b": 2
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.malibu-carthago.com/wp-content/uploads/2026/01/IT_PL_Malibu_VAN_2026_1_0126.pdf",
+     "titel": "Malibu Van prijslijst 26.1 (IT)",
+     "datum": "2026-12-10"
+    },
+    {
+     "nr": 2,
+     "url": "https://www.malibu-carthago.com/en/camper-van/diversity-camper-van/diversity-640-le-k/",
+     "titel": "Malibu Van diversity 640 LE K",
+     "datum": "2026-12-10"
+    }
+   ],
+   "opmerking": "Optioneel mtm 4.000 kg."
+  },
+  {
    "id": "malibu-van-diversity-gt-skyview-640-le-k-charming",
    "merk": "Malibu",
    "model": "Van diversity GT skyview 640 LE K (Charming)",
@@ -6586,6 +6994,70 @@
     }
    ],
    "opmerking": "Optioneel 4.000 kg; watergegevens komen uit de prijslijst van modeljaar 2025."
+  },
+  {
+   "id": "malibu-van-first-class-two-rooms-640-le-rb",
+   "merk": "Malibu",
+   "model": "Van First Class - Two Rooms 640 LE RB",
+   "type": "buscamper",
+   "chassis": "Fiat Ducato 35 light, diesel 2,2 l 140 pk / 103 kW",
+   "jaar": 2026,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2944,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.355,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.59,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 3
+    },
+    "brandstof": {
+     "w": 75,
+     "b": 1
+    },
+    "waterRijklaar": {
+     "w": 20,
+     "b": 2
+    },
+    "vuilwater": {
+     "w": 92,
+     "b": 2
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.malibu-carthago.com/wp-content/uploads/2026/01/IT_PL_Malibu_VAN_2026_1_0126.pdf",
+     "titel": "Malibu Van prijslijst 26.1 (IT)",
+     "datum": "2026-12-10"
+    },
+    {
+     "nr": 2,
+     "url": "https://www.malibu-carthago.com/wp-content/uploads/2026/01/SE_PL_Malibu_VAN_2026_1_0126.pdf",
+     "titel": "Malibu Van prijslijst 26.1 (SE)",
+     "datum": "2026-12-10"
+    },
+    {
+     "nr": 3,
+     "url": "https://www.malibucampers.com/vans/first",
+     "titel": "Malibu Van first class - two rooms 640 LE RB",
+     "datum": "2026-12-10"
+    }
+   ],
+   "opmerking": "Optioneel mtm 4.000 kg; volume schoonwatertank niet gevonden."
   },
   {
    "id": "malibu-van-first-class-two-rooms-gt-skyview-640-le-rb-charming",
