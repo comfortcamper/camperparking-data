@@ -31,6 +31,10 @@
   .lead{margin:0 0 16px;color:var(--muted)}
   .intro{max-width:68ch;margin:0 0 18px;color:var(--ink)}
   .intro p{margin:0 0 10px}
+  .mijn{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 10px;padding:10px 14px;border:1px solid var(--accent);border-radius:var(--r);background:#fff;font-size:.95rem}
+  .mijn[hidden]{display:none}
+  .mijn b{font-weight:700}
+  .mijn a{color:var(--ink);font-weight:600}
   form{background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:16px}
   label,legend{display:block;font-weight:600;font-size:.9rem;margin:0 0 6px;padding:0}
   fieldset{border:0;margin:0 0 14px;padding:0}
@@ -155,13 +159,14 @@
     <p>Of je camper onder de slagboom past, zoek je liever thuis uit dan met een rij auto's achter je. Daarom maakten we deze gratis tool: kies je camper, zoek een plek, en wij checken bijna 2,5&nbsp;miljoen parkings, camperplaatsen en hoogtebalken in 14 landen. Eén tik en je gps rijdt je erheen.</p>
   </div>
 
+  <p class="mijn" id="mijn" hidden></p>
   <form id="f" novalidate>
     <fieldset>
       <legend>de comfortcamper.be campers</legend>
       <div class="chips" id="chips">
-        <button type="button" class="chip" data-h="3.1" aria-pressed="false">LMC mobilhome · 3,1 m</button>
-        <button type="button" class="chip" data-h="2.8" aria-pressed="false">Adria buscamper · 2,8 m</button>
-        <button type="button" class="chip" data-h="2.0" aria-pressed="false">Antilopevan mini-camper · 2,0 m</button>
+        <button type="button" class="chip" data-h="3.1" data-id="lmc-tracer-690-el" data-naam="LMC mobilhome" aria-pressed="false">LMC mobilhome · 3,1 m</button>
+        <button type="button" class="chip" data-h="2.8" data-id="adria-twin-supreme-640-slb" data-naam="Adria buscamper" aria-pressed="false">Adria buscamper · 2,8 m</button>
+        <button type="button" class="chip" data-h="2.0" data-id="antilope-van-flex-5" data-naam="Antilopevan mini-camper" aria-pressed="false">Antilopevan mini-camper · 2,0 m</button>
       </div>
     </fieldset>
     <div class="row">
@@ -771,13 +776,30 @@
     status('Vul de hoogte van je camper in, tussen 1,5 en 4,5 m.', true); $('h').focus(); return false;
   }
 
+  // --- Gedeeld voertuigprofiel met de laadvermogen-check (zelfde site, dus zelfde opslag) ---
+  var VOERTUIG = 'cc-voertuig', LAADVERMOGEN = 'https://www.comfortcamper.be/laadvermogen';
+  function leesVoertuig(){ try { var v = JSON.parse(localStorage.getItem(VOERTUIG) || 'null'); return v && v.hoogte > 0 ? v : null; } catch(x){ return null; } }
+  function bewaarVoertuig(v){ try { v.t = Date.now(); v.bron = 'parkingzoeker'; localStorage.setItem(VOERTUIG, JSON.stringify(v)); } catch(x){} toonMijn(); }
+  function toonMijn(){
+    var v = leesVoertuig(), h = readHeight(), el = $('mijn');
+    if (!v || !v.naam || h == null || Math.abs(h - v.hoogte) > 0.001){ el.hidden = true; return; }
+    el.innerHTML = '<span>mijn camper: <b>'+esc(v.naam)+'</b> · '+fmt(v.hoogte)+' m</span>'+
+      '<a href="'+LAADVERMOGEN+'" target="_top">hoeveel mag er mee? bekijk het laadvermogen</a>';
+    el.hidden = false;
+  }
+
   $('chips').addEventListener('click', function(e){
     var b = e.target.closest('.chip'); if (!b) return;
     $('h').value = b.getAttribute('data-h').replace('.',','); syncChips();
     try { localStorage.setItem('pz_h', $('h').value); } catch(x){}
+    bewaarVoertuig({id:b.getAttribute('data-id'), naam:b.getAttribute('data-naam'), hoogte:parseFloat(b.getAttribute('data-h'))});
     rerender();                                  // andere camper: meteen herrekenen, zonder opnieuw te zoeken
   });
-  $('h').addEventListener('change', rerender);
+  $('h').addEventListener('change', function(){
+    var h = readHeight(), v = leesVoertuig();
+    if (h != null && !(v && Math.abs(h - v.hoogte) < 0.001)) bewaarVoertuig({naam:'', hoogte:h});   // eigen hoogte: geen naam meer
+    rerender();
+  });
   function syncChips(){
     var h = readHeight();
     [].forEach.call(document.querySelectorAll('.chip'), function(c){
@@ -884,7 +906,12 @@
     $('map').scrollIntoView({behavior:'smooth', block:'center'});
   });
 
-  try { var saved = localStorage.getItem('pz_h'); if (saved && !$('h').value) { $('h').value = saved; syncChips(); } } catch(x){}
+  (function(){                                  // voorkeur: camper uit het gedeelde profiel, anders de laatst gebruikte hoogte
+    var v = leesVoertuig();
+    if (v && !$('h').value) { $('h').value = String(v.hoogte).replace('.',','); syncChips(); }
+    try { var saved = localStorage.getItem('pz_h'); if (saved && !$('h').value) { $('h').value = saved; syncChips(); } } catch(x){}
+    toonMijn();
+  })();
   loadIndex();                                   // tegeloverzicht alvast ophalen terwijl de bezoeker typt
   loadCorrections();
 })();
