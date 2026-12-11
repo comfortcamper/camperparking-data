@@ -17,16 +17,17 @@
   }
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.45}
-  .wrap{max-width:980px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:22px}
+  .wrap{max-width:980px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:16px}
   h1,h2{font-family:Comfortaa,Arial,sans-serif;font-weight:400;margin:0;text-wrap:balance}
   h1{font-size:1.6rem}
   h2{font-size:1.2rem}
   p{margin:0}
   .intro{max-width:68ch;margin-top:6px}
   a{color:var(--ink)}
-  .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
-  @media (max-width:820px){.duo{grid-template-columns:minmax(0,1fr)}}
-  .panel{background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:14px;min-width:0}
+  .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"a b" "c b";gap:12px 16px;align-items:start}
+  .duo>.s1{grid-area:a}.duo>.s2{grid-area:b}.duo>.s3{grid-area:c}
+  @media (max-width:820px){.duo{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "b" "c"}}
+  .panel{background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
   .stap{font-size:.85rem;color:var(--muted);font-weight:600}
   label,legend,.lbl{display:block;font-weight:600;font-size:.9rem;margin:0 0 6px;padding:0}
   fieldset{border:0;margin:0;padding:0;min-width:0}
@@ -34,19 +35,19 @@
   .chip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:var(--r);padding:8px 14px;font:inherit;font-size:.9rem;cursor:pointer}
   .chip[aria-pressed="true"],.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
   .chip:disabled{cursor:default}
-  input,select{height:46px;border:1px solid var(--line);border-radius:var(--r);padding:0 12px;font:inherit;background:#fff;color:var(--ink);min-width:0;max-width:100%}
+  input,select{height:40px;border:1px solid var(--line);border-radius:var(--r);padding:0 12px;font:inherit;background:#fff;color:var(--ink);min-width:0;max-width:100%}
   input[type=search],input[type=text]{width:100%}
   input[type=number]{width:96px;text-align:right;font-variant-numeric:tabular-nums}
   input[type=range]{flex:1 1 120px;min-width:0;accent-color:var(--accent);height:auto}
   input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex:none;margin:0}
-  .line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .line{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   .line>.grow{flex:1 1 150px;min-width:0;font-weight:500;font-size:.95rem;margin:0}
   .unit{color:var(--muted);font-size:.9rem;min-width:2em}
   .val{min-width:3.4em;text-align:right;font-variant-numeric:tabular-nums}
   .btn{height:46px;border-radius:var(--r);border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:inherit;font-size:1.1rem;font-weight:700;padding:0 20px;cursor:pointer}
   .btn.ghost{background:var(--grey);border-color:var(--grey);color:#fff}
-  .small{height:40px;border-radius:var(--r);border:1px solid var(--line);background:#fff;font:inherit;font-size:.9rem;padding:0 12px;cursor:pointer;color:var(--ink)}
-  .x{height:40px;width:40px;border-radius:var(--r);border:1px solid var(--line);background:#fff;font:inherit;cursor:pointer;color:var(--muted);flex:none}
+  .small{height:36px;border-radius:var(--r);border:1px solid var(--line);background:#fff;font:inherit;font-size:.9rem;padding:0 12px;cursor:pointer;color:var(--ink)}
+  .x{height:36px;width:36px;border-radius:var(--r);border:1px solid var(--line);background:#fff;font:inherit;cursor:pointer;color:var(--muted);flex:none}
   button:disabled{opacity:.55;cursor:default}
   :focus-visible{outline:3px solid #DAA520;outline-offset:2px}
   .hint{color:var(--muted);font-size:.88rem}
@@ -56,15 +57,16 @@
   .hit div{min-width:0}
   .hit b{display:block;font-size:.98rem;overflow-wrap:anywhere}
   .hit small{display:block;color:var(--muted);font-size:.84rem;overflow-wrap:anywhere}
-  .gekozen{display:flex;flex-direction:column;gap:6px}
-  .gekozen div{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:4px 4px 4px 12px}
+  .gekozen{display:flex;flex-wrap:wrap;gap:6px}
+  .gekozen div{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:2px 2px 2px 10px;font-size:.9rem;min-width:0}
+  .gekozen .x{height:30px;width:30px}
   .gekozen span{min-width:0;overflow-wrap:anywhere}
   details.meer{border-top:1px solid var(--line);padding-top:4px}
   details summary{cursor:pointer;color:var(--muted);padding:8px 0}
   details.meer[open]>div{display:flex;flex-direction:column;gap:12px;padding-top:4px}
   /* resultaten */
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;align-items:start}
-  .card{border:1px solid var(--line);border-left:5px solid var(--light);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0;background:#fff}
+  .card{border:1px solid var(--line);border-left:5px solid var(--light);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:9px;min-width:0;background:#fff}
   .card.ok{border-left-color:var(--accent)} .card.krap{border-left-color:var(--grey)} .card.nee{border-left-color:var(--bad)}
   .card h3{margin:0;font-size:1.05rem;overflow-wrap:anywhere}
   .meta{color:var(--muted);font-size:.88rem;margin:2px 0 0}
@@ -110,6 +112,16 @@
   .track i{position:absolute;top:0;bottom:0;border-radius:var(--r)}
   .rk.ok .track i{background:var(--accent)} .rk.krap .track i{background:var(--grey)} .rk.nee .track i{background:var(--bad)}
   .track u{position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--ink)}
+  .bronkort{font-size:.82rem;color:var(--muted);overflow-wrap:anywhere}
+  .bronkort a{color:var(--muted)}
+  .card details>div,.card details>dl,.card details>p{margin-top:8px}
+  .rangbox summary{color:var(--ink)}
+  .rangbox summary h2{display:inline}
+  .rangbox[open]>*:not(summary){margin-top:10px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .rij{flex-wrap:nowrap}
+  .rij input[type=text]{min-width:0}
+  @media (max-width:480px){.rij input[type=number]{width:62px!important}.rij .unit{min-width:0}}
   .leeg{color:var(--muted);border:1px dashed var(--line);border-radius:var(--r);padding:16px}
   .note{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
   .note a{color:inherit}
@@ -135,11 +147,11 @@
 <div class="wrap">
   <header>
     <h1>hoeveel mag er mee in je camper?</h1>
-    <p class="intro">Kies je camper en vertel wat er meegaat. Je ziet meteen of je onder het toegelaten gewicht blijft en welk rijbewijs je nodig hebt. Bij de meeste campers van 3.500&nbsp;kg blijft na water, brandstof en passagiers maar 200 à 400&nbsp;kg over.</p>
+    <p class="intro">Kies je camper en vertel wat er meegaat. Je ziet meteen of je onder het toegelaten gewicht blijft en welk rijbewijs je nodig hebt.</p>
   </header>
 
   <div class="duo">
-    <section class="panel" aria-labelledby="hCamper">
+    <section class="panel s1" aria-labelledby="hCamper">
       <span class="stap">stap 1</span>
       <h2 id="hCamper">kies je camper</h2>
       <fieldset>
@@ -164,7 +176,7 @@
       </div>
     </section>
 
-    <section class="panel" aria-labelledby="hReis">
+    <section class="panel s2" aria-labelledby="hReis">
       <span class="stap">stap 2</span>
       <h2 id="hReis">wat gaat er mee?</h2>
       <fieldset>
@@ -176,25 +188,28 @@
         <div id="personen" style="display:flex;flex-direction:column;gap:8px"></div>
         <div style="margin-top:8px"><button type="button" class="small" id="plusPersoon">persoon toevoegen</button></div>
       </fieldset>
+      <fieldset>
+        <legend>opties, accessoires en bagage <span class="hint" style="font-weight:400">(niet in het rijklare gewicht)</span></legend>
+        <div id="items" style="display:flex;flex-direction:column;gap:8px"></div>
+        <div style="margin-top:8px"><button type="button" class="small" id="plusItem">regel toevoegen</button></div>
+      </fieldset>
+    </section>
+    <section class="panel s3" aria-labelledby="hOnderweg">
+      <span class="stap">stap 3</span>
+      <h2 id="hOnderweg">onderweg</h2>
       <fieldset style="display:flex;flex-direction:column;gap:10px">
-        <legend>brandstof, water en gas</legend>
+        <legend class="sr">brandstof, water en gas</legend>
         <div class="line"><label class="grow" for="brandstofPct">brandstoftank bij vertrek</label><input type="range" id="brandstofPct" data-k="brandstofPct" min="10" max="100" step="5"><span class="val" id="brandstofPctV"></span></div>
         <div class="line"><label class="grow" for="water">vers water onderweg</label><input type="number" id="water" data-k="water" min="0" step="5"><span class="unit">liter</span></div>
-        <div class="line"><label class="grow" for="gasKg">gasflessen</label>
-          <select id="gasKg" data-k="gasKg">
+        <div class="line"><label for="gasKg" style="font-weight:500;font-size:.95rem;margin:0;flex:0 0 auto">gasflessen</label>
+          <select id="gasKg" data-k="gasKg" style="flex:1 1 150px;min-width:0">
             <option value="16">aluminium 11 kg (ca. 16 kg vol)</option>
             <option value="24">staal 10,5–11 kg (ca. 24 kg vol)</option>
             <option value="15">composiet 10 kg (ca. 15 kg vol)</option>
             <option value="12">staal 5 kg (ca. 12 kg vol)</option>
             <option value="6.5">Campingaz 907 (ca. 6,5 kg vol)</option>
           </select>
-          <input type="number" id="gasN" data-k="gasN" min="0" max="4" aria-label="aantal gasflessen" style="width:70px"><span class="unit">st.</span></div>
-      </fieldset>
-      <fieldset>
-        <legend>opties, accessoires en bagage</legend>
-        <div id="items" style="display:flex;flex-direction:column;gap:8px"></div>
-        <div style="margin-top:8px"><button type="button" class="small" id="plusItem">regel toevoegen</button></div>
-        <p class="hint" style="margin-top:8px">Een luifel, fietsendrager of extra batterij zit niet in het rijklare gewicht. Tel ze hier mee.</p>
+          <input type="number" id="gasN" data-k="gasN" min="0" max="4" aria-label="aantal gasflessen" style="width:58px"><span class="unit">st.</span></div>
       </fieldset>
       <div class="line"><label class="grow" for="rijbewijs">jouw rijbewijs</label>
         <select id="rijbewijs" data-k="rijbewijs"><option value="B">B</option><option value="B96">B met code 96</option><option value="BE">BE</option><option value="C1">C1</option><option value="C1E">C1E</option></select></div>
@@ -219,11 +234,12 @@
     <div class="cards" id="kaarten" aria-live="polite"></div>
   </section>
 
-  <section style="display:flex;flex-direction:column;gap:10px">
-    <h2>welke camper past bij deze reis?</h2>
+  <details class="rangbox" id="rangbox">
+    <summary><h2>welke camper past bij deze reis?</h2> <span class="hint" id="rangTel"></span></summary>
     <p class="hint">Alle campers uit onze lijst met jouw reis erin, gerangschikt op de marge tot het toegelaten gewicht.</p>
     <div class="rank" id="rang"></div>
-  </section>
+  <div style="margin-top:8px"><button type="button" class="small" id="rangAlles" hidden></button></div>
+  </details>
 
   <details class="note">
     <summary>regels, tips en bronnen</summary>
@@ -253,7 +269,7 @@
     winter:{n:'wintersport',p:[85,70],w:100,gasKg:'24',i:[['sneeuwkettingen',15],['ski’s, schoenen en helmen',45],['winterkleding en beddengoed',50],['keuken en voeding',40],['kabel, slang, oprijblokken',25]]}
   };
   var SLEUTEL = 'cc-laadvermogen-v4';
-  var LIJST = [], OPEN = {};
+  var LIJST = [], OPEN = {}, RANG_ALLES = false;
   var $ = function(id){ return document.getElementById(id); };
   var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
   var getal = function(v){ var n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : 0; };
@@ -316,9 +332,9 @@
   function tekenReis(){
     $('profielen').innerHTML = Object.keys(PROFIELEN).map(function(k){ return '<button type="button" class="chip" data-profiel="'+k+'" aria-pressed="'+(S.profiel===k)+'">'+PROFIELEN[k].n+'</button>'; }).join('');
     $('personen').innerHTML = S.personen.map(function(p, i){
-      return '<div class="line"><label class="grow" for="p'+i+'">'+(i===0?'bestuurder':'passagier '+i)+'</label><input type="number" id="p'+i+'" data-lijst="personen" data-i="'+i+'" value="'+p+'" min="0"><span class="unit">kg</span>'+(i?'<button type="button" class="x" data-weglijst="personen" data-i="'+i+'" aria-label="verwijder passagier '+i+'">×</button>':'<span style="width:40px"></span>')+'</div>'; }).join('');
+      return '<div class="line rij"><label class="grow" for="p'+i+'">'+(i===0?'bestuurder':'passagier '+i)+'</label><input type="number" id="p'+i+'" data-lijst="personen" data-i="'+i+'" value="'+p+'" min="0"><span class="unit">kg</span>'+(i?'<button type="button" class="x" data-weglijst="personen" data-i="'+i+'" aria-label="verwijder passagier '+i+'">×</button>':'<span style="width:40px"></span>')+'</div>'; }).join('');
     $('items').innerHTML = S.items.map(function(a, i){
-      return '<div class="line"><input type="checkbox" id="ia'+i+'" data-lijst="items" data-i="'+i+'" data-v="aan" '+(a.aan?'checked':'')+' aria-label="meetellen"><input type="text" id="in'+i+'" data-lijst="items" data-i="'+i+'" data-v="n" value="'+esc(a.n)+'" aria-label="omschrijving" style="flex:1 1 140px;width:auto"><input type="number" id="ik'+i+'" data-lijst="items" data-i="'+i+'" data-v="kg" value="'+a.kg+'" min="0" aria-label="gewicht" style="width:80px"><span class="unit">kg</span><button type="button" class="x" data-weglijst="items" data-i="'+i+'" aria-label="verwijder '+esc(a.n)+'">×</button></div>'; }).join('');
+      return '<div class="line rij"><input type="checkbox" id="ia'+i+'" data-lijst="items" data-i="'+i+'" data-v="aan" '+(a.aan?'checked':'')+' aria-label="meetellen"><input type="text" id="in'+i+'" data-lijst="items" data-i="'+i+'" data-v="n" value="'+esc(a.n)+'" aria-label="omschrijving" style="flex:1 1 auto;width:auto"><input type="number" id="ik'+i+'" data-lijst="items" data-i="'+i+'" data-v="kg" value="'+a.kg+'" min="0" aria-label="gewicht" style="width:80px"><span class="unit">kg</span><button type="button" class="x" data-weglijst="items" data-i="'+i+'" aria-label="verwijder '+esc(a.n)+'">×</button></div>'; }).join('');
     document.querySelectorAll('[data-k]').forEach(function(e){ var k = e.dataset.k; if (e.type === 'checkbox') e.checked = !!S[k]; else e.value = S[k]; });
   }
 
@@ -331,11 +347,10 @@
     if (r.marge >= 0){ var eb = Math.floor(r.marge/25); N.push(['ok', 'Nog '+kg(r.marge)+' marge'+(eb ? ', bijvoorbeeld '+eb+' e-bike'+(eb===1?'':'s')+' of '+nf(Math.min(r.marge, Math.max(0, c.water - r.waterMee)))+' liter extra water' : '')+'.']); }
     if (S.water > c.water) N.push(['krap', 'De verswatertank is '+c.water+' liter. Er is met '+c.water+' liter gerekend.']);
     if (S.personen.length > c.zitplaatsen) N.push(['nee', S.personen.length+' personen, maar '+c.zitplaatsen+' zitplaatsen.']);
-    N.push([ok?'ok':'nee', 'Nodig rijbewijs: '+nodig+(getal(S.aanhanger)?' (met aanhanger van '+kg(getal(S.aanhanger))+')':'')+'. '+(ok?'Jouw rijbewijs volstaat.':'Jouw rijbewijs '+Reken.NAMEN[S.rijbewijs]+' volstaat niet.')]);
+    N.push([ok?'ok':'nee', ok ? 'Rijbewijs '+Reken.NAMEN[S.rijbewijs]+' volstaat'+(getal(S.aanhanger)?' (met aanhanger)':'')+'.' : 'Rijbewijs '+nodig+' nodig'+(getal(S.aanhanger)?' (met aanhanger van '+kg(getal(S.aanhanger))+')':'')+'; jouw rijbewijs '+Reken.NAMEN[S.rijbewijs]+' volstaat niet.']);
     if (S.nieuweRegel && c.mtm > 3500 && c.mtm <= 4250) N.push(['krap', 'De 4.250 kg-regel geldt pas na omzetting in Belgisch recht en vraagt een opleiding of examen.']);
     var achter = S.items.filter(function(it){ return it.aan && /fiets|drager|e-bike|garage|ski/i.test(it.n); }).reduce(function(t, it){ return t + getal(it.kg); }, 0);
     if (achter >= 50) N.push(['krap', 'Tip: '+kg(achter)+' aan fietsen of garagelading weegt vooral op de achteras. Laad zwaar zo ver mogelijk naar voren.']);
-    if (c.item && c.item.opties) N.push(['', 'De fabrikant voorziet hoogstens '+kg(c.item.opties)+' aan fabrieksopties voor deze indeling.']);
     if (c.geschat.length) N.push(['krap', 'Geschat, niet uit een bron: '+c.geschat.map(function(k){ return VELDEN.filter(function(v){ return v[0]===k; })[0][1]; }).join(', ')+'. Controleer op je COC.']);
     var max = Math.max(r.totaal, c.mtm) * 1.04, w = function(x){ return (Math.max(0, x)/max*100).toFixed(2)+'%'; };
     var seg = [[r.basis,'#cfcfcf','rijklaar'],[r.personen,'#595959','personen'],[r.vloeistof+r.gas,'#9C7616','water, brandstof, gas'],[r.spullen,'#DAA520','opties en bagage']];
@@ -343,14 +358,18 @@
     var item = c.item, bronnen = item ? item.bronnen : [];
     var bron = item ? '<div class="bron"><b>bronnen</b><ol>'+bronnen.map(function(x){ return '<li><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.titel || host(x.url))+'</a>, geraadpleegd '+esc(x.datum || '')+'</li>'; }).join('')+'</ol>'+(item.waarden.hoogte && item.waarden.hoogte.eigen ? '<span>Hoogte: opgegeven door comfortcamper.be.</span>' : '')+(item.opmerking ? '<span>'+esc(item.opmerking)+'</span>' : '')+'</div>'
       : '<div class="bron"><b>bron</b><span>Zelf ingevuld. Neem de waarden over van het gelijkvormigheidsattest (COC) van je camper.</span></div>';
+    var bronKort = item ? '<p class="bronkort">bron: '+bronnen.map(function(x){ return '<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(host(x.url))+'</a>'; }).join(', ')+' ('+esc((bronnen[0] && bronnen[0].datum || '').slice(0,7))+')</p>' : '<p class="bronkort">zelf ingevuld, controleer op je COC</p>';
     var links = [];
     if (item && item.huur) links.push('<a class="primary" href="'+SITE[item.huur][1]+'" target="_top">bekijk onze '+esc(SITE[item.huur][0])+'</a>');
-    if (c.hoogte) links.push('<a href="'+PARKING+'?h='+encodeURIComponent(dec(c.hoogte))+'" target="_top">zoek parking in de parkingzoeker ('+dec(c.hoogte)+' m)</a>');
+    if (c.hoogte) links.push('<a href="'+PARKING+'?h='+encodeURIComponent(dec(c.hoogte))+'" target="_top">parkingzoeker ('+dec(c.hoogte)+' m)</a>');
     var est = function(k){ return c.geschat.indexOf(k) >= 0 ? ' <span class="est" title="geschat">≈</span>' : ''; };
     return '<article class="card '+o.s+'">'+
       '<div><h3>'+esc(naam(c))+'</h3><p class="meta">'+[item && item.huur ? 'te huur bij comfortcamper.be' : '', item && item.type, item && item.chassis, item && item.jaar ? 'modeljaar '+item.jaar : ''].filter(Boolean).map(esc).join(' · ')+'</p><p class="oordeel" style="margin-top:4px">'+o.t+'</p></div>'+
       '<div class="figs"><div><b>'+kg(r.totaal)+'</b><span>gewicht onderweg</span></div><div><b>'+kg(c.mtm)+b('mtm')+'</b><span>toegelaten (MTM)</span></div><div class="m"><b>'+sg(r.marge).replace('+','')+'</b><span>'+(r.marge<0?'te veel':'marge')+'</span></div></div>'+
       '<div class="gauge"><div class="bar">'+seg.map(function(s){ return '<i style="width:'+w(s[0])+';background:'+s[1]+'"></i>'; }).join('')+'</div><div class="tick" style="left:'+(c.mtm/max*100).toFixed(2)+'%"><span>MTM '+nf(c.mtm)+'</span></div></div>'+
+      '<ul class="notes">'+N.map(function(n){ return '<li class="'+n[0]+'">'+n[1]+'</li>'; }).join('')+'</ul>'+
+      bronKort+(links.length ? '<div class="nav">'+links.join('')+'</div>' : '')+
+      '<details data-open="'+idx+'"'+(OPEN[idx]?' open':'')+'><summary>berekening en gegevens aanpassen</summary>'+
       '<div class="legend">'+seg.map(function(s){ return '<span><i style="background:'+s[1]+'"></i>'+s[2]+'</span>'; }).join('')+'</div>'+
       '<dl><dt>massa rijklaar'+b('rijklaar')+(S.tolerantie?' (+'+dec(S.tolerantie)+'%)':'')+'</dt><dd>'+kg(r.basis)+'</dd>'+
       '<dt>personen (boven de 75 kg bestuurder)</dt><dd>'+sg(r.personen)+'</dd>'+
@@ -358,11 +377,10 @@
       '<dt>gas (t.o.v. rijklaar)</dt><dd>'+sg(r.gas)+'</dd>'+
       '<dt>opties en bagage'+(getal(S.kogeldruk)?', kogeldruk':'')+'</dt><dd>'+sg(r.spullen)+'</dd>'+
       '<dt class="sum">totaal onderweg</dt><dd class="sum">'+kg(r.totaal)+'</dd></dl>'+
-      '<ul class="notes">'+N.map(function(n){ return '<li class="'+n[0]+'">'+n[1]+'</li>'; }).join('')+'</ul>'+
-      bron+(links.length ? '<div class="nav">'+links.join('')+'</div>' : '')+
-      '<details data-open="'+idx+'"'+(OPEN[idx]?' open':'')+'><summary>gegevens aanpassen</summary><div class="fiche">'+
+      (item && item.opties ? '<p class="hint">De fabrikant voorziet hoogstens '+kg(item.opties)+' aan fabrieksopties voor deze indeling.</p>' : '')+
+      bron+'<div class="fiche">'+
         VELDEN.map(function(v){ return '<label for="f'+idx+v[0]+'">'+v[1]+(v[2]?' ('+v[2]+')':'')+b(v[0])+est(v[0])+'<input type="number" id="f'+idx+v[0]+'" data-fiche="'+idx+'" data-v="'+v[0]+'" value="'+c[v[0]]+'" step="'+v[3]+'" min="0"></label>'; }).join('')+
-      '</div><p class="hint" style="margin-top:8px">Laten wegen? Vul het gewogen gewicht in bij massa rijklaar en zet de tolerantie op 0.</p></details>'+
+      '</div><p class="hint">Laten wegen? Vul het gewogen gewicht in bij massa rijklaar en zet de tolerantie op 0.</p></details>'+
     '</article>';
   }
   function tekenResultaat(){
@@ -374,7 +392,11 @@
   function tekenRang(){
     var rijen = LIJST.map(function(item){ var c = Reken.uitLijst(item), r = Reken.bereken(c, reis()); return {item:item, r:r, o:Reken.oordeel(c, reis(), r, S.rijbewijs, S.aanhanger, S.nieuweRegel)}; }).sort(function(a, b){ return b.r.marge - a.r.marge; });
     var mx = Math.max.apply(null, [100].concat(rijen.map(function(x){ return Math.abs(x.r.marge); })));
-    $('rang').innerHTML = rijen.map(function(x){ var t = x.r.marge, op = S.gekozen.some(function(g){ return g.id === x.item.id; });
+    $('rangTel').textContent = '('+rijen.length+' campers)';
+    var toon = RANG_ALLES ? rijen : rijen.slice(0, 10);
+    $('rangAlles').hidden = rijen.length <= 10;
+    $('rangAlles').textContent = RANG_ALLES ? 'toon alleen de beste 10' : 'toon alle '+rijen.length+' campers';
+    $('rang').innerHTML = toon.map(function(x){ var t = x.r.marge, op = S.gekozen.some(function(g){ return g.id === x.item.id; });
       return '<div class="rk '+x.o.s+'"><div><b>'+esc(naam(x.item))+'</b><small>'+(x.item.huur?'te huur bij comfortcamper.be · ':'')+x.o.t+'</small></div>'+
         '<div class="mid"><div class="m">'+sg(t)+'</div><div class="track"><i style="'+(t>=0?'left:50%':'right:50%')+';width:'+(Math.abs(t)/mx*50).toFixed(1)+'%"></i><u></u></div></div>'+
         '<button type="button" class="small" data-kies="'+esc(x.item.id)+'"'+(op?' disabled':'')+'>'+(op?'gekozen':'vergelijk')+'</button></div>'; }).join('');
@@ -404,6 +426,7 @@
     if (d.kies){ if (!S.gekozen.some(function(g){ return g.id === d.kies; })) kies({id:d.kies}); }
     else if (d.weg !== undefined){ S.gekozen.splice(d.weg, 1); OPEN = {}; alles(); }
     else if (d.profiel){ Object.assign(S, profiel(d.profiel)); alles(); }
+    else if (t.id === 'rangAlles'){ RANG_ALLES = !RANG_ALLES; tekenRang(); }
     else if (t.id === 'plusPersoon'){ S.personen.push(70); S.profiel = ''; alles(); }
     else if (t.id === 'plusItem'){ S.items.push({n:'nieuw', kg:10, aan:true}); S.profiel = ''; alles(); }
     else if (d.weglijst){ S[d.weglijst].splice(d.i, 1); S.profiel = ''; alles(); }
