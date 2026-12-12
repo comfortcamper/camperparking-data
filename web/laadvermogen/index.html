@@ -282,7 +282,8 @@
 
   function profiel(k){ var p = PROFIELEN[k]; return {profiel:k, personen:p.p.slice(), water:p.w, gasKg:p.gasKg || '16', gasN:2, items:p.i.map(function(a){ return {n:a[0], kg:a[1], aan:true}; })}; }
   var S = Object.assign({gekozen:[], brandstofPct:100, vuilPct:0, toilet:0, rijbewijs:'B', aanhanger:0, kogeldruk:0, nieuweRegel:false, tolerantie:0}, profiel('fiets'));
-  try { var s = JSON.parse(localStorage.getItem(SLEUTEL)); if (s && Array.isArray(s.gekozen) && Array.isArray(s.items)) S = Object.assign(S, s); } catch(e){}
+  var EERDER = false;                           // al eens een eigen keuze bewaard in deze tool?
+  try { var s = JSON.parse(localStorage.getItem(SLEUTEL)); if (s && Array.isArray(s.gekozen) && Array.isArray(s.items)) { S = Object.assign(S, s); EERDER = true; } } catch(e){}
   function bewaar(){ try { localStorage.setItem(SLEUTEL, JSON.stringify(S)); } catch(e){} }
 
   // Een gekozen camper: id uit de lijst plus eventuele eigen aanpassingen
@@ -326,7 +327,19 @@
       return '<div><span>'+esc(naam(c))+'</span><button type="button" class="x" data-weg="'+i+'" aria-label="haal '+esc(naam(c))+' van de weegschaal">×</button></div>'; }).join('')
       : '<p class="hint">Nog geen camper gekozen.</p>';
   }
-  function kies(g){ if (S.gekozen.length >= 3) S.gekozen.shift(); S.gekozen.push(g); alles(); }
+  function kies(g){ if (S.gekozen.length >= 3) S.gekozen.shift(); S.gekozen.push(g); deelVoertuig(g); alles(); }
+
+  // --- Gedeeld voertuigprofiel met de parkingzoeker (zelfde site, dus zelfde opslag) ---
+  var VOERTUIG = 'cc-voertuig';
+  function leesVoertuig(){ try { var v = JSON.parse(localStorage.getItem(VOERTUIG) || 'null'); return v && v.hoogte > 0 ? v : null; } catch(e){ return null; } }
+  function deelVoertuig(g){
+    var c = camper(g); if (!c.hoogte) return;    // zonder hoogte heeft de parkingzoeker er niets aan
+    var huur = c.item && c.item.huur && SITE[c.item.huur];
+    try {
+      localStorage.setItem(VOERTUIG, JSON.stringify({id:g.id || null, naam: huur ? huur[0] : naam(c), hoogte:c.hoogte, mtm:c.mtm, lengte:c.lengte, bron:'laadvermogen', t:Date.now()}));
+      localStorage.setItem('pz_h', dec(c.hoogte));
+    } catch(e){}
+  }
 
   // --- stap 2 ---
   function tekenReis(){
@@ -436,6 +449,8 @@
     LIJST = data.campers || [];
     var ids = LIJST.map(function(c){ return c.id; });
     S.gekozen = S.gekozen.filter(function(g){ return !g.id || ids.indexOf(g.id) >= 0; });
+    var v = leesVoertuig();                      // eerste bezoek na de parkingzoeker: begin met die camper
+    if (!EERDER && v && v.id && ids.indexOf(v.id) >= 0) S.gekozen = [{id:v.id}];
     if (!S.gekozen.length) S.gekozen = LIJST.filter(function(c){ return c.huur; }).map(function(c){ return {id:c.id}; });
     alles();
   }).catch(function(){
