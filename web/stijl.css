@@ -19,7 +19,7 @@ html,body{font-size:var(--tekst)}
 h1{font-size:var(--titel)}
 h2,h2.sub{font-size:var(--tussentitel)}
 .card h3{font-size:var(--kaarttitel)}
-input,select,textarea{font-size:16px}          /* 16 px: geen inzoomen op iPhone */
+input,select,textarea{font-size:var(--knop)}   /* even groot als de hoofdknoppen; altijd >= 16 px, dus geen inzoomen op iPhone */
 .btn{font-size:var(--knop)}
 .repf .btn{font-size:var(--tekst)}
 
@@ -35,3 +35,6 @@ input,select,textarea{font-size:16px}          /* 16 px: geen inzoomen op iPhone
 .note,.pill,.fico .tip,.figs span,.tick span,.legend,.bron,.bronkort{font-size:var(--mini)}
 .figs b{font-size:var(--cijfer)}
 sup{font-size:var(--voet)}
+
+/* gsm: 5 px ruimte links en rechts (in Wix zet element.js de Wix-marge op gsm op 0) */
+@media (max-width:480px){ .wrap{padding-left:5px;padding-right:5px} }
