@@ -30,13 +30,15 @@
         this.style.width = '100%';
         this.style.flex = '0 0 auto';
         this.appendChild(f);
-        // Wix geeft het element 'width:auto' (krimpt tot 300 px) en centreert het met
-        // margin-left = (rasterbreedte - ontwerpbreedte) / 2. Daaruit volgt de breedte.
+        // Wix geeft het element 'width:auto' (krimpt tot 300 px) en centreert het in het raster.
+        // De breedte volgt uit de afstand tot de linkerrand.
         this._breedte = function () {
           var vak = self.parentElement, raster = vak && vak.parentElement;
           if (!raster) return;
-          var ml = parseFloat(getComputedStyle(vak).marginLeft) || 0;
-          var w = Math.round(raster.clientWidth - 2 * ml);
+          // Echte afstand tot de linkerrand van het raster (marge + Wix 'left'-verschuiving,
+          // die op gsm 20 px is); rechts evenveel ruimte laten.
+          var links = vak.getBoundingClientRect().left - raster.getBoundingClientRect().left - raster.clientLeft;
+          var w = Math.round(raster.clientWidth - 2 * Math.max(0, links));
           self.style.width = w > 200 ? w + 'px' : '100%';
         };
         this._breedte();
