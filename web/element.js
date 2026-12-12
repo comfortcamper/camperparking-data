@@ -38,6 +38,13 @@
           // Echte afstand tot de linkerrand van het raster (marge + Wix 'left'-verschuiving,
           // die op gsm 20 px is); rechts evenveel ruimte laten.
           var links = vak.getBoundingClientRect().left - raster.getBoundingClientRect().left - raster.clientLeft;
+          if (raster.clientWidth < 768) {
+            // gsm: volle breedte, de tool houdt zelf 5 px ruimte (stijl.css)
+            self.style.marginLeft = (-Math.round(Math.max(0, links))) + 'px';
+            self.style.width = raster.clientWidth + 'px';
+            return;
+          }
+          self.style.marginLeft = '';
           var w = Math.round(raster.clientWidth - 2 * Math.max(0, links));
           self.style.width = w > 200 ? w + 'px' : '100%';
         };
