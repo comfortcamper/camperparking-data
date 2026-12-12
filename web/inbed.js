@@ -13,10 +13,19 @@
   function meld(data) { try { window.parent.postMessage(data, '*'); } catch (e) {} }
 
   var laatste = 0;
+  // Uitklappers (bv. de filterlijst) zweven over de pagina en tellen niet mee in de hoogte
+  // van body; die nemen we er apart bij, anders snijdt het kader ze af.
+  var ZWEVEND = '.fmenu, [role=menu], [role=listbox], .zwevend';
   function hoogte() {
     var b = document.body; if (!b) return 0;
-    var cs = getComputedStyle(b);
-    return Math.ceil(b.getBoundingClientRect().height + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom));
+    var cs = getComputedStyle(b), y = window.scrollY || 0;
+    var h = b.getBoundingClientRect().height + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom);
+    var z = document.querySelectorAll(ZWEVEND);
+    for (var i = 0; i < z.length; i++) {
+      if (z[i].hidden || !z[i].offsetHeight) continue;
+      h = Math.max(h, z[i].getBoundingClientRect().bottom + y + 12);
+    }
+    return Math.ceil(h);
   }
   function stuur(forceer) {
     var h = hoogte();
@@ -26,6 +35,12 @@
   function start() {
     if ('ResizeObserver' in window) new ResizeObserver(function () { stuur(); }).observe(document.body);
     else setInterval(stuur, 500);
+    // een uitklapper die open- of dichtgaat verandert body niet: daarom ook hierop letten
+    var wacht = false;
+    new MutationObserver(function () {
+      if (wacht) return; wacht = true;
+      requestAnimationFrame(function () { wacht = false; stuur(); });
+    }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden', 'open', 'aria-expanded', 'class'] });
     stuur(true);
   }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);

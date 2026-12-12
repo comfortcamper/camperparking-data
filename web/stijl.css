@@ -19,7 +19,7 @@ html,body{font-size:var(--tekst)}
 h1{font-size:var(--titel)}
 h2,h2.sub{font-size:var(--tussentitel)}
 .card h3{font-size:var(--kaarttitel)}
-input,select,textarea{font-size:var(--knop)}   /* even groot als de hoofdknoppen; altijd >= 16 px, dus geen inzoomen op iPhone */
+input,select,textarea{font-size:16px}          /* 16 px: kleiner kan niet, anders zoomt een iPhone in */
 .btn{font-size:var(--knop)}
 .repf .btn{font-size:var(--tekst)}
 
