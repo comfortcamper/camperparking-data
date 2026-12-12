@@ -92,7 +92,9 @@
   .fmenu li label{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--r);cursor:pointer;font-weight:500;font-size:.92rem;margin:0}
   .fmenu li label:hover{background:var(--soft)}
   .fmenu input{width:18px;height:18px;margin:0;accent-color:var(--accent);flex:none}
-  .fmenu .ico{width:24px;height:24px}
+  .fmenu .ico{width:32px;height:32px;border-radius:var(--r);border:1px solid var(--line);background:#fff;color:var(--muted)}
+  .fmenu .ico svg{width:16px;height:16px}
+  .fmenu input:checked + .ico{background:var(--accent);border-color:var(--accent);color:#000}   /* zelfde als de iconen op de pagina */
   .ico{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;
     background:var(--accent);color:#fff;flex:none}
   .ico svg{width:14px;height:14px}
@@ -136,6 +138,7 @@
     .btn{height:44px;padding:0 6px;font-size:1rem;white-space:nowrap}
     .fbar{gap:5px;margin-top:10px}
     .fico{width:30px;height:30px} .fico svg{width:14px;height:14px}
+    .fmenu .ico{width:30px;height:30px} .fmenu .ico svg{width:14px;height:14px}
     .fbtn{height:30px;font-size:.8rem}
     .fmenu li label{font-size:.88rem;padding:7px 8px}
     .ico{width:20px;height:20px} .ico svg{width:12px;height:12px}
