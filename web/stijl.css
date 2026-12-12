@@ -1,0 +1,37 @@
+/* stijl.css – gedeelde tekstgroottes voor de parkingzoeker en de laadvermogen-check.
+   Wordt na de eigen <style> van elke tool geladen en heeft dus het laatste woord.
+   Huisstijl: titels Comfortaa, tekst Arial; nergens kleiner dan 12 px; grote hoofdknoppen. */
+:root{
+  --tekst:16px;        /* gewone tekst */
+  --klein:14px;        /* labels, keuzeknoppen, uitleg bij resultaten */
+  --mini:13px;         /* notities, bronnen, legende */
+  --voet:12px;         /* voetnoottekens */
+  --kaarttitel:17px;   /* naam op een resultaatkaart */
+  --tussentitel:19px;  /* h2 */
+  --titel:26px;        /* h1 */
+  --cijfer:19px;       /* grote cijfers op de kaart */
+  --knop:20px;         /* hoofdknoppen */
+}
+@media (max-width:480px){
+  :root{--tekst:15px;--klein:14px;--mini:13px;--kaarttitel:16px;--tussentitel:18px;--titel:21px;--cijfer:17px;--knop:18px}
+}
+html,body{font-size:var(--tekst)}
+h1{font-size:var(--titel)}
+h2,h2.sub{font-size:var(--tussentitel)}
+.card h3{font-size:var(--kaarttitel)}
+input,select,textarea{font-size:16px}          /* 16 px: geen inzoomen op iPhone */
+.btn{font-size:var(--knop)}
+.repf .btn{font-size:var(--tekst)}
+
+/* gewone tekst */
+.intro,.line>.grow,.hit b,.oordeel,.rk b,.regels h3{font-size:var(--tekst)}
+
+/* klein */
+.mijn,label,legend,.lbl,.stap,.chip,.unit,.small,.hint,.hit small,.gekozen div,
+.meta,.why,.meta,.why,dl,.notes,.nav a,.nav button,.nav .rep,.rep,.fbtn,
+.fmenu li label,.fiche label,.rk small{font-size:var(--klein)}
+
+/* mini */
+.note,.pill,.fico .tip,.figs span,.tick span,.legend,.bron,.bronkort{font-size:var(--mini)}
+.figs b{font-size:var(--cijfer)}
+sup{font-size:var(--voet)}
