@@ -74,6 +74,8 @@
   .nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .nav a{display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:var(--r);
     text-decoration:none;font-weight:600;font-size:.9rem;border:1px solid var(--grey);color:var(--ink)}
+  .nav a.primary svg{margin-right:8px;flex:none}
+  .why .rep{height:auto;padding:0 2px;margin-left:4px;font-weight:400;vertical-align:baseline}
   .nav a.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
   .nav button{height:40px;padding:0 12px;border-radius:var(--r);border:1px solid var(--line);background:#fff;
     font:inherit;font-size:.9rem;cursor:pointer;color:var(--ink)}
@@ -211,7 +213,7 @@
   <p class="note">
     We rekenen met 10 cm veiligheidsmarge bovenop je camperhoogte. De gegevens komen uit OpenStreetMap en zijn niet altijd volledig of actueel:
     controleer ter plaatse altijd de borden en hoogtebalken. Je navigatie-app houdt geen rekening met lage bruggen of tunnels onderweg.
-    Klopt een hoogte niet? Tik bij de plek op <em>meld foute hoogte</em>, dan passen wij ze aan.
+    Klopt een hoogte niet? Tik bij de plek op <em>meld</em>, dan passen wij ze aan.
     Kaartgegevens © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-bijdragers</a>.
   </p>
 </div>
@@ -697,18 +699,27 @@
     next(); next(); next();                        // drie tegelijk, de rest volgt
   }
 
+  // Eén navigatieknop: de gsm kiest de app. Android: geo-link (Android vraagt welke app, of opent je vaste app),
+  // iPhone/iPad: Apple Kaarten, computer: Google Maps.
+  function navLink(lat, lon, cls, tekst){
+    var ll = lat.toFixed(6)+','+lon.toFixed(6), ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var href, doel;
+    if (/Android/.test(ua)){ href = 'geo:'+ll+'?q='+ll; doel = ' target="_top"'; }
+    else if (ios){ href = 'https://maps.apple.com/?daddr='+ll+'&dirflg=d'; doel = ' target="_blank" rel="noopener"'; }
+    else { href = 'https://www.google.com/maps/dir/?api=1&destination='+ll+'&travelmode=driving'; doel = ' target="_blank" rel="noopener"'; }
+    return '<a'+(cls ? ' class="'+cls+'"' : '')+doel+' href="'+href+'">'+tekst+'</a>';
+  }
+  var NAVICO = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.7 2.3a1 1 0 0 0-1.06-.23l-18 7a1 1 0 0 0 .08 1.9l7.4 2.1 2.1 7.4a1 1 0 0 0 1.9.08l7-18a1 1 0 0 0-.42-1.25z"/></svg>';
+
   function card(p){
-    var ll = p.lat.toFixed(6)+','+p.lon.toFixed(6);
-    var repBtn = p.s === 'poi' ? '' : '<button type="button" class="rep" data-rep="'+esc(p.id)+'" aria-expanded="false">meld foute hoogte</button>';
-    var nav = p.s === 'no' ? (repBtn ? '<div class="nav">'+repBtn+'</div>' : '') :
-      '<div class="nav">'+
-      '<a class="primary" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+ll+'&travelmode=driving">navigeer met Google Maps</a>'+
-      '<a target="_blank" rel="noopener" href="https://waze.com/ul?ll='+ll+'&navigate=yes">Waze</a>'+
-      '<a target="_blank" rel="noopener" href="https://maps.apple.com/?daddr='+ll+'&dirflg=d">Apple Kaarten</a>'+
-      '<button type="button" data-show="'+esc(p.id)+'">toon op kaart</button>'+repBtn+'</div>';
+    var repBtn = p.s === 'poi' ? '' : ' <button type="button" class="rep" data-rep="'+esc(p.id)+'" aria-expanded="false" aria-label="meld foute hoogte">meld</button>';
+    var nav = p.s === 'no' ? '' :
+      '<div class="nav">'+navLink(p.lat, p.lon, 'primary', NAVICO+'navigeer')+
+      '<button type="button" data-show="'+esc(p.id)+'">toon op kaart</button></div>';
     var meta = p.s === 'poi' ? p.desc.split(' · ').slice(1).concat([fmtDist(p.d)]).join(' · ') : p.desc+' · '+fmtDist(p.d);
     return '<li class="card '+p.s+'" id="c-'+esc(p.id)+'"><h3><span class="ico">'+ICON[p.type]+'</span><span class="nm">'+esc(p.name)+'</span></h3>'+
-      '<p class="meta">'+esc(meta)+'</p><p class="why">'+esc(p.why)+'</p>'+nav+'</li>';
+      '<p class="meta">'+esc(meta)+'</p><p class="why">'+esc(p.why)+repBtn+'</p>'+nav+'</li>';
   }
 
   function pin(type, s){
@@ -741,7 +752,7 @@
     L.circleMarker([lat,lon], {radius:5, color:'#1a1a1a', fillColor:'#1a1a1a', fillOpacity:1}).addTo(layer).bindPopup('Je zoeklocatie');
     list.slice().reverse().forEach(function(p){          // beste plekken bovenaan tekenen
       var m = L.marker([p.lat,p.lon], {icon:pin(p.type, p.s), title:p.name, keyboard:false}).addTo(layer);
-      var link = p.s==='no' ? '' : '<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+p.lat.toFixed(6)+','+p.lon.toFixed(6)+'&travelmode=driving">Navigeer</a>';
+      var link = p.s==='no' ? '' : '<br>'+navLink(p.lat, p.lon, '', 'navigeer');
       m.bindPopup('<strong>'+esc(p.name)+'</strong><br>'+esc(p.why)+link);
       markers[p.id] = m;
     });
