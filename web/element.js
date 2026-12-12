@@ -28,7 +28,18 @@
         f.style.cssText = 'display:block;width:100%;border:0;overflow:hidden;height:' + cfg.start + 'px';
         this.style.display = 'block';
         this.style.width = '100%';
+        this.style.flex = '0 0 auto';
         this.appendChild(f);
+        // Wix geeft het element 'width:auto' (krimpt tot 300 px) en centreert het met
+        // margin-left = (rasterbreedte - ontwerpbreedte) / 2. Daaruit volgt de breedte.
+        this._breedte = function () {
+          var vak = self.parentElement, raster = vak && vak.parentElement;
+          if (!raster) return;
+          var ml = parseFloat(getComputedStyle(vak).marginLeft) || 0;
+          var w = Math.round(raster.clientWidth - 2 * ml);
+          self.style.width = w > 200 ? w + 'px' : '100%';
+        };
+        this._breedte();
         this._kader = f;
         this._bericht = function (e) {
           if (e.origin !== HERKOMST || e.source !== f.contentWindow || !e.data) return;
@@ -45,7 +56,7 @@
         };
         window.addEventListener('message', this._bericht);
         // breedte gewijzigd (gsm draaien): hoogte opnieuw vragen
-        this._rs = function () { try { f.contentWindow.postMessage({ cc: 'vraag' }, HERKOMST); } catch (e) {} };
+        this._rs = function () { self._breedte(); try { f.contentWindow.postMessage({ cc: 'vraag' }, HERKOMST); } catch (e) {} };
         window.addEventListener('resize', this._rs);
       }
       disconnectedCallback() {
