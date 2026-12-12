@@ -55,3 +55,11 @@ https://comfortcamper.github.io/camperparking-data/laadvermogen/
   onderaan een regel om in `laadvermogen/modellen.txt` te plakken.
 - Tests: `node --test tests/test_laadvermogen.js` en `python tests/test_campers_zoek.py`; ze lopen
   ook automatisch bij elke wijziging (workflow *Tests*).
+
+## Wix-element (geen tweede schuifbalk)
+
+`web/element.js` is een custom element voor de Wix-site. In de Wix-editor: Inbedden → Aangepast element → Server-URL
+`https://comfortcamper.github.io/camperparking-data/element.js`, tagnaam `cc-laadvermogen` of `cc-parkingzoeker`.
+Het element zet de tool in een kader dat zo hoog wordt als de tool zelf; `web/inbed.js` in de tool meldt die hoogte.
+Parameters van de Wix-pagina (bv. `?h=3,1`) gaan door naar de tool. In de editor en Voorbeeld toont Wix het element
+in een vast kader: controleer altijd op de gepubliceerde site.
