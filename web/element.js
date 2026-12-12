@@ -11,7 +11,7 @@
   var HERKOMST = 'https://comfortcamper.github.io';
   var TOOLS = {
     'cc-laadvermogen': { pad: 'laadvermogen/', titel: 'Laadvermogen-check voor campers', start: 1700 },
-    'cc-parkingzoeker': { pad: '', titel: 'Parkingzoeker voor campers, zoeken op hoogte', start: 900 }
+    'cc-parkingzoeker': { pad: '', titel: 'Parkingzoeker voor campers, zoeken op hoogte', start: 560 }
   };
   var KOP = 90; // ruimte boven een doel bij scrollen (Wix-kop)
 
