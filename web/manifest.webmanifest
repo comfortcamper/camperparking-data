@@ -1,0 +1,23 @@
+{
+  "id": "./?app",
+  "name": "comfortcamper",
+  "short_name": "comfortcamper",
+  "description": "Parkingzoeker en laadvermogen-check voor campers, van comfortcamper.be (Tim & Cindy).",
+  "lang": "nl-BE",
+  "start_url": "./?bron=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "categories": ["travel", "navigation"],
+  "icons": [
+    { "src": "app/icoon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "app/icoon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "app/icoon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "parkingzoeker", "url": "./?bron=app", "icons": [{ "src": "app/icoon-192.png", "sizes": "192x192" }] },
+    { "name": "laadvermogen-check", "url": "./laadvermogen/?bron=app", "icons": [{ "src": "app/icoon-192.png", "sizes": "192x192" }] }
+  ]
+}

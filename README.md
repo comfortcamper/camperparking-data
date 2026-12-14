@@ -63,3 +63,14 @@ https://comfortcamper.github.io/camperparking-data/laadvermogen/
 Het element zet de tool in een kader dat zo hoog wordt als de tool zelf; `web/inbed.js` in de tool meldt die hoogte.
 Parameters van de Wix-pagina (bv. `?h=3,1`) gaan door naar de tool. In de editor en Voorbeeld toont Wix het element
 in een vast kader: controleer altijd op de gepubliceerde site.
+
+## comfortcamper-app (installeerbare web-app)
+
+De parkingzoeker en de laadvermogen-check zijn samen ook een app die je op je gsm zet, zonder app store.
+
+- Installatiepagina: https://comfortcamper.github.io/camperparking-data/app/ (met installatieknop op Android,
+  uitleg voor iPhone en een QR-code op de computer). Daar kan je vanaf de Wix-site naar linken.
+- `web/manifest.webmanifest` (naam, icoon, kleuren), `web/sw.js` (service worker: altijd eerst het netwerk,
+  zonder verbinding de laatst bewaarde versie) en `web/app.js` (tabbalk onderaan als geïnstalleerde app).
+- In het Wix-kader doet `app.js` niets: de tools op comfortcamper.be blijven zoals ze zijn.
+- Icoon aanpassen: vervang de png's in `web/app/` (192, 512, maskable 512 met extra witrand, apple-touch-icon 180).
