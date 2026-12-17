@@ -15,7 +15,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://overpass-api.de" crossorigin>
-<link rel="preconnect" href="https://comfortcamper.github.io" crossorigin>
 <link rel="preconnect" href="https://overpass.private.coffee" crossorigin>
 <link rel="preconnect" href="https://nominatim.openstreetmap.org" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -252,7 +251,7 @@
   var OVERPASS = ['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
   var last = null;             // laatste zoekresultaat, om bij een andere hoogte meteen te herrekenen
   // Vooraf opgebouwde parkingdata (GitHub Pages). Leeg = enkel live opzoeking.
-  var DATA_BASE = 'https://comfortcamper.github.io/camperparking-data/';
+  var DATA_BASE = new URL('./', location.href).href;   // zelfde plaats als deze pagina (github.io of app.comfortcamper.be)
   var $ = function(id){ return document.getElementById(id); };
   var map = null, layer = null, markers = {};
   var gebied = null, stil = false;       // laatst gezochte gebied; stil = kaart wordt door de tool zelf verplaatst
