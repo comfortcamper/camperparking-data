@@ -1,7 +1,9 @@
 /* sw.js – service worker van de comfortcamper-app (geïnstalleerde web-app).
    Altijd eerst het netwerk, zodat een wijziging aan de tools meteen ook in de app staat.
    Zonder verbinding valt hij terug op de laatst bewaarde versie: zo werken de
-   laadvermogen-check en eerder bekeken parkingtegels ook offline. */
+   laadvermogen-check en eerder bekeken parkingtegels ook offline.
+   De campergidsen (/lmc/, …) bewaren zichzelf in de cache "cc-gids" (zie gids/gids.js);
+   die cache blijft staan bij een nieuwe versie. */
 var VERSIE = 'cc-app-1';
 var KERN = ['./', './laadvermogen/', './stijl.css', './inbed.js', './app.js',
   './laadvermogen/reken.js', './laadvermogen/campers.json', './correcties.json',
@@ -13,7 +15,7 @@ self.addEventListener('install', function (e) {
 });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (k) {
-    return Promise.all(k.filter(function (n) { return n.indexOf('cc-') === 0 && n !== VERSIE && n !== 'cc-tegels'; })
+    return Promise.all(k.filter(function (n) { return n.indexOf('cc-') === 0 && n !== VERSIE && n !== 'cc-tegels' && n !== 'cc-gids'; })
       .map(function (n) { return caches.delete(n); }));
   }).then(function () { return self.clients.claim(); }));
 });
