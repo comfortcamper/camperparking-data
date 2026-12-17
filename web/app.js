@@ -3,7 +3,8 @@
    - In het Wix-kader op comfortcamper.be doet dit script niets.
    - Los geopend registreert het de service worker (sneller laden, offline terugvallen).
    - Als geïnstalleerde app toont het onderaan een tabbalk en blijven de links tussen
-     de twee tools in de app in plaats van naar de website te springen. */
+     de twee tools in de app in plaats van naar de website te springen.
+   - Wie een campergids (/lmc/, /adria/, /antilope/) opende, krijgt de tab "mijn camper". */
 (function () {
   var ingebed; try { ingebed = window.top !== window.self; } catch (e) { ingebed = true; }
   if (ingebed) return;
@@ -27,12 +28,16 @@
   // De installatiepagina zelf is geen app-scherm: meteen door naar de parkingzoeker.
   if (document.documentElement.hasAttribute('data-installeer')) { location.replace(BASIS + '?bron=app'); return; }
 
-  var hier = location.pathname.indexOf('/laadvermogen') >= 0 ? 'laadvermogen' : 'parkings';
+  var gids = /\/(lmc|adria|antilope)\/?$/.test(location.pathname);
+  var hier = gids ? 'camper' : location.pathname.indexOf('/laadvermogen') >= 0 ? 'laadvermogen' : 'parkings';
+  var mijnCamper = null; try { mijnCamper = localStorage.getItem('cc-camper'); } catch (e) {}
   var TABS = [
     { id: 'parkings', tekst: 'parkings', href: BASIS,
       ico: '<path d="M6 3h7a5 5 0 0 1 0 10H9v8H6zM9 6v4h4a2 2 0 0 0 0-4z"/>' },
     { id: 'laadvermogen', tekst: 'laadvermogen', href: BASIS + 'laadvermogen/',
       ico: '<path d="M12 3a3 3 0 0 1 2.8 4H19l2 14H3L5 7h4.2A3 3 0 0 1 12 3zm0 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/>' },
+    { id: 'camper', tekst: 'mijn camper', href: mijnCamper, alleenMet: mijnCamper,
+      ico: '<path d="M4 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4zm3 4v2h8V7zm0 4v2h8v-2zm0 4v2h5v-2zM19 6h1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-1z"/>' },
     { id: 'huren', tekst: 'camper huren', href: SITE + '?utm_source=app', extern: true,
       ico: '<path d="M2 16V7a2 2 0 0 1 2-2h11l4 4h1a2 2 0 0 1 2 2v5h-2a3 3 0 0 1-6 0H9a3 3 0 0 1-6 0zm3 0a1 1 0 1 0 2 0 1 1 0 0 0-2 0zm10 0a1 1 0 1 0 2 0 1 1 0 0 0-2 0zM5 8v3h5V8z"/>' }
   ];
@@ -54,7 +59,7 @@
     document.documentElement.classList.add('app');
     var nav = document.createElement('nav');
     nav.className = 'cc-tabs'; nav.setAttribute('aria-label', 'comfortcamper-app');
-    nav.innerHTML = TABS.map(function (t) {
+    nav.innerHTML = TABS.filter(function (t) { return !('alleenMet' in t) || t.alleenMet; }).map(function (t) {
       return '<a href="' + t.href + '"' + (t.extern ? ' target="_blank" rel="noopener"' : '') +
         (t.id === hier ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true">' + t.ico + '</svg>' + t.tekst + '</a>';
     }).join('');
