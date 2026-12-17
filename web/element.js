@@ -8,7 +8,9 @@
    gaan door naar de tool. */
 (function () {
   var BASIS = 'https://comfortcamper.github.io/camperparking-data/';
-  var HERKOMST = 'https://comfortcamper.github.io';
+  // De tools draaien op GitHub Pages; met het eigen adres app.comfortcamper.be stuurt
+  // comfortcamper.github.io/camperparking-data/ door naar daar. Beide herkomsten zijn goed.
+  var HERKOMST = ['https://comfortcamper.github.io', 'https://app.comfortcamper.be'];
   var TOOLS = {
     'cc-laadvermogen': { pad: 'laadvermogen/', titel: 'Laadvermogen-check voor campers', start: 1700 },
     'cc-parkingzoeker': { pad: '', titel: 'Parkingzoeker voor campers, zoeken op hoogte', start: 560 }
@@ -51,7 +53,7 @@
         this._breedte();
         this._kader = f;
         this._bericht = function (e) {
-          if (e.origin !== HERKOMST || e.source !== f.contentWindow || !e.data) return;
+          if (HERKOMST.indexOf(e.origin) < 0 || e.source !== f.contentWindow || !e.data) return;
           var d = e.data;
           if (d.cc === 'hoogte' && d.h > 0) {
             f.style.height = Math.min(d.h, 60000) + 'px';
@@ -65,7 +67,7 @@
         };
         window.addEventListener('message', this._bericht);
         // breedte gewijzigd (gsm draaien): hoogte opnieuw vragen
-        this._rs = function () { self._breedte(); try { f.contentWindow.postMessage({ cc: 'vraag' }, HERKOMST); } catch (e) {} };
+        this._rs = function () { self._breedte(); try { f.contentWindow.postMessage({ cc: 'vraag' }, '*'); } catch (e) {} };
         window.addEventListener('resize', this._rs);
       }
       disconnectedCallback() {
