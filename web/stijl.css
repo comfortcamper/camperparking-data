@@ -7,13 +7,14 @@
   --mini:13px;         /* notities, bronnen, legende */
   --voet:12px;         /* voetnoottekens */
   --kaarttitel:17px;   /* naam op een resultaatkaart */
-  --tussentitel:19px;  /* h2 */
-  --titel:26px;        /* h1 */
+  --tussentitel:21px;  /* h2 */
+  --titel:30px;        /* h1 */
   --cijfer:19px;       /* grote cijfers op de kaart */
   --knop:20px;         /* hoofdknoppen */
+  --r:12px;            /* één afronding voor alle knoppen, velden en vakken (nieuw ontwerp dec 2026) */
 }
 @media (max-width:480px){
-  :root{--tekst:15px;--klein:14px;--mini:13px;--kaarttitel:16px;--tussentitel:18px;--titel:21px;--cijfer:17px;--knop:18px}
+  :root{--tekst:15px;--klein:14px;--mini:13px;--kaarttitel:16px;--tussentitel:19px;--titel:26px;--cijfer:17px;--knop:18px}
 }
 html,body{font-size:var(--tekst)}
 h1{font-size:var(--titel)}

@@ -15,70 +15,90 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root{--accent:#DAA520;--ink:#1a1a1a;--muted:#595959;--line:#d9d9d9;--soft:#f4f4f4;--r:8px}
+  :root{--accent:#DAA520;--ink:#1a1a1a;--muted:#595959;--line:#d9d9d9;--soft:#f4f4f4;--zacht:#fbf3dc;--r:12px}
   *{box-sizing:border-box}
   html,body{margin:0;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.45}
-  .wrap{max-width:560px;margin:0 auto;padding:20px 16px 32px;display:flex;flex-direction:column;gap:18px}
-  .logo{width:260px;max-width:80%;height:auto}
+  .wrap{max-width:520px;margin:0 auto;padding:36px 20px 32px;display:flex;flex-direction:column;gap:36px}
   h1,h2{font-family:Comfortaa,Arial,sans-serif;font-weight:400;margin:0}
-  h1{font-size:26px} h2{font-size:19px}
+  h1{font-size:28px;line-height:1.2} h2{font-size:19px}
   p{margin:0}
-  .tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .tool{border:1px solid var(--line);border-radius:var(--r);padding:12px;background:var(--soft)}
-  .tool b{display:block;font-family:Comfortaa,Arial,sans-serif;font-weight:600;margin-bottom:4px}
+  .kop{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+  .icoon{width:104px;height:104px;border-radius:24px;box-shadow:0 6px 24px rgba(0,0,0,.12);background:#fff;display:flex;align-items:center;justify-content:center}
+  .icoon img{width:76px;height:76px}
+  .vinken{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:0;list-style:none}
+  .vinken li{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:var(--r);background:var(--soft);font-size:14px}
+  .vinken svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .tools{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .tool{border-radius:var(--r);background:var(--zacht);padding:20px 12px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;text-decoration:none;color:var(--ink)}
+  .tool svg{width:72px;height:60px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .tool .geel{stroke:var(--accent)}
+  .tool b{font-family:Comfortaa,Arial,sans-serif;font-weight:400;font-size:17px}
   .tool span{font-size:14px;color:var(--muted)}
-  .btn{display:flex;align-items:center;justify-content:center;height:52px;border-radius:var(--r);border:1px solid var(--accent);
-    background:var(--accent);color:#000;font:inherit;font-size:20px;font-weight:700;padding:0 20px;cursor:pointer;text-decoration:none;width:100%}
-  .uitleg{border:1px solid var(--accent);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:8px}
-  .uitleg ol{margin:0;padding-left:22px}
-  .uitleg li{margin:4px 0}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;height:62px;border-radius:var(--r);border:0;
+    background:var(--accent);color:#000;font:inherit;font-size:21px;font-weight:700;padding:0 20px;cursor:pointer;text-decoration:none;width:100%}
+  .btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .uitleg{display:flex;flex-direction:column;gap:16px}
+  .uitleg h2{text-align:center}
+  .uitleg ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;counter-reset:s}
+  .uitleg li{display:flex;align-items:center;gap:14px;counter-increment:s}
+  .uitleg li::before{content:counter(s);flex:none;width:36px;height:36px;border-radius:var(--r);background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700}
   .ico{display:inline-block;width:20px;height:20px;vertical-align:-4px}
-  .qr{display:flex;gap:14px;align-items:center}
-  .qr img{width:132px;height:132px;border:1px solid var(--line);border-radius:var(--r)}
-  .klein{font-size:14px;color:var(--muted)}
+  .qr{display:flex;gap:16px;align-items:center}
+  .qr img{width:120px;height:120px;border:1px solid var(--line);border-radius:var(--r);flex:none}
+  .klein{font-size:14px;color:var(--muted);text-align:center}
+  .huur{text-align:center}
   a{color:var(--ink)}
   [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main class="wrap">
-  <img class="logo" src="logo.png" alt="comfortcamper.be" width="520" height="63">
-  <h1>de comfortcamper-app</h1>
-  <p>Onze parkingzoeker en laadvermogen-check altijd bij de hand, ook onderweg. Gratis, zonder app store en zonder account. Eén tik op het icoon en je zit erin.</p>
-
-  <div class="tools">
-    <div class="tool"><b>parkingzoeker</b><span>2,5 miljoen parkings en camperplaatsen in 14 landen, gecheckt op de hoogte van jouw camper.</span></div>
-    <div class="tool"><b>laadvermogen-check</b><span>Hoeveel mag er nog mee, en welk rijbewijs heb je nodig?</span></div>
+  <div class="kop">
+    <div class="icoon"><img src="icoon-192.png" alt="" width="76" height="76"></div>
+    <h1>de comfortcamper-app</h1>
+    <ul class="vinken">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>gratis</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>geen app store</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>geen account</li>
+    </ul>
   </div>
 
-  <button class="btn" id="installeer" type="button" hidden>installeer de app</button>
+  <div class="tools">
+    <a class="tool" href="../?bron=web">
+      <svg viewBox="0 0 72 60" aria-hidden="true"><path d="M6 20h60M6 20v36M66 20v36"/><path class="geel" d="M14 20l8-8M30 20l8-8M46 20l8-8"/><path d="M20 56V36q0-2 2-2h22q4 0 6 4l4 8q2 1 2 4v6z" fill="#fff"/></svg>
+      <b>parkingzoeker</b><span>past je camper eronder?</span></a>
+    <a class="tool" href="../laadvermogen/?bron=web">
+      <svg viewBox="0 0 72 60" aria-hidden="true"><path d="M10 54h52"/><path d="M14 54l6-30h32l6 30z" fill="#fff"/><path d="M28 40a8 8 0 0 1 16 0"/><path class="geel" d="M36 40l4-5"/><circle cx="36" cy="14" r="5"/><path d="M36 19v5"/></svg>
+      <b>laadvermogen</b><span>hoeveel mag er mee?</span></a>
+  </div>
+
+  <button class="btn" id="installeer" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>installeer de app</button>
 
   <section class="uitleg" id="ios" hidden>
-    <h2>zo zet je de app op je iPhone</h2>
+    <h2>klaar in 3 tikken</h2>
     <ol>
-      <li>Open deze pagina in <b>Safari</b>.</li>
-      <li>Tik onderaan op <svg class="ico" viewBox="0 0 24 24" aria-label="het deel-icoon"><path d="M12 2l4 4-1.4 1.4L13 5.8V15h-2V5.8L9.4 7.4 8 6zM5 10h3v2H6v8h12v-8h-2v-2h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1z"/></svg> (delen).</li>
-      <li>Kies <b>Zet op beginscherm</b> en tik op <b>Voeg toe</b>.</li>
+      <li><span>Open deze pagina in <b>Safari</b>.</span></li>
+      <li><span>Tik onderaan op <svg class="ico" viewBox="0 0 24 24" aria-label="het deel-icoon"><path d="M12 2l4 4-1.4 1.4L13 5.8V15h-2V5.8L9.4 7.4 8 6zM5 10h3v2H6v8h12v-8h-2v-2h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1z"/></svg> (delen).</span></li>
+      <li><span>Kies <b>Zet op beginscherm</b> en tik op <b>Voeg toe</b>.</span></li>
     </ol>
   </section>
 
   <section class="uitleg" id="android" hidden>
-    <h2>zo zet je de app op je gsm</h2>
+    <h2>klaar in 2 tikken</h2>
     <ol>
-      <li>Tik in Chrome rechtsboven op <b>⋮</b>.</li>
-      <li>Kies <b>App installeren</b> of <b>Toevoegen aan startscherm</b>.</li>
+      <li><span>Tik in Chrome rechtsboven op <b>⋮</b>.</span></li>
+      <li><span>Kies <b>App installeren</b> of <b>Toevoegen aan startscherm</b>.</span></li>
     </ol>
   </section>
 
   <section class="qr" id="pc" hidden>
     <img src="qr.png" alt="QR-code naar deze pagina" width="132" height="132">
-    <p>Scan deze code met je gsm en installeer de app daar. Op je computer kan je de tools ook gewoon in de browser gebruiken.</p>
+    <p>Scan met je gsm en installeer de app daar.</p>
   </section>
 
   <p id="klaar" hidden><b>De app staat op je toestel.</b> Je vindt hem bij je andere apps als "comfortcamper".</p>
 
-  <p class="klein">Liever eerst proberen? Open de <a href="../?bron=web">parkingzoeker</a> of de <a href="../laadvermogen/?bron=web">laadvermogen-check</a> in je browser.</p>
-  <p>Op zoek naar een camper om mee op pad te gaan? Tim &amp; Cindy verhuren drie campers vanuit Hasselt. <a href="https://www.comfortcamper.be/?utm_source=app-installatie" target="_blank" rel="noopener"><b>Bekijk ze op comfortcamper.be</b></a>.</p>
+  <p class="huur">Op zoek naar een camper? <a href="https://www.comfortcamper.be/?utm_source=app-installatie" target="_blank" rel="noopener"><b>Bekijk onze drie campers</b></a></p>
 </main>
 <script>
 (function () {

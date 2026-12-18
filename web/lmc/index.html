@@ -30,11 +30,12 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.2-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 4zm-3.2 4c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.3 2.4.9 2.9.7 3.4.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4l-.5-.3-1.9-.9c-.3-.1-.5-.1-.7.1l-.8 1c-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4a8.7 8.7 0 0 1-1.6-2c-.2-.3 0-.4.1-.6l.5-.5.3-.5v-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5z"/></svg>
     vraag het aan Tim &amp; Cindy
   </a>
-  <small>WhatsApp of bel +32 469 76 96 44. Twijfel je? Stuur ons een foto.</small>
+  <small>WhatsApp of bel +32 469 76 96 44</small>
 
   <input id="zoek" class="zoek" type="search" placeholder="zoek in de gids, bv. pomp, toilet, zekering" aria-label="zoek in de gids">
   <p id="leeg" class="leeg" hidden>Niets gevonden. Stuur ons gerust een WhatsApp.</p>
 
+  <div class="tegels">
   <details id="welkom">
     <summary><span class="nr">1</span>welkom</summary>
     <div class="inh">
@@ -135,8 +136,13 @@
     <summary><span class="nr">6</span>verwarming en warm water</summary>
     <div class="inh">
       <p>Verwarming en warm water werken op <b>diesel</b> uit de brandstoftank: geen gas nodig.</p>
-      <figure><img src="../gids/lmc-paneel.jpg" alt="LMC-bedieningspaneel" width="900" height="507" loading="lazy">
-        <figcaption>LMC-paneel. Links: kraantje = waterpomp, aan/uit = stroom. Rechts: knoppen om batterij en waterniveaus te tonen.</figcaption></figure>
+      <figure class="stippen"><img src="../gids/lmc-paneel.jpg" alt="LMC-bedieningspaneel" width="900" height="507" loading="lazy">
+        <span class="stip" style="left:13%;top:76%">1</span><span class="stip" style="left:13%;top:60%">2</span><span class="stip" style="left:83%;top:40%">3</span></figure>
+      <ol class="stiplijst">
+        <li>aan/uit: groen lampje = stroom aan</li>
+        <li>kraantje = waterpomp aan of uit</li>
+        <li>toont batterij en waterniveaus</li>
+      </ol>
       <ol>
         <li><b>LMC-paneel:</b> druk op de aan/uit-knop linksonder. Groen lampje = stroom aan. Steeds aan laten staan, anders valt de verwarming ook uit!</li>
         <li><b>Truma-paneel:</b> draai de buitenste ring tot het pijltje in de gewenste stand staat (zie hieronder).</li>
@@ -280,6 +286,7 @@
       <p>Je waarborg krijg je terug binnen 14 dagen.</p>
     </div>
   </details>
+  </div>
 
   <div class="voet">
     <p>Bedankt om met ons op pad te gaan! Tim &amp; Cindy · <a href="https://www.comfortcamper.be/?utm_source=campergids" target="_blank" rel="noopener">comfortcamper.be</a></p>
