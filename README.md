@@ -43,8 +43,8 @@ https://comfortcamper.github.io/camperparking-data/laadvermogen/
 
 - `index.html` is de pagina, `reken.js` de rekenregels, `campers.json` de camperlijst.
 - Elke waarde in `campers.json` verwijst naar een bron (`b`), of staat als `geschat` of `eigen`
-  (door comfortcamper opgegeven) gemarkeerd. Campers met `"vast": true` (onze huurcampers) past
-  de automatische taak nooit aan.
+  (door comfortcamper opgegeven) gemarkeerd. Campers met `"vast": true` (onze huurcampers,
+  Challenger en Chausson) past de automatische taak nooit aan.
 - **Camperlijst bijwerken:** de workflow *Camperlijst bijwerken* zoekt de 1e van elke maand de
   volgende series uit `laadvermogen/modellen.txt` op bij de fabrikanten en zet het resultaat klaar
   als pull request. Pas na **Merge** staat het online. Eén camper meteen opzoeken: tabblad

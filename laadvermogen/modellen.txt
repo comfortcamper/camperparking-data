@@ -1,5 +1,6 @@
 # Camperseries die de maandelijkse taak opzoekt (één per regel: merk en serie).
 # Een aanvraag via de knop "vraag deze camper aan" bevat onderaan een regel om hier te plakken.
+# Challenger en Chausson staan met de hand nagekeken in campers.json ("vast": true) en hoeven hier niet bij.
 # Na 180 dagen zoekt de taak een serie opnieuw op (zie gezocht.json).
 Adria Twin Supreme
 Adria Twin Plus
@@ -14,7 +15,6 @@ Bürstner Campeo
 Carado T
 Carado CV
 Carthago c-tourer
-Chausson Titanium
 Clever Tour
 Dethleffs Just Go
 Dethleffs Trend
