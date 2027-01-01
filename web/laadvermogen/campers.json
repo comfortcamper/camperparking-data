@@ -1,5 +1,5 @@
 {
- "bijgewerkt": "2026-12-10",
+ "bijgewerkt": "2027-01-01",
  "campers": [
   {
    "id": "adria-twin-supreme-640-slb",
@@ -2188,6 +2188,2974 @@
     }
    ],
    "opmerking": "Nieuwe indeling 2027; waarden uit dealeradvertentie (Marktnet), niet uit de fabrikantfiche."
+  },
+  {
+   "id": "challenger-240",
+   "merk": "Challenger",
+   "model": "240",
+   "type": "halfintegraal",
+   "chassis": "Ford Transit",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2972,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.99,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.92,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 70,
+     "b": 1
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.challenger-motorhomes.com/model/240/",
+     "titel": "Challenger 240, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "challenger-250",
+   "merk": "Challenger",
+   "model": "250",
+   "type": "halfintegraal",
+   "chassis": "Ford Transit",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2843,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.39,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.92,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 70,
+     "b": 1
+    },
+    "water": {
+     "w": 95,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.challenger-motorhomes.com/model/250/",
+     "titel": "Challenger 250, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "challenger-260-fiat",
+   "merk": "Challenger",
+   "model": "260 (Fiat)",
+   "type": "halfintegraal",
+   "chassis": "Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2914,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.96,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.92,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 90,
+     "b": 1
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.challenger-motorhomes.com/model/260/",
+     "titel": "Challenger 260, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "challenger-260-ford",
+   "merk": "Challenger",
+   "model": "260 (Ford)",
+   "type": "halfintegraal",
+   "chassis": "Ford Transit",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2929,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.99,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.92,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 70,
+     "b": 1
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.challenger-motorhomes.com/model/260/",
+     "titel": "Challenger 260, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "challenger-270",
+   "merk": "Challenger",
+   "model": "270",
+   "type": "halfintegraal",
+   "chassis": "Ford Transit",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2967,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.99,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.92,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 70,
+     "b": 1
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.challenger-motorhomes.com/model/270/",
+     "titel": "Challenger 270, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "challenger-287",
+   "merk": "Challenger",
+   "model": "287",
+   "type": "halfintegraal",
+   "chassis": "Ford Transit",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2898,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.99,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.92,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 5,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 70,
+     "b": 1
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.challenger-motorhomes.com/model/287/",
+     "titel": "Challenger 287, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "challenger-3048",
+   "merk": "Challenger",
+   "model": "3048",
+   "type": "integraal",
+   "chassis": "Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 3070,
+     "b": 1
+    },
+    "lengte": {
+     "w": 7.47,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.92,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 60,
+     "b": 1
+    },
+    "water": {
+     "w": 130,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 95,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.challenger-motorhomes.com/model/3048/",
+     "titel": "Challenger 3048, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "challenger-3057",
+   "merk": "Challenger",
+   "model": "3057",
+   "type": "integraal",
+   "chassis": "Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 3070,
+     "b": 1
+    },
+    "lengte": {
+     "w": 7.47,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.92,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 60,
+     "b": 1
+    },
+    "water": {
+     "w": 130,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 95,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.challenger-motorhomes.com/model/3057/",
+     "titel": "Challenger 3057, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "challenger-318-fiat",
+   "merk": "Challenger",
+   "model": "318 (Fiat)",
+   "type": "halfintegraal",
+   "chassis": "Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2980,
+     "b": 1
+    },
+    "lengte": {
+     "w": 7.36,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.92,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 90,
+     "b": 1
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.challenger-motorhomes.com/model/318/",
+     "titel": "Challenger 318, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "challenger-318-ford",
+   "merk": "Challenger",
+   "model": "318 (Ford)",
+   "type": "halfintegraal",
+   "chassis": "Ford Transit",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2995,
+     "b": 1
+    },
+    "lengte": {
+     "w": 7.39,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.92,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 70,
+     "b": 1
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.challenger-motorhomes.com/model/318/",
+     "titel": "Challenger 318, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "challenger-328",
+   "merk": "Challenger",
+   "model": "328",
+   "type": "halfintegraal",
+   "chassis": "Ford Transit",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2994,
+     "b": 1
+    },
+    "lengte": {
+     "w": 7.19,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.92,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 70,
+     "b": 1
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.challenger-motorhomes.com/model/328/",
+     "titel": "Challenger 328, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "challenger-337-fiat",
+   "merk": "Challenger",
+   "model": "337 (Fiat)",
+   "type": "halfintegraal",
+   "chassis": "Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2970,
+     "b": 1
+    },
+    "lengte": {
+     "w": 7.16,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.92,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 90,
+     "b": 1
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.challenger-motorhomes.com/model/337/",
+     "titel": "Challenger 337, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "challenger-337-ford",
+   "merk": "Challenger",
+   "model": "337 (Ford)",
+   "type": "halfintegraal",
+   "chassis": "Ford Transit",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2985,
+     "b": 1
+    },
+    "lengte": {
+     "w": 7.19,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.92,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 70,
+     "b": 1
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.challenger-motorhomes.com/model/337/",
+     "titel": "Challenger 337, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "challenger-380",
+   "merk": "Challenger",
+   "model": "380",
+   "type": "halfintegraal",
+   "chassis": "Ford Transit",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2978,
+     "b": 1
+    },
+    "lengte": {
+     "w": 7.19,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.92,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 5,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 70,
+     "b": 1
+    },
+    "water": {
+     "w": 95,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.challenger-motorhomes.com/model/380/",
+     "titel": "Challenger 380, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "challenger-c194",
+   "merk": "Challenger",
+   "model": "C194",
+   "type": "alkoof",
+   "chassis": "Ford Transit",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2768,
+     "b": 1
+    },
+    "lengte": {
+     "w": 5.99,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 3.06,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 5,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 70,
+     "b": 1
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.challenger-motorhomes.com/model/c194/",
+     "titel": "Challenger C194, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "challenger-c256",
+   "merk": "Challenger",
+   "model": "C256",
+   "type": "alkoof",
+   "chassis": "Citroën Jumper",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2856,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.96,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 3.06,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 7,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 90,
+     "b": 1
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.challenger-motorhomes.com/model/c256/",
+     "titel": "Challenger C256, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "challenger-c387",
+   "merk": "Challenger",
+   "model": "C387",
+   "type": "alkoof",
+   "chassis": "Citroën Jumper",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2927,
+     "b": 1
+    },
+    "lengte": {
+     "w": 7.36,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 3.06,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 6,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 90,
+     "b": 1
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.challenger-motorhomes.com/model/c387/",
+     "titel": "Challenger C387, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "challenger-f-s",
+   "merk": "Challenger",
+   "model": "F&S",
+   "type": "buscamper",
+   "chassis": "Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2905,
+     "b": 1
+    },
+    "lengte": {
+     "w": 5.99,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.65,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 5,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 60,
+     "b": 1
+    },
+    "water": {
+     "w": 65,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 90,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.challenger-motorhomes.com/model/fs/",
+     "titel": "Challenger F&S, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "challenger-s194",
+   "merk": "Challenger",
+   "model": "S194",
+   "type": "halfintegraal",
+   "chassis": "Ford Transit",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2573,
+     "b": 1
+    },
+    "lengte": {
+     "w": 5.99,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.75,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 70,
+     "b": 1
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.challenger-motorhomes.com/model/s194/",
+     "titel": "Challenger S194, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "challenger-s217",
+   "merk": "Challenger",
+   "model": "S217",
+   "type": "halfintegraal",
+   "chassis": "Ford Transit",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2634,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.59,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.75,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 70,
+     "b": 1
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.challenger-motorhomes.com/model/s217/",
+     "titel": "Challenger S217, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "challenger-s294",
+   "merk": "Challenger",
+   "model": "S294",
+   "type": "halfintegraal",
+   "chassis": "Ford Transit",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2630,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.59,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.75,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 70,
+     "b": 1
+    },
+    "water": {
+     "w": 95,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.challenger-motorhomes.com/model/s294/",
+     "titel": "Challenger S294, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "challenger-v114",
+   "merk": "Challenger",
+   "model": "V114",
+   "type": "buscamper",
+   "chassis": "Citroën Jumper of Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2865,
+     "b": 1
+    },
+    "lengte": {
+     "w": 5.99,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.65,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 90,
+     "b": 1
+    },
+    "water": {
+     "w": 85,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 90,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.challenger-motorhomes.com/model/v114/",
+     "titel": "Challenger V114, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "Fabrikant geeft 2.775 of 2.865 kg naargelang de uitvoering; wij rekenen met de zwaarste.",
+   "vast": true
+  },
+  {
+   "id": "challenger-v114m-max",
+   "merk": "Challenger",
+   "model": "V114M (Max)",
+   "type": "buscamper",
+   "chassis": "Citroën Jumper of Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2905,
+     "b": 1
+    },
+    "lengte": {
+     "w": 5.99,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.65,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 90,
+     "b": 1
+    },
+    "water": {
+     "w": 90,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 90,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.challenger-motorhomes.com/model/v114m/",
+     "titel": "Challenger V114M, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "Fabrikant geeft 2.795 of 2.905 kg naargelang de uitvoering; wij rekenen met de zwaarste.",
+   "vast": true
+  },
+  {
+   "id": "challenger-v114s",
+   "merk": "Challenger",
+   "model": "V114S",
+   "type": "buscamper",
+   "chassis": "Citroën Jumper of Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2855,
+     "b": 1
+    },
+    "lengte": {
+     "w": 5.41,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.65,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 90,
+     "b": 1
+    },
+    "water": {
+     "w": 90,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 75,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.challenger-motorhomes.com/model/v114s/",
+     "titel": "Challenger V114S, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "Fabrikant geeft 2.745 of 2.855 kg naargelang de uitvoering; wij rekenen met de zwaarste.",
+   "vast": true
+  },
+  {
+   "id": "challenger-v210",
+   "merk": "Challenger",
+   "model": "V210",
+   "type": "buscamper",
+   "chassis": "Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 3015,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.36,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.65,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 90,
+     "b": 1
+    },
+    "water": {
+     "w": 85,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 90,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.challenger-motorhomes.com/model/v210/",
+     "titel": "Challenger V210, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "challenger-v217",
+   "merk": "Challenger",
+   "model": "V217",
+   "type": "buscamper",
+   "chassis": "Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2995,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.36,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.65,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 90,
+     "b": 1
+    },
+    "water": {
+     "w": 85,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 90,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.challenger-motorhomes.com/model/v217/",
+     "titel": "Challenger V217, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "Fabrikant geeft 2.905 of 2.995 kg naargelang de uitvoering; wij rekenen met de zwaarste.",
+   "vast": true
+  },
+  {
+   "id": "challenger-x150",
+   "merk": "Challenger",
+   "model": "X150",
+   "type": "halfintegraal",
+   "chassis": "Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2779,
+     "b": 1
+    },
+    "lengte": {
+     "w": 5.99,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.72,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 90,
+     "b": 1
+    },
+    "water": {
+     "w": 95,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.challenger-motorhomes.com/model/x150/",
+     "titel": "Challenger X150, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "challenger-x260",
+   "merk": "Challenger",
+   "model": "X260",
+   "type": "halfintegraal",
+   "chassis": "Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2859,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.55,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.72,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 90,
+     "b": 1
+    },
+    "water": {
+     "w": 95,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.challenger-motorhomes.com/model/x260/",
+     "titel": "Challenger X260, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "chausson-627",
+   "merk": "Chausson",
+   "model": "627",
+   "type": "halfintegraal",
+   "chassis": "Ford Transit",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2898,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.99,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.92,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 5,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 70,
+     "b": 1
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.motorhomes-chausson.co.uk/model/627/",
+     "titel": "Chausson 627, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "chausson-630",
+   "merk": "Chausson",
+   "model": "630",
+   "type": "halfintegraal",
+   "chassis": "Ford Transit",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2967,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.99,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.92,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 70,
+     "b": 1
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.motorhomes-chausson.co.uk/model/630/",
+     "titel": "Chausson 630, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "chausson-640-fiat",
+   "merk": "Chausson",
+   "model": "640 (Fiat)",
+   "type": "halfintegraal",
+   "chassis": "Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2914,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.96,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.92,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 90,
+     "b": 1
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.motorhomes-chausson.co.uk/model/640/",
+     "titel": "Chausson 640, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "chausson-640-ford",
+   "merk": "Chausson",
+   "model": "640 (Ford)",
+   "type": "halfintegraal",
+   "chassis": "Ford Transit",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2929,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.99,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.92,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 70,
+     "b": 1
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.motorhomes-chausson.co.uk/model/640/",
+     "titel": "Chausson 640, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "chausson-650",
+   "merk": "Chausson",
+   "model": "650",
+   "type": "halfintegraal",
+   "chassis": "Ford Transit",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2843,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.39,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.92,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 70,
+     "b": 1
+    },
+    "water": {
+     "w": 95,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.motorhomes-chausson.co.uk/model/650/",
+     "titel": "Chausson 650, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "chausson-660",
+   "merk": "Chausson",
+   "model": "660",
+   "type": "halfintegraal",
+   "chassis": "Ford Transit",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2972,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.99,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.92,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 70,
+     "b": 1
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.motorhomes-chausson.co.uk/model/660/",
+     "titel": "Chausson 660, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "chausson-7057",
+   "merk": "Chausson",
+   "model": "7057",
+   "type": "integraal",
+   "chassis": "Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 3070,
+     "b": 1
+    },
+    "lengte": {
+     "w": 7.47,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.92,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 60,
+     "b": 1
+    },
+    "water": {
+     "w": 130,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 95,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://be.chausson-motorhomes.com/modele/7057/",
+     "titel": "Chausson 7057, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "chausson-7068",
+   "merk": "Chausson",
+   "model": "7068",
+   "type": "integraal",
+   "chassis": "Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 3070,
+     "b": 1
+    },
+    "lengte": {
+     "w": 7.47,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.92,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 60,
+     "b": 1
+    },
+    "water": {
+     "w": 130,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 95,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://be.chausson-motorhomes.com/modele/7068/",
+     "titel": "Chausson 7068, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "chausson-720",
+   "merk": "Chausson",
+   "model": "720",
+   "type": "halfintegraal",
+   "chassis": "Ford Transit",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2978,
+     "b": 1
+    },
+    "lengte": {
+     "w": 7.19,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.92,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 5,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 70,
+     "b": 1
+    },
+    "water": {
+     "w": 95,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.motorhomes-chausson.co.uk/model/720/",
+     "titel": "Chausson 720, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "chausson-777-fiat",
+   "merk": "Chausson",
+   "model": "777 (Fiat)",
+   "type": "halfintegraal",
+   "chassis": "Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2970,
+     "b": 1
+    },
+    "lengte": {
+     "w": 7.16,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.92,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 90,
+     "b": 1
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.motorhomes-chausson.co.uk/model/777/",
+     "titel": "Chausson 777, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "chausson-777-ford",
+   "merk": "Chausson",
+   "model": "777 (Ford)",
+   "type": "halfintegraal",
+   "chassis": "Ford Transit",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2985,
+     "b": 1
+    },
+    "lengte": {
+     "w": 7.19,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.92,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 70,
+     "b": 1
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.motorhomes-chausson.co.uk/model/777/",
+     "titel": "Chausson 777, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "chausson-788",
+   "merk": "Chausson",
+   "model": "788",
+   "type": "halfintegraal",
+   "chassis": "Ford Transit",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2994,
+     "b": 1
+    },
+    "lengte": {
+     "w": 7.19,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.92,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 70,
+     "b": 1
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.motorhomes-chausson.co.uk/model/788/",
+     "titel": "Chausson 788, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "chausson-798-fiat",
+   "merk": "Chausson",
+   "model": "798 (Fiat)",
+   "type": "halfintegraal",
+   "chassis": "Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2980,
+     "b": 1
+    },
+    "lengte": {
+     "w": 7.36,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.92,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 90,
+     "b": 1
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.motorhomes-chausson.co.uk/model/798/",
+     "titel": "Chausson 798, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "chausson-798-ford",
+   "merk": "Chausson",
+   "model": "798 (Ford)",
+   "type": "halfintegraal",
+   "chassis": "Ford Transit",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2995,
+     "b": 1
+    },
+    "lengte": {
+     "w": 7.39,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.92,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 70,
+     "b": 1
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.motorhomes-chausson.co.uk/model/798/",
+     "titel": "Chausson 798, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "chausson-c514",
+   "merk": "Chausson",
+   "model": "C514",
+   "type": "alkoof",
+   "chassis": "Ford Transit",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2768,
+     "b": 1
+    },
+    "lengte": {
+     "w": 5.99,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 3.06,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 5,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 70,
+     "b": 1
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.motorhomes-chausson.co.uk/model/c514/",
+     "titel": "Chausson C514, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "chausson-c656",
+   "merk": "Chausson",
+   "model": "C656",
+   "type": "alkoof",
+   "chassis": "Citroën Jumper",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2856,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.96,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 3.06,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 7,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 90,
+     "b": 1
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.motorhomes-chausson.co.uk/model/c656/",
+     "titel": "Chausson C656, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "chausson-c727",
+   "merk": "Chausson",
+   "model": "C727",
+   "type": "alkoof",
+   "chassis": "Citroën Jumper",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2927,
+     "b": 1
+    },
+    "lengte": {
+     "w": 7.36,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 3.06,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 6,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 90,
+     "b": 1
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.motorhomes-chausson.co.uk/model/c727/",
+     "titel": "Chausson C727, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "chausson-f-s",
+   "merk": "Chausson",
+   "model": "F&S",
+   "type": "buscamper",
+   "chassis": "Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2905,
+     "b": 1
+    },
+    "lengte": {
+     "w": 5.99,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.65,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 5,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 60,
+     "b": 1
+    },
+    "water": {
+     "w": 65,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 90,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://be.chausson-motorhomes.com/modele/fs/",
+     "titel": "Chausson F&S, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "chausson-s514",
+   "merk": "Chausson",
+   "model": "S514",
+   "type": "halfintegraal",
+   "chassis": "Ford Transit",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2573,
+     "b": 1
+    },
+    "lengte": {
+     "w": 5.99,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.75,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 70,
+     "b": 1
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.motorhomes-chausson.co.uk/model/s514/",
+     "titel": "Chausson S514, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "chausson-s614",
+   "merk": "Chausson",
+   "model": "S614",
+   "type": "halfintegraal",
+   "chassis": "Ford Transit",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2630,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.59,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.75,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 70,
+     "b": 1
+    },
+    "water": {
+     "w": 95,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.motorhomes-chausson.co.uk/model/s614/",
+     "titel": "Chausson S614, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "chausson-s697",
+   "merk": "Chausson",
+   "model": "S697",
+   "type": "halfintegraal",
+   "chassis": "Ford Transit",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2634,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.59,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.75,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 70,
+     "b": 1
+    },
+    "water": {
+     "w": 105,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.motorhomes-chausson.co.uk/model/s697/",
+     "titel": "Chausson S697, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "chausson-v594",
+   "merk": "Chausson",
+   "model": "V594",
+   "type": "buscamper",
+   "chassis": "Citroën Jumper of Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2865,
+     "b": 1
+    },
+    "lengte": {
+     "w": 5.99,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.65,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 90,
+     "b": 1
+    },
+    "water": {
+     "w": 85,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 90,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.motorhomes-chausson.co.uk/model/v594/",
+     "titel": "Chausson V594, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "Fabrikant geeft 2.775 of 2.865 kg naargelang de uitvoering; wij rekenen met de zwaarste.",
+   "vast": true
+  },
+  {
+   "id": "chausson-v594m-max",
+   "merk": "Chausson",
+   "model": "V594M (Max)",
+   "type": "buscamper",
+   "chassis": "Citroën Jumper of Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2905,
+     "b": 1
+    },
+    "lengte": {
+     "w": 5.99,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.65,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 90,
+     "b": 1
+    },
+    "water": {
+     "w": 90,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 90,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://be.chausson-motorhomes.com/modele/v594m/",
+     "titel": "Chausson V594M, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "Fabrikant geeft 2.795 of 2.905 kg naargelang de uitvoering; wij rekenen met de zwaarste.",
+   "vast": true
+  },
+  {
+   "id": "chausson-v594s",
+   "merk": "Chausson",
+   "model": "V594S",
+   "type": "buscamper",
+   "chassis": "Citroën Jumper of Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2855,
+     "b": 1
+    },
+    "lengte": {
+     "w": 5.41,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.65,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 90,
+     "b": 1
+    },
+    "water": {
+     "w": 90,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 75,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://be.chausson-motorhomes.com/modele/v594s/",
+     "titel": "Chausson V594S, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "Fabrikant geeft 2.745 of 2.855 kg naargelang de uitvoering; wij rekenen met de zwaarste.",
+   "vast": true
+  },
+  {
+   "id": "chausson-v690",
+   "merk": "Chausson",
+   "model": "V690",
+   "type": "buscamper",
+   "chassis": "Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 3015,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.36,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.65,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 90,
+     "b": 1
+    },
+    "water": {
+     "w": 85,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 90,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://be.chausson-motorhomes.com/modele/v690/",
+     "titel": "Chausson V690, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "chausson-v697",
+   "merk": "Chausson",
+   "model": "V697",
+   "type": "buscamper",
+   "chassis": "Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2995,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.36,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.65,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 90,
+     "b": 1
+    },
+    "water": {
+     "w": 85,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 90,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://be.chausson-motorhomes.com/modele/v697/",
+     "titel": "Chausson V697, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "Fabrikant geeft 2.905 of 2.995 kg naargelang de uitvoering; wij rekenen met de zwaarste.",
+   "vast": true
+  },
+  {
+   "id": "chausson-x550",
+   "merk": "Chausson",
+   "model": "X550",
+   "type": "halfintegraal",
+   "chassis": "Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2779,
+     "b": 1
+    },
+    "lengte": {
+     "w": 5.99,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.72,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 90,
+     "b": 1
+    },
+    "water": {
+     "w": 95,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.motorhomes-chausson.co.uk/model/x550/",
+     "titel": "Chausson X550, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
+  },
+  {
+   "id": "chausson-x640",
+   "merk": "Chausson",
+   "model": "X640",
+   "type": "halfintegraal",
+   "chassis": "Fiat Ducato",
+   "jaar": null,
+   "waarden": {
+    "mtm": {
+     "w": 3500,
+     "b": 1
+    },
+    "rijklaar": {
+     "w": 2859,
+     "b": 1
+    },
+    "lengte": {
+     "w": 6.55,
+     "b": 1
+    },
+    "hoogte": {
+     "w": 2.72,
+     "b": 1
+    },
+    "zitplaatsen": {
+     "w": 4,
+     "b": 1
+    },
+    "brandstof": {
+     "w": 90,
+     "b": 1
+    },
+    "water": {
+     "w": 95,
+     "b": 1
+    },
+    "vuilwater": {
+     "w": 100,
+     "b": 1
+    }
+   },
+   "opties": null,
+   "bronnen": [
+    {
+     "nr": 1,
+     "url": "https://www.motorhomes-chausson.co.uk/model/x640/",
+     "titel": "Chausson X640, modelpagina van de fabrikant",
+     "datum": "2027-01-01"
+    }
+   ],
+   "opmerking": "",
+   "vast": true
   },
   {
    "id": "clever-tour-540",
